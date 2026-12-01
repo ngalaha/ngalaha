@@ -9,7 +9,7 @@
   --line-2: #3a414a;
   --text: #eceef0;
   --muted: #9aa1a9;
-  --dim: #6c737c;
+  --dim: #8b929b;
   --accent: #ff6a1a;      /* orange chantier */
   --accent-2: #ffb347;
   --steel: #8fb3d9;       /* acier / plan */
@@ -711,3 +711,12 @@ table.data th { background: var(--panel); font-family: var(--mono); font-size: 1
   .fig { padding: 10px 8px 8px; margin: 22px -4px; }
   .fig .t { font-size: 15px; } .fig .t.s { font-size: 13px; }
 }
+
+/* ---------- Corrections d'accessibilité et de lisibilité ---------- */
+.article a.btn, .legal a.btn, .subpage a.btn { color: #140a03; text-decoration: none; }
+.article a.btn:hover, .legal a.btn:hover, .subpage a.btn:hover { color: #140a03; }
+.article a.btn-ghost, .legal a.btn-ghost, .subpage a.btn-ghost { color: var(--text); }
+.article a.btn-ghost:hover, .legal a.btn-ghost:hover, .subpage a.btn-ghost:hover { color: #111; }
+.review-top .verified { color: #7ee0a4; }
+.brand { min-height: 44px; }
+.chip[aria-selected="true"] small { color: #3a1a05; }
