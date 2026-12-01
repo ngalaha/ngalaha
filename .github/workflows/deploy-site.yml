@@ -24,6 +24,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Versionner les fichiers (les navigateurs rechargent le CSS et le JS à chaque mise en ligne)
+        run: |
+          V="${GITHUB_SHA::8}"
+          sed -i "s/?v=dev/?v=${V}/g" site/*.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true

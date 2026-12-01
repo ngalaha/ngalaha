@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=dev">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Dimensionnement d'une semelle isolée sous poteau", "description": "Calculer une semelle isolée : surface selon le sol, hauteur par la méthode des bielles, armatures. Exemple chiffré pour étudiants et élèves ingénieurs.", "inLanguage": "fr", "url": "https://geniecivilpro.com/dimensionnement-semelle-isolee.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/dimensionnement-semelle-isolee.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer les dimensions d'une semelle isolée ?", "acceptedAnswer": {"@type": "Answer", "text": "On divise la charge de service N_ser par la contrainte admissible du sol pour obtenir la surface, puis on prend une semelle carrée dont le côté est la racine de cette surface, arrondi au-dessus. On vérifie ensuite avec le poids propre de la semelle."}}, {"@type": "Question", "name": "Comment trouver la hauteur d'une semelle isolée ?", "acceptedAnswer": {"@type": "Answer", "text": "Par la méthode des bielles : d ≥ (A − a) / 4, où A est le côté de la semelle et a celui du poteau. Pour une semelle de 1,70 m sous un poteau de 30 cm, d ≥ 0,35 m."}}, {"@type": "Question", "name": "Quelle charge utiliser pour les armatures de la semelle ?", "acceptedAnswer": {"@type": "Answer", "text": "La charge à l'ELU, N_u = 1,35 G + 1,5 Q, dans la formule A_s = N_u (A − a) / (8 d f_su). La charge ELS sert uniquement à dimensionner la surface au contact du sol."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Dimensionnement d'une semelle isolée sous poteau", "item": "https://geniecivilpro.com/dimensionnement-semelle-isolee.html"}]}]}</script>
 </head>
@@ -108,7 +108,7 @@
       <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
     </div>
     <nav class="foot-links" aria-label="Liens de bas de page">
-      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="./#contact">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
     </nav>
     <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
   </footer>
@@ -118,6 +118,6 @@
     <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
     <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
   </div>
-  <script src="consent.js"></script>
+  <script src="consent.js?v=dev"></script>
 </body>
 </html>
