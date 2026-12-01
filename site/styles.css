@@ -657,3 +657,8 @@ table.data th { background: var(--panel); font-family: var(--mono); font-size: 1
   .course-card:first-child { grid-column: 1 / -1; }
   #cours .lead { display: none; }
 }
+
+/* ---------- Sous-pages ---------- */
+.subpage { padding-top: 56px; min-height: 70vh; }
+.subpage h1 { font-size: clamp(34px, 5vw, 62px); line-height: 1; letter-spacing: -.035em; font-weight: 800; margin: 0 0 22px; }
+.subpage .author { padding-top: 40px; }

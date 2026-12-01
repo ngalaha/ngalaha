@@ -20,8 +20,8 @@
   const onScroll = () => {
     const y = window.scrollY;
     const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-    nav.classList.toggle("hide", y > lastY && y > 300 && !$(".nav-links").classList.contains("open"));
+    if (bar) bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    if (nav) nav.classList.toggle("hide", y > lastY && y > 300 && !$(".nav-links")?.classList.contains("open"));
     lastY = y;
   };
   addEventListener("scroll", onScroll, { passive: true });
@@ -29,15 +29,15 @@
 
   const burger = $(".burger");
   const links = $(".nav-links");
-  burger.addEventListener("click", () => {
+  if (burger && links) burger.addEventListener("click", () => {
     const open = links.classList.toggle("open");
     burger.setAttribute("aria-expanded", open);
   });
   $$(".nav-links a").forEach(a => a.addEventListener("click", () => {
-    links.classList.remove("open");
-    burger.setAttribute("aria-expanded", "false");
+    if (links) links.classList.remove("open");
+    if (burger) burger.setAttribute("aria-expanded", "false");
   }));
-  $("#year").textContent = new Date().getFullYear();
+  if ($("#year")) $("#year").textContent = new Date().getFullYear();
 
   /* ---------------- Reveal + counters ---------------- */
   const countUp = el => {
