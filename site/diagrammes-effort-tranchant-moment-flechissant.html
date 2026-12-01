@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagrammes N, T, M : effort tranchant et moment fléchissant</title>
+  <meta name="description" content="Comment tracer les diagrammes de l&#x27;effort normal, de l&#x27;effort tranchant et du moment fléchissant d&#x27;une poutre. Méthode, relations T et M, exemple chiffré corrigé.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/diagrammes-effort-tranchant-moment-flechissant.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Diagrammes N, T, M : effort tranchant et moment fléchissant">
+  <meta property="og:description" content="Comment tracer les diagrammes de l&#x27;effort normal, de l&#x27;effort tranchant et du moment fléchissant d&#x27;une poutre. Méthode, relations T et M, exemple chiffré corrigé.">
+  <meta property="og:url" content="https://geniecivilpro.com/diagrammes-effort-tranchant-moment-flechissant.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Diagrammes N, T, M : effort tranchant et moment fléchissant", "description": "Comment tracer les diagrammes de l'effort normal, de l'effort tranchant et du moment fléchissant d'une poutre. Méthode, relations T et M, exemple chiffré corrigé.", "inLanguage": "fr", "url": "https://geniecivilpro.com/diagrammes-effort-tranchant-moment-flechissant.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/diagrammes-effort-tranchant-moment-flechissant.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment tracer le diagramme du moment fléchissant ?", "acceptedAnswer": {"@type": "Answer", "text": "On calcule les réactions, on découpe la poutre en tronçons, on écrit M(x) dans chaque tronçon à partir des forces situées à gauche de la coupe, puis on trace la courbe. Le moment est maximal là où l'effort tranchant s'annule ou change de signe."}}, {"@type": "Question", "name": "Quelle est la relation entre l'effort tranchant et le moment fléchissant ?", "acceptedAnswer": {"@type": "Answer", "text": "La dérivée du moment fléchissant est l'effort tranchant (dM/dx = T), et la dérivée de l'effort tranchant est l'opposé de la charge répartie (dT/dx = −q)."}}, {"@type": "Question", "name": "Où se trouve le moment maximal d'une poutre ?", "acceptedAnswer": {"@type": "Answer", "text": "À l'endroit où l'effort tranchant s'annule ou change de signe. Dans l'exemple de la page, c'est sous la charge ponctuelle, à x = 3 m, avec 114 kN·m."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Diagrammes N, T, M : effort tranchant et moment fléchissant", "item": "https://geniecivilpro.com/diagrammes-effort-tranchant-moment-flechissant.html"}]}]}</script>
+</head>
+<body>
+  <header class="nav" style="position:absolute">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+    <a class="btn btn-sm" href="./#livres" style="margin-left:auto">Voir les livres</a>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-rdm.html">Cours de RDM</a> › <span>Diagrammes N, T, M : effort tranchant et moment fléchissant</span></nav>
+    <p class="kicker mono">Cours de RDM · chapitre II</p>
+    <h1>Diagrammes N, T, M : effort tranchant et moment fléchissant</h1>
+    <p class="lead">Les diagrammes N, T, M montrent comment les efforts varient le long d'une poutre. Ils indiquent où elle travaille le plus, donc où la dimensionner et la ferrailler.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 1er décembre 2026</p>
+
+    
+<h2>Les trois efforts internes</h2>
+<ul>
+  <li><strong>N</strong>, l'effort normal : il tire ou comprime la poutre le long de son axe (nul dans une poutre horizontale chargée verticalement).</li>
+  <li><strong>T</strong>, l'effort tranchant : il tend à faire glisser une partie de la poutre par rapport à l'autre.</li>
+  <li><strong>M</strong>, le moment fléchissant : il tend à faire plier la poutre.</li>
+</ul>
+
+<h2>La méthode, en 4 étapes</h2>
+<ol class="steps">
+  <li>Calculer les réactions d'appui (voir <a href="reactions-appui-poutre.html">la page sur les réactions d'appui</a>).</li>
+  <li>Découper la poutre en tronçons : un nouveau tronçon commence à chaque force ponctuelle, début ou fin de charge répartie.</li>
+  <li>Écrire T(x) et M(x) dans chaque tronçon en regardant ce qui se trouve à gauche de la coupe.</li>
+  <li>Tracer les diagrammes et repérer les valeurs maximales.</li>
+</ol>
+<div class="eq">T(x) = somme des forces verticales à gauche de la coupe (positives vers le haut)<br>M(x) = somme des moments à gauche de la coupe (positif quand la fibre inférieure est tendue)<br><br>dT/dx = − q &nbsp;&nbsp; et &nbsp;&nbsp; dM/dx = T</div>
+<p>La deuxième relation donne une règle précieuse : <strong>le moment est maximal là où l'effort tranchant s'annule ou change de signe</strong>.</p>
+
+<h2>Exemple corrigé</h2>
+<p>Poutre sur deux appuis de 6 m, chargée par q = 12 kN/m sur toute la longueur et par une charge ponctuelle P = 40 kN à x = 3 m (à mi-portée).</p>
+<p><strong>Réactions.</strong> R<sub>A</sub> = R<sub>B</sub> = (12 × 6 + 40) / 2 = <b>56 kN</b>.</p>
+<p><strong>Tronçon 1 (0 ≤ x ≤ 3 m)</strong></p>
+<div class="eq">T(x) = 56 − 12x &nbsp;&nbsp;→ T(0) = 56 kN ; T(3⁻) = 20 kN<br>M(x) = 56x − 6x² &nbsp;&nbsp;→ M(3) = 168 − 54 = <b>114 kN·m</b></div>
+<p><strong>Tronçon 2 (3 m ≤ x ≤ 6 m)</strong></p>
+<div class="eq">T(x) = 56 − 12x − 40 = 16 − 12x &nbsp;&nbsp;→ T(3⁺) = − 20 kN ; T(6) = − 56 kN<br>M(x) = 56x − 6x² − 40(x − 3) &nbsp;&nbsp;→ M(6) = 0</div>
+<p>L'effort tranchant fait un saut de 40 kN sous la charge ponctuelle (de +20 à −20 kN) et change de signe à x = 3 m. Le moment maximal se trouve donc <strong>sous la charge : M<sub>max</sub> = 114 kN·m à x = 3 m</strong>.</p>
+
+<table class="data">
+  <thead><tr><th>x (m)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+  <tbody>
+    <tr><td>T (kN)</td><td>56</td><td>44</td><td>32</td><td>+20 / −20</td><td>−32</td><td>−44</td><td>−56</td></tr>
+    <tr><td>M (kN·m)</td><td>0</td><td>50</td><td>88</td><td>114</td><td>88</td><td>50</td><td>0</td></tr>
+  </tbody>
+</table>
+
+<p class="callout">Vérifie ce résultat sur la <a href="./#top">poutre interactive de la page d'accueil</a> : place la charge P à mi-portée (x = 3,00 m), l'outil affiche M<sub>max</sub> = 114,0 kN·m.</p>
+
+<h2>Les erreurs les plus fréquentes</h2>
+<ul>
+  <li>Oublier un tronçon quand une charge ponctuelle ou une charge répartie commence.</li>
+  <li>Ne pas faire apparaître le « saut » de T sous une force ponctuelle.</li>
+  <li>Chercher le moment maximal au mauvais endroit : il est là où T = 0.</li>
+  <li>Ne pas vérifier les valeurs aux extrémités : M doit valoir 0 sur un appui simple ou une articulation d'extrémité.</li>
+</ul>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=9GeLu1VhPnQ" rel="noopener" target="_blank">Vidéo : les efforts internes N, T, M (cours 3)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=aUsqLQZyETA" rel="noopener" target="_blank">Vidéo : le formulaire rapide de T(x) et M(x) (cours 4)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=32sXqu71avE" rel="noopener" target="_blank">Vidéo : exercice corrigé, où est le moment maximal ?</a></li>
+</ul>
+
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Tous les calculs corrigés, étape par étape</h2>
+      <p>Cette notion est détaillée dans le Tome 1 (chapitre II) : le principe physique, les formules démontrées, des exemples résolus et des exercices corrigés. Livre PDF, téléchargement immédiat.</p>
+      <a class="btn" href="./#livres">Voir les livres de RDM <i aria-hidden="true">→</i></a>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Comment tracer le diagramme du moment fléchissant ?</summary><p>On calcule les réactions, on découpe la poutre en tronçons, on écrit M(x) dans chaque tronçon à partir des forces situées à gauche de la coupe, puis on trace la courbe. Le moment est maximal là où l&#x27;effort tranchant s&#x27;annule ou change de signe.</p></details><details><summary>Quelle est la relation entre l&#x27;effort tranchant et le moment fléchissant ?</summary><p>La dérivée du moment fléchissant est l&#x27;effort tranchant (dM/dx = T), et la dérivée de l&#x27;effort tranchant est l&#x27;opposé de la charge répartie (dT/dx = −q).</p></details><details><summary>Où se trouve le moment maximal d&#x27;une poutre ?</summary><p>À l&#x27;endroit où l&#x27;effort tranchant s&#x27;annule ou change de signe. Dans l&#x27;exemple de la page, c&#x27;est sous la charge ponctuelle, à x = 3 m, avec 114 kN·m.</p></details>
+    </section>
+
+    <section class="related">
+      <h2>Dans le même cours</h2>
+      <ul><li><a href="cours-rdm.html">Cours de RDM</a></li><li><a href="reactions-appui-poutre.html">Réactions d&#x27;appui</a></li><li><a href="moment-inertie-centre-gravite.html">Moment d&#x27;inertie</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="./#contact">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
+  </footer>
+
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+  <div class="consent" id="consent" role="dialog" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
+  </div>
+  <script src="consent.js"></script>
+</body>
+</html>

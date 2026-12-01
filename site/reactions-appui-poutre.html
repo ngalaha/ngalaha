@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calcul des réactions d&#x27;appui d&#x27;une poutre : méthode et exemples</title>
+  <meta name="description" content="Comment calculer les réactions d&#x27;appui d&#x27;une poutre isostatique avec la méthode des 3 équations : appuis, charges réparties, console. Exemples chiffrés corrigés.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/reactions-appui-poutre.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Calcul des réactions d&#x27;appui d&#x27;une poutre : méthode et exemples">
+  <meta property="og:description" content="Comment calculer les réactions d&#x27;appui d&#x27;une poutre isostatique avec la méthode des 3 équations : appuis, charges réparties, console. Exemples chiffrés corrigés.">
+  <meta property="og:url" content="https://geniecivilpro.com/reactions-appui-poutre.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Calcul des réactions d'appui d'une poutre", "description": "Comment calculer les réactions d'appui d'une poutre isostatique avec la méthode des 3 équations : appuis, charges réparties, console. Exemples chiffrés corrigés.", "inLanguage": "fr", "url": "https://geniecivilpro.com/reactions-appui-poutre.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/reactions-appui-poutre.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer les réactions d'appui d'une poutre ?", "acceptedAnswer": {"@type": "Answer", "text": "On applique trois équations d'équilibre : la somme des forces horizontales, la somme des forces verticales et la somme des moments sont nulles. On écrit d'abord les moments autour d'un appui pour trouver la réaction de l'autre."}}, {"@type": "Question", "name": "Que faire avec une charge répartie ?", "acceptedAnswer": {"@type": "Answer", "text": "On la remplace par sa résultante, égale à q × L, appliquée au milieu de la zone chargée. Pour 12 kN/m sur 6 m, la résultante est de 72 kN à 3 m."}}, {"@type": "Question", "name": "Qu'est-ce qu'une poutre isostatique ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est une poutre dont les réactions se calculent avec les seules équations d'équilibre, par exemple sur une articulation et un appui simple."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Calcul des réactions d'appui d'une poutre", "item": "https://geniecivilpro.com/reactions-appui-poutre.html"}]}]}</script>
+</head>
+<body>
+  <header class="nav" style="position:absolute">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+    <a class="btn btn-sm" href="./#livres" style="margin-left:auto">Voir les livres</a>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-rdm.html">Cours de RDM</a> › <span>Calcul des réactions d&#x27;appui d&#x27;une poutre</span></nav>
+    <p class="kicker mono">Cours de RDM · chapitre I</p>
+    <h1>Calcul des réactions d&#x27;appui d&#x27;une poutre</h1>
+    <p class="lead">Avant tout calcul de poutre, il faut connaître ce que les appuis lui renvoient : les réactions d'appui. Elles se trouvent avec trois équations d'équilibre, toujours les mêmes.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 1er décembre 2026</p>
+
+    
+<h2>Les trois types d'appuis</h2>
+<table class="data">
+  <thead><tr><th>Appui</th><th>Réactions</th><th>Inconnues</th></tr></thead>
+  <tbody>
+    <tr><td>Appui simple (à rouleaux)</td><td>1 force perpendiculaire à la surface d'appui</td><td>1</td></tr>
+    <tr><td>Articulation</td><td>2 forces (horizontale H et verticale V)</td><td>2</td></tr>
+    <tr><td>Encastrement</td><td>2 forces et 1 moment</td><td>3</td></tr>
+  </tbody>
+</table>
+<p>Une poutre sur une articulation et un appui simple a donc 3 inconnues : on dit qu'elle est <strong>isostatique</strong>, car 3 équations suffisent pour la résoudre.</p>
+
+<h2>La méthode des 3 équations</h2>
+<div class="eq"><b>1.</b> ΣFx = 0 &nbsp;→&nbsp; réaction horizontale<br><b>2.</b> ΣM/A = 0 &nbsp;→&nbsp; réaction de l'appui B<br><b>3.</b> ΣFy = 0 &nbsp;→&nbsp; réaction de l'appui A</div>
+<p>Astuce : écrire l'équilibre des moments <strong>autour d'un appui</strong> élimine la réaction de cet appui, ce qui donne l'autre réaction directement.</p>
+<p>Si la charge est <strong>répartie</strong>, on la remplace d'abord par sa résultante : Q = q × L, placée au milieu de la zone chargée.</p>
+
+<h2>Exemple 1 : deux charges ponctuelles</h2>
+<p>Poutre de longueur L = 6 m, articulée en A et sur appui simple en B. Elle porte P₁ = 20 kN à 2 m de A et P₂ = 30 kN à 4,5 m de A.</p>
+<div class="eq">ΣM/A = 0 : R<sub>B</sub> × 6 − 20 × 2 − 30 × 4,5 = 0<br>R<sub>B</sub> = (40 + 135) / 6 = <b>29,17 kN</b><br><br>ΣFy = 0 : R<sub>A</sub> + R<sub>B</sub> = 20 + 30 = 50<br>R<sub>A</sub> = 50 − 29,17 = <b>20,83 kN</b></div>
+<p><strong>Vérification</strong> : on écrit les moments autour de B. R<sub>A</sub> × 6 − 20 × 4 − 30 × 1,5 = 125 − 80 − 45 = 0. ✓</p>
+
+<h2>Exemple 2 : charge uniformément répartie</h2>
+<p>Même poutre de 6 m, avec q = 12 kN/m sur toute sa longueur. La résultante vaut Q = 12 × 6 = 72 kN, placée à 3 m. Par symétrie, R<sub>A</sub> = R<sub>B</sub> = 72 / 2 = <b>36 kN</b>.</p>
+
+<h2>Exemple 3 : une console (poutre encastrée)</h2>
+<p>Console de longueur 2 m, encastrée à une extrémité, chargée en bout par P = 10 kN. L'encastrement reprend une force verticale V = <b>10 kN</b> et un moment M = P × L = 10 × 2 = <b>20 kN·m</b>. C'est le cas d'un balcon en porte-à-faux.</p>
+
+<h2>Les erreurs les plus fréquentes</h2>
+<ul>
+  <li>Oublier de remplacer la charge répartie par sa résultante (et de la placer au milieu).</li>
+  <li>Se tromper de signe sur un moment : choisir un sens positif et le garder jusqu'au bout.</li>
+  <li>Mélanger les unités : kN, m, kN·m. Écrire toujours les unités à chaque ligne.</li>
+  <li>Ne pas vérifier : un calcul des moments autour de l'autre appui prend 30 secondes.</li>
+</ul>
+
+<p class="callout">Tu peux tester ces calculs sur la <a href="./#top">poutre interactive de la page d'accueil</a> : déplace la charge P et regarde les réactions R<sub>A</sub> et R<sub>B</sub> se recalculer.</p>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=ax98JvHsbS8" rel="noopener" target="_blank">Vidéo : réactions d'appui, la méthode des 3 équations (cours 2)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=Sxf5sM54xlk" rel="noopener" target="_blank">Vidéo : les charges et leur conversion en charge concentrée (cours 1)</a></li>
+</ul>
+
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Tous les calculs corrigés, étape par étape</h2>
+      <p>Cette notion est détaillée dans le Tome 1 (chapitre I) : le principe physique, les formules démontrées, des exemples résolus et des exercices corrigés. Livre PDF, téléchargement immédiat.</p>
+      <a class="btn" href="./#livres">Voir les livres de RDM <i aria-hidden="true">→</i></a>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Comment calculer les réactions d&#x27;appui d&#x27;une poutre ?</summary><p>On applique trois équations d&#x27;équilibre : la somme des forces horizontales, la somme des forces verticales et la somme des moments sont nulles. On écrit d&#x27;abord les moments autour d&#x27;un appui pour trouver la réaction de l&#x27;autre.</p></details><details><summary>Que faire avec une charge répartie ?</summary><p>On la remplace par sa résultante, égale à q × L, appliquée au milieu de la zone chargée. Pour 12 kN/m sur 6 m, la résultante est de 72 kN à 3 m.</p></details><details><summary>Qu&#x27;est-ce qu&#x27;une poutre isostatique ?</summary><p>C&#x27;est une poutre dont les réactions se calculent avec les seules équations d&#x27;équilibre, par exemple sur une articulation et un appui simple.</p></details>
+    </section>
+
+    <section class="related">
+      <h2>Dans le même cours</h2>
+      <ul><li><a href="cours-rdm.html">Cours de RDM</a></li><li><a href="diagrammes-effort-tranchant-moment-flechissant.html">Diagrammes N, T, M</a></li><li><a href="moment-inertie-centre-gravite.html">Moment d&#x27;inertie</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="./#contact">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
+  </footer>
+
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+  <div class="consent" id="consent" role="dialog" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
+  </div>
+  <script src="consent.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cours de RDM : résistance des matériaux, exercices corrigés</title>
+  <meta name="description" content="Cours de RDM (résistance des matériaux) expliqué simplement : réactions d&#x27;appui, diagrammes N T M, moment d&#x27;inertie, flexion, treillis. Exemples chiffrés et exercices corrigés.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/cours-rdm.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cours de RDM : résistance des matériaux, exercices corrigés">
+  <meta property="og:description" content="Cours de RDM (résistance des matériaux) expliqué simplement : réactions d&#x27;appui, diagrammes N T M, moment d&#x27;inertie, flexion, treillis. Exemples chiffrés et exercices corrigés.">
+  <meta property="og:url" content="https://geniecivilpro.com/cours-rdm.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Cours de RDM : la résistance des matériaux, pas à pas", "description": "Cours de RDM (résistance des matériaux) expliqué simplement : réactions d'appui, diagrammes N T M, moment d'inertie, flexion, treillis. Exemples chiffrés et exercices corrigés.", "inLanguage": "fr", "url": "https://geniecivilpro.com/cours-rdm.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la différence entre RDM et mécanique des structures ?", "acceptedAnswer": {"@type": "Answer", "text": "La RDM traite surtout les pièces élancées (poutres, poteaux) avec des hypothèses simplificatrices. La mécanique des structures est plus générale et couvre aussi les structures complexes. Pour apprendre à calculer une poutre, la RDM est le bon point de départ."}}, {"@type": "Question", "name": "Par quoi commencer pour apprendre la RDM ?", "acceptedAnswer": {"@type": "Answer", "text": "Par la statique : savoir calculer les réactions d'appui d'une poutre. Ensuite viennent les diagrammes N, T, M, puis les caractéristiques de la section (centre de gravité, moment d'inertie), puis les contraintes."}}, {"@type": "Question", "name": "Existe-t-il des exercices corrigés de RDM ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : les deux livres de Pierre Ngalaha contiennent plus de 110 exercices corrigés pas à pas, et plusieurs épreuves corrigées sont disponibles en vidéo gratuite."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}]}]}</script>
+</head>
+<body>
+  <header class="nav" style="position:absolute">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+    <a class="btn btn-sm" href="./#livres" style="margin-left:auto">Voir les livres</a>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <span>Cours de RDM</span></nav>
+    <p class="kicker mono">Cours gratuit</p>
+    <h1>Cours de RDM : la résistance des matériaux, pas à pas</h1>
+    <p class="lead">La RDM (résistance des matériaux) permet de savoir si une poutre, un poteau ou une dalle va tenir sous les charges qu'on lui applique. Voici le plan d'un cours complet, avec une page gratuite par notion : un principe, une formule, un exemple chiffré.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 1er décembre 2026</p>
+
+    
+<h2>À quoi sert la RDM ?</h2>
+<p>La résistance des matériaux calcule les <strong>efforts</strong> à l'intérieur d'une pièce (effort normal, effort tranchant, moment fléchissant), puis vérifie que les <strong>contraintes</strong> et les <strong>déformations</strong> restent acceptables. C'est la base du calcul d'une poutre, d'un plancher, d'une semelle ou d'un treillis, que ce soit en béton armé, en acier ou en bois.</p>
+
+<h2>Le plan du cours, dans l'ordre</h2>
+<ol class="steps">
+  <li><a href="reactions-appui-poutre.html"><strong>Réactions d'appui</strong></a> : ce que les appuis renvoient à la poutre (statique, méthode des 3 équations).</li>
+  <li><a href="diagrammes-effort-tranchant-moment-flechissant.html"><strong>Diagrammes N, T, M</strong></a> : effort normal, effort tranchant et moment fléchissant le long de la poutre.</li>
+  <li><a href="moment-inertie-centre-gravite.html"><strong>Centre de gravité et moment d'inertie</strong></a> : les caractéristiques d'une section (théorème de Huygens).</li>
+  <li>Traction, compression et cisaillement : la loi de Hooke et les contraintes simples.</li>
+  <li>Flexion simple : la contrainte σ = M·v / I et la vérification d'une section.</li>
+  <li>Treillis, déformations, poutres continues, torsion et flambement : la suite du cours (Tome 2).</li>
+  <li><a href="ferraillage-poutre-beton-arme.html"><strong>Application au béton armé</strong></a> : calculer les armatures d'une poutre à l'ELU.</li>
+</ol>
+
+<h2>Les vidéos gratuites correspondantes</h2>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=Sxf5sM54xlk" rel="noopener" target="_blank">Cours 1 : les charges et leur conversion en charge concentrée</a></li>
+  <li><a href="https://www.youtube.com/watch?v=ax98JvHsbS8" rel="noopener" target="_blank">Cours 2 : réactions d'appui, la méthode des 3 équations</a></li>
+  <li><a href="https://www.youtube.com/watch?v=9GeLu1VhPnQ" rel="noopener" target="_blank">Cours 3 : les efforts internes N, T, M</a></li>
+  <li><a href="https://www.youtube.com/watch?v=aUsqLQZyETA" rel="noopener" target="_blank">Cours 4 : le formulaire rapide de T(x) et M(x)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=iwL26fqn1GA" rel="noopener" target="_blank">Cours 5 : le centre de gravité (formule et 2 exercices)</a></li>
+</ul>
+
+<h2>Pour qui est ce cours ?</h2>
+<p>Pour les étudiants en génie civil (BTS, DUT, licence, école d'ingénieurs), les techniciens, les dessinateurs et les professionnels du bâtiment. Aucun niveau n'est requis : on part des unités et de la statique.</p>
+
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Tous les calculs corrigés, étape par étape</h2>
+      <p>Cette notion est détaillée dans le Tome 1 et Tome 2 : le principe physique, les formules démontrées, des exemples résolus et des exercices corrigés. Livre PDF, téléchargement immédiat.</p>
+      <a class="btn" href="./#livres">Voir les livres de RDM <i aria-hidden="true">→</i></a>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quelle est la différence entre RDM et mécanique des structures ?</summary><p>La RDM traite surtout les pièces élancées (poutres, poteaux) avec des hypothèses simplificatrices. La mécanique des structures est plus générale et couvre aussi les structures complexes. Pour apprendre à calculer une poutre, la RDM est le bon point de départ.</p></details><details><summary>Par quoi commencer pour apprendre la RDM ?</summary><p>Par la statique : savoir calculer les réactions d&#x27;appui d&#x27;une poutre. Ensuite viennent les diagrammes N, T, M, puis les caractéristiques de la section (centre de gravité, moment d&#x27;inertie), puis les contraintes.</p></details><details><summary>Existe-t-il des exercices corrigés de RDM ?</summary><p>Oui : les deux livres de Pierre Ngalaha contiennent plus de 110 exercices corrigés pas à pas, et plusieurs épreuves corrigées sont disponibles en vidéo gratuite.</p></details>
+    </section>
+
+    <section class="related">
+      <h2>Dans le même cours</h2>
+      <ul><li><a href="reactions-appui-poutre.html">Réactions d&#x27;appui</a></li><li><a href="diagrammes-effort-tranchant-moment-flechissant.html">Diagrammes N, T, M</a></li><li><a href="moment-inertie-centre-gravite.html">Moment d&#x27;inertie</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="./#contact">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
+  </footer>
+
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+  <div class="consent" id="consent" role="dialog" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
+  </div>
+  <script src="consent.js"></script>
+</body>
+</html>
