@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descente de charges d&#x27;un bâtiment : méthode et exemple de poteau</title>
+  <meta name="description" content="Faire une descente de charges : surface d&#x27;influence, charges G et Q, ELU et ELS. Exemple chiffré sur un poteau de 3 niveaux (étudiants, élèves ingénieurs).">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/descente-de-charges.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Descente de charges d&#x27;un bâtiment : méthode et exemple de poteau">
+  <meta property="og:description" content="Faire une descente de charges : surface d&#x27;influence, charges G et Q, ELU et ELS. Exemple chiffré sur un poteau de 3 niveaux (étudiants, élèves ingénieurs).">
+  <meta property="og:url" content="https://geniecivilpro.com/descente-de-charges.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Descente de charges : méthode et exemple sur un poteau", "description": "Faire une descente de charges : surface d'influence, charges G et Q, ELU et ELS. Exemple chiffré sur un poteau de 3 niveaux (étudiants, élèves ingénieurs).", "inLanguage": "fr", "url": "https://geniecivilpro.com/descente-de-charges.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/descente-de-charges.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu'est-ce qu'une descente de charges ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est le calcul des charges qui s'accumulent du toit jusqu'aux fondations, niveau par niveau, pour connaître l'effort que reprend chaque poteau, chaque mur et chaque semelle."}}, {"@type": "Question", "name": "Quelle différence entre ELU et ELS pour une descente de charges ?", "acceptedAnswer": {"@type": "Answer", "text": "L'ELU (1,35 G + 1,5 Q) sert à vérifier la résistance des éléments en béton armé. L'ELS (G + Q) sert à vérifier la contrainte du sol et le comportement en service."}}, {"@type": "Question", "name": "Comment trouver la surface d'influence d'un poteau ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est la zone de plancher qui revient au poteau, limitée par les mi-portées des poutres voisines. Dans l'exemple de la page, elle fait 4 m × 5 m = 20 m²."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Descente de charges : méthode et exemple sur un poteau", "item": "https://geniecivilpro.com/descente-de-charges.html"}]}]}</script>
+</head>
+<body>
+  <header class="nav" style="position:absolute">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+    <a class="btn btn-sm" href="./#livres" style="margin-left:auto">Voir les livres</a>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-rdm.html">Cours de RDM</a> › <span>Descente de charges : méthode et exemple sur un poteau</span></nav>
+    <p class="kicker mono">Béton armé · du plancher aux fondations</p>
+    <h1>Descente de charges : méthode et exemple sur un poteau</h1>
+    <p class="lead">La descente de charges suit le poids d'un bâtiment du toit jusqu'aux fondations : on additionne, niveau par niveau, ce que chaque poteau ou chaque mur reçoit. C'est le point de départ du calcul d'un poteau et d'une semelle.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 1er décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    
+<h2>Le principe</h2>
+<p>Chaque plancher repose sur des poutres, qui reposent sur des poteaux. Un poteau reprend donc <strong>la part de plancher qui l'entoure</strong> : sa « surface d'influence ». On calcule les charges sur cette surface, on ajoute le poids du poteau, puis on cumule de haut en bas.</p>
+
+<h2>Les deux familles de charges</h2>
+<ul>
+  <li><strong>G</strong>, les charges permanentes : poids de la dalle, des revêtements, des cloisons, du poteau lui-même. Béton armé : 25 kN/m³.</li>
+  <li><strong>Q</strong>, les charges d'exploitation : personnes, mobilier. Pour un logement, on retient en général 1,5 kN/m² sur les planchers courants (valeur de l'Eurocode 1, à adapter à l'usage et au pays).</li>
+</ul>
+
+<h2>Les combinaisons</h2>
+<div class="eq">ELU (calcul de résistance) : &nbsp; N<sub>u</sub> = 1,35 G + 1,5 Q<br>ELS (sol, fissuration) : &nbsp; N<sub>ser</sub> = G + Q</div>
+
+<h2>Les étapes de la méthode</h2>
+<ol class="steps">
+  <li>Repérer le poteau et tracer sa <strong>surface d'influence</strong> : la zone de plancher qui lui revient, limitée par les mi-portées des poutres voisines.</li>
+  <li>Calculer les charges surfaciques : g (dalle + revêtements) et q (exploitation) en kN/m².</li>
+  <li>Multiplier par la surface d'influence, puis ajouter le poids propre du poteau.</li>
+  <li>Cumuler niveau par niveau, en partant du dernier plancher.</li>
+  <li>Écrire N<sub>u</sub> et N<sub>ser</sub> à la base du poteau.</li>
+</ol>
+
+<h2>Exemple chiffré : un poteau central sur 3 niveaux</h2>
+<p>Poteau de 30 × 30 cm, hauteur d'étage 3 m, surface d'influence de 4,0 m × 5,0 m = 20 m² à chaque niveau. Dalle en béton armé de 20 cm, revêtements et cloisons légères 2,0 kN/m², exploitation q = 1,5 kN/m². Trois niveaux identiques, sans réduction des charges d'exploitation (hypothèse simplificatrice).</p>
+<div class="eq"><b>Charges surfaciques</b><br>dalle : 0,20 × 25 = 5,0 kN/m²<br>g = 5,0 + 2,0 = <b>7,0 kN/m²</b> &nbsp;;&nbsp; q = <b>1,5 kN/m²</b><br><br><b>Un niveau</b><br>G<sub>1</sub> = 7,0 × 20 + (0,30 × 0,30 × 3 × 25) = 140 + 6,75 = <b>146,75 kN</b><br>Q<sub>1</sub> = 1,5 × 20 = <b>30 kN</b><br>N<sub>u,1</sub> = 1,35 × 146,75 + 1,5 × 30 = <b>243,11 kN</b><br><br><b>Trois niveaux, à la base du poteau</b><br>G = 3 × 146,75 = <b>440,25 kN</b> &nbsp;;&nbsp; Q = 3 × 30 = <b>90 kN</b><br>N<sub>u</sub> = 3 × 243,11 = <b>729,3 kN</b><br>N<sub>ser</sub> = 440,25 + 90 = <b>530,25 kN</b></div>
+<p>Ces deux valeurs servent ensuite à ferrailler le poteau (N<sub>u</sub>) et à dimensionner sa semelle (N<sub>ser</sub>) : voir la page <a href="dimensionnement-semelle-isolee.html">dimensionnement d'une semelle isolée</a>.</p>
+
+<h2>Les erreurs les plus fréquentes</h2>
+<ul>
+  <li>Oublier le poids propre du poteau, ou des poutres si elles ne sont pas déjà comptées.</li>
+  <li>Prendre la mauvaise surface d'influence : elle va jusqu'à la mi-portée de chaque travée voisine, pas jusqu'à la poutre elle-même.</li>
+  <li>Mélanger les combinaisons : N<sub>u</sub> (1,35 G + 1,5 Q) pour la résistance du béton armé, N<sub>ser</sub> (G + Q) pour la contrainte du sol.</li>
+  <li>Ne pas tenir compte de la continuité des poutres : les poteaux de rive et d'angle reçoivent moins, les poteaux voisins du poteau central reçoivent plus qu'une simple surface d'influence.</li>
+</ul>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=h6wijNNmm0o" rel="noopener" target="_blank">Vidéo : quelle zone porte ce poteau ? Descente de charges, exemple complet</a></li>
+  <li><a href="https://www.youtube.com/watch?v=AELSyrFYbmU" rel="noopener" target="_blank">Vidéo : où va le poids d'un bâtiment, la descente des charges</a></li>
+</ul>
+
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Tous les calculs corrigés, étape par étape</h2>
+      <p>Cette notion est détaillée dans le Tome 1 (statique et charges) : le principe physique, les formules démontrées, des exemples résolus et des exercices corrigés. Livre PDF, téléchargement immédiat.</p>
+      <a class="btn" href="./#livres">Voir les livres de RDM <i aria-hidden="true">→</i></a>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Qu&#x27;est-ce qu&#x27;une descente de charges ?</summary><p>C&#x27;est le calcul des charges qui s&#x27;accumulent du toit jusqu&#x27;aux fondations, niveau par niveau, pour connaître l&#x27;effort que reprend chaque poteau, chaque mur et chaque semelle.</p></details><details><summary>Quelle différence entre ELU et ELS pour une descente de charges ?</summary><p>L&#x27;ELU (1,35 G + 1,5 Q) sert à vérifier la résistance des éléments en béton armé. L&#x27;ELS (G + Q) sert à vérifier la contrainte du sol et le comportement en service.</p></details><details><summary>Comment trouver la surface d&#x27;influence d&#x27;un poteau ?</summary><p>C&#x27;est la zone de plancher qui revient au poteau, limitée par les mi-portées des poutres voisines. Dans l&#x27;exemple de la page, elle fait 4 m × 5 m = 20 m².</p></details>
+    </section>
+
+    <section class="related">
+      <h2>Dans le même cours</h2>
+      <ul><li><a href="cours-rdm.html">Cours de RDM</a></li><li><a href="reactions-appui-poutre.html">Réactions d&#x27;appui</a></li><li><a href="diagrammes-effort-tranchant-moment-flechissant.html">Diagrammes N, T, M</a></li><li><a href="moment-inertie-centre-gravite.html">Moment d&#x27;inertie</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="dimensionnement-semelle-isolee.html">Semelle isolée</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="./#contact">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
+  </footer>
+
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+  <div class="consent" id="consent" role="dialog" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
+  </div>
+  <script src="consent.js"></script>
+</body>
+</html>

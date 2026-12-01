@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dimensionnement d&#x27;une semelle isolée : dimensions et armatures</title>
+  <meta name="description" content="Calculer une semelle isolée : surface selon le sol, hauteur par la méthode des bielles, armatures. Exemple chiffré pour étudiants et élèves ingénieurs.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/dimensionnement-semelle-isolee.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dimensionnement d&#x27;une semelle isolée : dimensions et armatures">
+  <meta property="og:description" content="Calculer une semelle isolée : surface selon le sol, hauteur par la méthode des bielles, armatures. Exemple chiffré pour étudiants et élèves ingénieurs.">
+  <meta property="og:url" content="https://geniecivilpro.com/dimensionnement-semelle-isolee.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Dimensionnement d'une semelle isolée sous poteau", "description": "Calculer une semelle isolée : surface selon le sol, hauteur par la méthode des bielles, armatures. Exemple chiffré pour étudiants et élèves ingénieurs.", "inLanguage": "fr", "url": "https://geniecivilpro.com/dimensionnement-semelle-isolee.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/dimensionnement-semelle-isolee.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer les dimensions d'une semelle isolée ?", "acceptedAnswer": {"@type": "Answer", "text": "On divise la charge de service N_ser par la contrainte admissible du sol pour obtenir la surface, puis on prend une semelle carrée dont le côté est la racine de cette surface, arrondi au-dessus. On vérifie ensuite avec le poids propre de la semelle."}}, {"@type": "Question", "name": "Comment trouver la hauteur d'une semelle isolée ?", "acceptedAnswer": {"@type": "Answer", "text": "Par la méthode des bielles : d ≥ (A − a) / 4, où A est le côté de la semelle et a celui du poteau. Pour une semelle de 1,70 m sous un poteau de 30 cm, d ≥ 0,35 m."}}, {"@type": "Question", "name": "Quelle charge utiliser pour les armatures de la semelle ?", "acceptedAnswer": {"@type": "Answer", "text": "La charge à l'ELU, N_u = 1,35 G + 1,5 Q, dans la formule A_s = N_u (A − a) / (8 d f_su). La charge ELS sert uniquement à dimensionner la surface au contact du sol."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Dimensionnement d'une semelle isolée sous poteau", "item": "https://geniecivilpro.com/dimensionnement-semelle-isolee.html"}]}]}</script>
+</head>
+<body>
+  <header class="nav" style="position:absolute">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+    <a class="btn btn-sm" href="./#livres" style="margin-left:auto">Voir les livres</a>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-rdm.html">Cours de RDM</a> › <span>Dimensionnement d&#x27;une semelle isolée sous poteau</span></nav>
+    <p class="kicker mono">Béton armé · fondations</p>
+    <h1>Dimensionnement d&#x27;une semelle isolée sous poteau</h1>
+    <p class="lead">Une semelle isolée répartit la charge d'un poteau sur le sol. On la dimensionne en trois temps : la surface (pour que le sol tienne), la hauteur (pour que le béton résiste), les armatures (pour reprendre la traction).</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 1er décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    
+<p class="callout">Page pédagogique. Elle présente la méthode des bielles, classique pour une semelle isolée sous charge centrée. Un ouvrage réel exige aussi une étude de sol, les vérifications au poinçonnement et à l'effort tranchant, et la validation par un professionnel qualifié selon les règles du pays.</p>
+
+<h2>Les données de départ</h2>
+<p>On reprend le poteau de la page <a href="descente-de-charges.html">descente de charges</a> : poteau de 30 × 30 cm, <strong>N<sub>u</sub> = 729,3 kN</strong> et <strong>N<sub>ser</sub> = 530,25 kN</strong>. Le sol admet une contrainte de calcul σ<sub>sol</sub> = 0,20 MPa = 200 kN/m² (donnée de l'étude de sol). Béton C25/30, acier B500.</p>
+
+<h2>Étape 1 : la surface de la semelle</h2>
+<div class="eq">S ≥ N<sub>ser</sub> / σ<sub>sol</sub> = 530,25 / 200 = 2,65 m²<br>Semelle carrée : A ≥ √2,65 = 1,63 m &nbsp;→ on prend <b>A = B = 1,70 m</b> (S = 2,89 m²)</div>
+<p><strong>Vérification avec le poids propre de la semelle</strong> (hauteur estimée 0,45 m) :</p>
+<div class="eq">poids semelle = 2,89 × 0,45 × 25 = 32,5 kN<br>σ = (530,25 + 32,5) / 2,89 = <b>194,7 kN/m²</b> ≤ 200 kN/m² ✓</div>
+
+<h2>Étape 2 : la hauteur (méthode des bielles)</h2>
+<p>La charge du poteau se transmet au sol par des « bielles » de béton comprimé inclinées. Pour qu'elles tiennent, la hauteur utile d doit vérifier :</p>
+<div class="eq">d ≥ (A − a) / 4 &nbsp;&nbsp; avec a = 0,30 m (côté du poteau)<br>d ≥ (1,70 − 0,30) / 4 = 0,35 m</div>
+<p>On prend <b>d = 0,40 m</b>, donc une hauteur totale <b>h = 0,45 m</b> (enrobage et demi-diamètre d'acier d'environ 5 cm).</p>
+
+<h2>Étape 3 : les armatures</h2>
+<p>Les bielles poussent latéralement : le bas de la semelle est tendu. Pour une charge centrée, la section d'acier dans chaque direction vaut :</p>
+<div class="eq">A<sub>s</sub> = N<sub>u</sub> × (A − a) / (8 × d × f<sub>su</sub>) &nbsp;&nbsp; avec f<sub>su</sub> = 500 / 1,15 = 434,8 MPa<br>A<sub>s</sub> = 0,7293 × (1,70 − 0,30) / (8 × 0,40 × 434,8) = 7,34 × 10⁻⁴ m² = <b>7,34 cm² par direction</b></div>
+<p><strong>Choix des barres</strong> : 7 HA12 par direction = 7 × 1,13 = 7,92 cm² &gt; 7,34 cm² ✓ (espacement d'environ 26 cm).</p>
+
+<h2>Résultat</h2>
+<table class="data">
+  <thead><tr><th>Élément</th><th>Valeur</th></tr></thead>
+  <tbody>
+    <tr><td>Dimensions en plan</td><td>1,70 m × 1,70 m</td></tr>
+    <tr><td>Hauteur</td><td>0,45 m (d = 0,40 m)</td></tr>
+    <tr><td>Armatures inférieures</td><td>7 HA12 dans chaque direction</td></tr>
+    <tr><td>Contrainte sur le sol</td><td>194,7 kN/m² ≤ 200 kN/m²</td></tr>
+  </tbody>
+</table>
+
+<h2>Les erreurs les plus fréquentes</h2>
+<ul>
+  <li>Dimensionner la surface avec N<sub>u</sub> au lieu de N<sub>ser</sub> : le sol se vérifie à l'ELS.</li>
+  <li>Oublier le poids propre de la semelle et du remblai au-dessus.</li>
+  <li>Utiliser N<sub>ser</sub> pour les armatures : elles se calculent à l'ELU avec N<sub>u</sub>.</li>
+  <li>Choisir une semelle trop mince : la méthode des bielles impose d ≥ (A − a)/4.</li>
+</ul>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=dlT544rco7I" rel="noopener" target="_blank">Vidéo : cette semelle va-t-elle tenir ? Dimensionnement d'une semelle isolée, calcul complet</a></li>
+  <li><a href="https://www.youtube.com/watch?v=qUgyK6QVxO4" rel="noopener" target="_blank">Vidéo : semelle isolée sous un poteau, correction d'épreuve RDM-BA</a></li>
+  <li><a href="https://www.youtube.com/watch?v=z7VPoL6C5rY" rel="noopener" target="_blank">Vidéo : semelle isolée ou semelle filante, à savoir</a></li>
+</ul>
+
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Tous les calculs corrigés, étape par étape</h2>
+      <p>Cette notion est détaillée dans le Tome 2 et bases du Tome 1 : le principe physique, les formules démontrées, des exemples résolus et des exercices corrigés. Livre PDF, téléchargement immédiat.</p>
+      <a class="btn" href="./#livres">Voir les livres de RDM <i aria-hidden="true">→</i></a>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Comment calculer les dimensions d&#x27;une semelle isolée ?</summary><p>On divise la charge de service N_ser par la contrainte admissible du sol pour obtenir la surface, puis on prend une semelle carrée dont le côté est la racine de cette surface, arrondi au-dessus. On vérifie ensuite avec le poids propre de la semelle.</p></details><details><summary>Comment trouver la hauteur d&#x27;une semelle isolée ?</summary><p>Par la méthode des bielles : d ≥ (A − a) / 4, où A est le côté de la semelle et a celui du poteau. Pour une semelle de 1,70 m sous un poteau de 30 cm, d ≥ 0,35 m.</p></details><details><summary>Quelle charge utiliser pour les armatures de la semelle ?</summary><p>La charge à l&#x27;ELU, N_u = 1,35 G + 1,5 Q, dans la formule A_s = N_u (A − a) / (8 d f_su). La charge ELS sert uniquement à dimensionner la surface au contact du sol.</p></details>
+    </section>
+
+    <section class="related">
+      <h2>Dans le même cours</h2>
+      <ul><li><a href="cours-rdm.html">Cours de RDM</a></li><li><a href="reactions-appui-poutre.html">Réactions d&#x27;appui</a></li><li><a href="diagrammes-effort-tranchant-moment-flechissant.html">Diagrammes N, T, M</a></li><li><a href="moment-inertie-centre-gravite.html">Moment d&#x27;inertie</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="descente-de-charges.html">Descente de charges</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="./#contact">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
+  </footer>
+
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+  <div class="consent" id="consent" role="dialog" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
+  </div>
+  <script src="consent.js"></script>
+</body>
+</html>
