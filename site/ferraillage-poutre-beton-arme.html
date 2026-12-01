@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferraillage d&#x27;une poutre en béton armé : calcul à l&#x27;ELU</title>
+  <meta name="description" content="Calculer la section d&#x27;armatures d&#x27;une poutre en béton armé en flexion simple à l&#x27;ELU (Eurocode 2) : méthode, formules et exemple chiffré avec choix des barres HA.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/ferraillage-poutre-beton-arme.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ferraillage d&#x27;une poutre en béton armé : calcul à l&#x27;ELU">
+  <meta property="og:description" content="Calculer la section d&#x27;armatures d&#x27;une poutre en béton armé en flexion simple à l&#x27;ELU (Eurocode 2) : méthode, formules et exemple chiffré avec choix des barres HA.">
+  <meta property="og:url" content="https://geniecivilpro.com/ferraillage-poutre-beton-arme.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Ferraillage d'une poutre en béton armé : calcul à l'ELU", "description": "Calculer la section d'armatures d'une poutre en béton armé en flexion simple à l'ELU (Eurocode 2) : méthode, formules et exemple chiffré avec choix des barres HA.", "inLanguage": "fr", "url": "https://geniecivilpro.com/ferraillage-poutre-beton-arme.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/ferraillage-poutre-beton-arme.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la section d'acier d'une poutre en béton armé ?", "acceptedAnswer": {"@type": "Answer", "text": "On calcule le moment de calcul M_Ed, le moment réduit μ = M_Ed / (b d² f_cd), puis α, le bras de levier z = d(1 − 0,4α) et enfin A_s = M_Ed / (z f_yd). On choisit ensuite des barres dont la section dépasse A_s."}}, {"@type": "Question", "name": "Que signifie ELU en béton armé ?", "acceptedAnswer": {"@type": "Answer", "text": "L'ELU est l'état limite ultime : le calcul de la résistance de la poutre avec des charges majorées (1,35 G + 1,5 Q) et des matériaux minorés par des coefficients de sécurité."}}, {"@type": "Question", "name": "Combien de barres HA faut-il pour une poutre de 5 m ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend des charges et de la section. Dans l'exemple de la page (poutre 25 × 50 cm, g = 12 kN/m, q = 6 kN/m), il faut 4,23 cm² d'acier, soit 3 HA14 (4,62 cm²)."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Ferraillage d'une poutre en béton armé : calcul à l'ELU", "item": "https://geniecivilpro.com/ferraillage-poutre-beton-arme.html"}]}]}</script>
+</head>
+<body>
+  <header class="nav" style="position:absolute">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+    <a class="btn btn-sm" href="./#livres" style="margin-left:auto">Voir les livres</a>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-rdm.html">Cours de RDM</a> › <span>Ferraillage d&#x27;une poutre en béton armé : calcul à l&#x27;ELU</span></nav>
+    <p class="kicker mono">Béton armé · Eurocode 2</p>
+    <h1>Ferraillage d&#x27;une poutre en béton armé : calcul à l&#x27;ELU</h1>
+    <p class="lead">Dans une poutre en béton armé, le béton reprend la compression et l'acier reprend la traction. Voici la méthode simplifiée pour trouver la section d'acier d'une poutre rectangulaire en flexion simple, avec un exemple chiffré.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 1er décembre 2026</p>
+
+    
+<p class="callout">Page pédagogique. Elle présente la méthode de l'Eurocode 2 pour une poutre rectangulaire en flexion simple, sans armatures comprimées. Le dimensionnement d'un ouvrage réel demande aussi la vérification de l'effort tranchant, de la flèche, de la fissuration et des dispositions constructives, et doit être validé par un professionnel qualifié selon les règles du pays.</p>
+
+<h2>Le principe</h2>
+<p>Sous un moment fléchissant positif, la partie haute de la section est comprimée (béton) et la partie basse est tendue : le béton fissure et <strong>l'acier reprend toute la traction</strong>. À l'équilibre, le moment est repris par un « couple » : la force de compression du béton F<sub>c</sub> et la force de traction de l'acier F<sub>s</sub>, séparées par le bras de levier z.</p>
+<div class="eq">M<sub>Ed</sub> = F<sub>s</sub> × z = A<sub>s</sub> × f<sub>yd</sub> × z</div>
+
+<h2>Les données de calcul</h2>
+<ul>
+  <li>f<sub>cd</sub> = f<sub>ck</sub> / γ<sub>c</sub> (avec γ<sub>c</sub> = 1,5 ; pour un béton C25/30 : 25 / 1,5 = 16,67 MPa). Le coefficient α<sub>cc</sub> dépend de l'annexe nationale du pays : il est pris égal à 1 dans cet exemple.</li>
+  <li>f<sub>yd</sub> = f<sub>yk</sub> / γ<sub>s</sub> (avec γ<sub>s</sub> = 1,15 ; pour un acier B500 : 500 / 1,15 = 434,8 MPa).</li>
+  <li>d : hauteur utile, de la fibre comprimée au centre de gravité des aciers tendus.</li>
+</ul>
+
+<h2>La méthode simplifiée à l'ELU</h2>
+<div class="eq"><b>1.</b> Moment réduit : &nbsp; μ = M<sub>Ed</sub> / (b × d² × f<sub>cd</sub>)<br><b>2.</b> Vérifier &nbsp; μ ≤ μ<sub>lu</sub> ≈ 0,372 &nbsp;(acier B500, f<sub>ck</sub> ≤ 50 MPa) : pas d'armatures comprimées<br><b>3.</b> α = 1,25 × (1 − √(1 − 2μ))<br><b>4.</b> Bras de levier : &nbsp; z = d × (1 − 0,4α)<br><b>5.</b> Section d'acier : &nbsp; A<sub>s</sub> = M<sub>Ed</sub> / (z × f<sub>yd</sub>)</div>
+
+<h2>Exemple chiffré</h2>
+<p>Poutre rectangulaire de 25 cm × 50 cm (hauteur utile d = 45 cm), sur deux appuis, portée 5 m. Béton C25/30, acier B500. Charges : permanentes g = 12 kN/m, d'exploitation q = 6 kN/m.</p>
+<div class="eq"><b>Charge à l'ELU</b><br>p<sub>u</sub> = 1,35 × 12 + 1,5 × 6 = 25,2 kN/m<br><br><b>Moment à mi-portée</b><br>M<sub>Ed</sub> = p<sub>u</sub> × L² / 8 = 25,2 × 5² / 8 = <b>78,75 kN·m</b><br><br><b>Moment réduit</b><br>μ = 0,07875 / (0,25 × 0,45² × 16,67) = <b>0,0933</b> &nbsp;(inférieur à 0,372 : pas d'acier comprimé)<br><br>α = 1,25 × (1 − √(1 − 2 × 0,0933)) = 0,1227<br>z = 0,45 × (1 − 0,4 × 0,1227) = <b>0,428 m</b><br><br><b>Section d'acier</b><br>A<sub>s</sub> = 0,07875 / (0,428 × 434,8) = 4,23 × 10⁻⁴ m² = <b>4,23 cm²</b></div>
+<p><strong>Choix des barres</strong> : 3 HA14 = 3 × 1,54 = 4,62 cm², soit plus que 4,23 cm². ✓</p>
+<p><strong>Armature minimale</strong> : A<sub>s,min</sub> = 0,26 × (f<sub>ctm</sub> / f<sub>yk</sub>) × b × d = 0,26 × (2,6 / 500) × 250 × 450 ≈ 152 mm² = 1,52 cm², bien inférieure à 4,62 cm². ✓</p>
+
+<h2>Et au Canada ?</h2>
+<p>Au Québec, la norme canadienne CSA A23.3 s'applique, avec d'autres coefficients de sécurité et des barres désignées en 10M, 15M, 20M… La méthode du couple interne reste la même, mais les valeurs numériques diffèrent. Une équivalence entre les barres 15M et Ø16 est présentée dans la vidéo ci-dessous.</p>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=Rld_bCOsEVg" rel="noopener" target="_blank">Vidéo : poutre en béton armé de 5 m, combien de barres d'acier ? Le calcul complet</a></li>
+  <li><a href="https://www.youtube.com/watch?v=86YBRsnJjEc" rel="noopener" target="_blank">Vidéo : poutre en béton armé, combien de barres d'acier ? (Eurocode, pas à pas)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=22Kz9RgcVBM" rel="noopener" target="_blank">Vidéo : 15M ou Ø16, même section mais pas la même résistance (CSA et Eurocode)</a></li>
+</ul>
+
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Tous les calculs corrigés, étape par étape</h2>
+      <p>Cette notion est détaillée dans le Tome 1 et Tome 2 (bases de la flexion) : le principe physique, les formules démontrées, des exemples résolus et des exercices corrigés. Livre PDF, téléchargement immédiat.</p>
+      <a class="btn" href="./#livres">Voir les livres de RDM <i aria-hidden="true">→</i></a>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Comment calculer la section d&#x27;acier d&#x27;une poutre en béton armé ?</summary><p>On calcule le moment de calcul M_Ed, le moment réduit μ = M_Ed / (b d² f_cd), puis α, le bras de levier z = d(1 − 0,4α) et enfin A_s = M_Ed / (z f_yd). On choisit ensuite des barres dont la section dépasse A_s.</p></details><details><summary>Que signifie ELU en béton armé ?</summary><p>L&#x27;ELU est l&#x27;état limite ultime : le calcul de la résistance de la poutre avec des charges majorées (1,35 G + 1,5 Q) et des matériaux minorés par des coefficients de sécurité.</p></details><details><summary>Combien de barres HA faut-il pour une poutre de 5 m ?</summary><p>Cela dépend des charges et de la section. Dans l&#x27;exemple de la page (poutre 25 × 50 cm, g = 12 kN/m, q = 6 kN/m), il faut 4,23 cm² d&#x27;acier, soit 3 HA14 (4,62 cm²).</p></details>
+    </section>
+
+    <section class="related">
+      <h2>Dans le même cours</h2>
+      <ul><li><a href="cours-rdm.html">Cours de RDM</a></li><li><a href="reactions-appui-poutre.html">Réactions d&#x27;appui</a></li><li><a href="diagrammes-effort-tranchant-moment-flechissant.html">Diagrammes N, T, M</a></li><li><a href="moment-inertie-centre-gravite.html">Moment d&#x27;inertie</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="./#contact">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
+  </footer>
+
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+  <div class="consent" id="consent" role="dialog" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
+  </div>
+  <script src="consent.js"></script>
+</body>
+</html>
