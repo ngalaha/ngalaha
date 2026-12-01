@@ -47,11 +47,27 @@
 <p>Exemple : rectangle 25 cm × 50 cm (largeur × hauteur).</p>
 <div class="eq">I = 25 × 50³ / 12 = <b>260 417 cm⁴</b><br>W = 25 × 50² / 6 = <b>10 417 cm³</b></div>
 
+
+<figure class="fig widget" data-widget="inertia">
+  <div class="w-head mono"><span>À TOI DE JOUER</span><span>SECTION RECTANGULAIRE · AXE PASSANT PAR LE CENTRE</span></div>
+  <div class="w-split">
+    <svg class="w-svg" viewBox="0 0 340 260" role="img" aria-label="Section rectangulaire dont on fait varier la base et la hauteur"></svg>
+    <div class="w-side">
+      <label><span>Largeur b : <output data-out="b">25</output> cm</span><input type="range" min="5" max="60" step="1" value="25" data-in="b"></label>
+      <label><span>Hauteur h : <output data-out="h">50</output> cm</span><input type="range" min="5" max="80" step="1" value="50" data-in="h"></label>
+      <button type="button" class="btn btn-ghost btn-sm" data-act="turn">Tourner la section de 90°</button>
+      <p class="w-out mono" data-out="txt"></p>
+    </div>
+  </div>
+  <figcaption>Figure 1 — Double la hauteur : I est multiplié par 8. Tourne la section : tu retrouves l'effet « planche sur chant ou à plat ».</figcaption>
+</figure>
 <h2>Pourquoi poser une planche sur chant ?</h2>
 <p>Planche de 5 cm × 20 cm :</p>
 <div class="eq">sur chant (h = 20 cm) : I = 5 × 20³ / 12 = 3 333 cm⁴<br>à plat (h = 5 cm) : I = 20 × 5³ / 12 = 208 cm⁴<br>rapport : 3 333 / 208 = <b>16</b> = (20 / 5)²</div>
 <p>La planche sur chant est <strong>16 fois plus rigide</strong> à la flexion, avec exactement la même quantité de matière : la hauteur de la section compte au cube.</p>
 
+
+<figure class="fig"><svg viewBox="0 0 720 232" role="img" aria-label="Figure 2 — Même planche, même matière : la hauteur de la section compte au cube."><rect class="sec" x="70" y="26" width="40" height="160" rx="2"/><text class="t" x="90" y="206" text-anchor="middle">sur chant</text><text class="t dim" x="90" y="222" text-anchor="middle">5 × 20 cm</text><rect class="sec flat" x="245" y="106" width="160" height="40" rx="2"/><text class="t" x="325" y="206" text-anchor="middle">à plat</text><text class="t dim" x="325" y="222" text-anchor="middle">20 × 5 cm</text><path class="bar-a draw" d="M450 66H688.0928571428572"/><path class="bar-b draw" d="M450 126H464.9"/><text class="t acc" x="450" y="52" text-anchor="start">I = 3 333 cm⁴</text><text class="t stl" x="450" y="112" text-anchor="start">I = 208 cm⁴</text><text class="t" x="450" y="170" text-anchor="start">3 333 / 208 = 16 fois plus rigide</text><text class="t dim" x="450" y="188" text-anchor="start">même quantité de bois</text></svg><figcaption>Figure 2 — Même planche, même matière : la hauteur de la section compte au cube.</figcaption></figure>
 <h2>Le théorème de Huygens</h2>
 <p>Pour calculer le moment d'inertie d'une figure par rapport à un axe qui ne passe pas par son centre de gravité :</p>
 <div class="eq">I = I<sub>G</sub> + A × d²</div>
@@ -66,6 +82,8 @@
     <tr><td>Âme 20 × 40</td><td>800</td><td>20</td></tr>
   </tbody>
 </table>
+
+<figure class="fig"><svg viewBox="0 0 720 262" role="img" aria-label="Figure 3 — La section en T décomposée en deux rectangles, et son centre de gravité G."><rect class="sec t1" x="130" y="30" width="240" height="40"/><rect class="sec t2" x="210" y="70" width="80" height="160"/><path class="na" d="M90 107.1H410"/><circle class="m-dot" cx="250" cy="107.1" r="4.5"/><text class="t acc" x="415" y="111.1" text-anchor="start">G · y<tspan class="sub" dy="3">G</tspan><tspan dy="-3"> = 30,71 cm</tspan></text><text class="t" x="250" y="55" text-anchor="middle">A₁ = 600 cm²</text><text class="t" x="250" y="172" text-anchor="middle">A₂</text><text class="t" x="250" y="190" text-anchor="middle">800 cm²</text><path class="dl" d="M130 20H370M130 15V25M370 15V25"/><text class="t dim" x="250" y="14" text-anchor="middle">60 cm</text><path class="dl" d="M116 30V70M111 30H121M111 70H121"/><text class="t dim" x="107" y="54" text-anchor="end">10 cm</text><path class="dl" d="M116 70V230M111 70H121M111 230H121"/><text class="t dim" x="107" y="154" text-anchor="end">40 cm</text><path class="dl" d="M210 245H290M210 240V250M290 240V250"/><text class="t dim" x="250" y="260" text-anchor="middle">20 cm</text><path class="dl" d="M330 107.1V230M325 107.1H335M325 230H335"/><text class="t dim" x="339" y="172.6" text-anchor="start"></text><text class="t dim" x="344" y="172.6" text-anchor="start">30,71 cm</text></svg><figcaption>Figure 3 — La section en T décomposée en deux rectangles, et son centre de gravité G.</figcaption></figure>
 <div class="eq"><b>Centre de gravité</b><br>y<sub>G</sub> = (600 × 45 + 800 × 20) / (600 + 800) = 43 000 / 1 400 = <b>30,71 cm</b> depuis le bas<br><br><b>Moment d'inertie (Huygens)</b><br>Table : 60 × 10³/12 + 600 × (45 − 30,71)² = 5 000 + 122 449<br>Âme : 20 × 40³/12 + 800 × (20 − 30,71)² = 106 667 + 91 837<br>I<sub>G</sub> = 5 000 + 122 449 + 106 667 + 91 837 ≈ <b>325 950 cm⁴</b></div>
 
 <h2>Les erreurs les plus fréquentes</h2>
@@ -117,5 +135,6 @@
     <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
   </div>
   <script src="consent.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
 </body>
 </html>
