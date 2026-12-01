@@ -639,3 +639,21 @@ table.data th { background: var(--panel); font-family: var(--mono); font-size: 1
 .course-links a { color: var(--accent); }
 
 .article .audience { color: var(--muted); font-size: 15px; border-left: 2px solid var(--line-2); padding-left: 12px; margin: 6px 0 26px; }
+
+/* ---------- Cartes de cours ---------- */
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.course-card { position: relative; display: grid; gap: 4px; padding: 18px 44px 18px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-decoration: none; color: var(--text); transition: transform .35s var(--ease), border-color .25s; }
+.course-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.course-card .n { color: var(--accent); font-size: 12px; }
+.course-card b { font-size: 18px; letter-spacing: -.01em; }
+.course-card .d { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.course-card i { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--accent); transition: transform .3s var(--ease); }
+.course-card:hover i { transform: translate(4px, -50%); }
+@media (max-width: 700px) {
+  .course-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .course-card { padding: 12px 12px 12px 12px; gap: 2px; }
+  .course-card b { font-size: 15px; line-height: 1.2; }
+  .course-card .d, .course-card i { display: none; }
+  .course-card:first-child { grid-column: 1 / -1; }
+  #cours .lead { display: none; }
+}
