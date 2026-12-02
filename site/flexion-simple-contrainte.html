@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexion simple : contrainte σ = M·v/I et vérification</title>
+  <meta name="description" content="Flexion simple en RDM : formule σ = M·v/I, module de flexion W, vérification d&#x27;un profilé IPE par rapport à la limite élastique. Exemple chiffré corrigé.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/flexion-simple-contrainte.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Flexion simple : contrainte σ = M·v/I et vérification">
+  <meta property="og:description" content="Flexion simple en RDM : formule σ = M·v/I, module de flexion W, vérification d&#x27;un profilé IPE par rapport à la limite élastique. Exemple chiffré corrigé.">
+  <meta property="og:url" content="https://geniecivilpro.com/flexion-simple-contrainte.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dev">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Flexion simple : calculer la contrainte et vérifier une poutre", "description": "Flexion simple en RDM : formule σ = M·v/I, module de flexion W, vérification d'un profilé IPE par rapport à la limite élastique. Exemple chiffré corrigé.", "inLanguage": "fr", "url": "https://geniecivilpro.com/flexion-simple-contrainte.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/flexion-simple-contrainte.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la formule de la contrainte de flexion ?", "acceptedAnswer": {"@type": "Answer", "text": "σ = M · v / I, où M est le moment fléchissant, v la distance à l'axe neutre et I le moment d'inertie. La contrainte maximale est σ_max = M / W, avec W = I / v le module de flexion."}}, {"@type": "Question", "name": "Où la contrainte est-elle maximale dans une section fléchie ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur les fibres les plus éloignées du centre de gravité : en haut (compression) et en bas (traction) pour une poutre posée sur deux appuis. Elle est nulle sur l'axe neutre."}}, {"@type": "Question", "name": "Comment vérifier une poutre en flexion ?", "acceptedAnswer": {"@type": "Answer", "text": "On calcule le moment maximal, puis la contrainte σ_max = M / W, et on la compare à la limite du matériau (limite élastique de l'acier divisée par un coefficient de sécurité, par exemple). Il faut aussi vérifier la flèche et l'effort tranchant."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Flexion simple : calculer la contrainte et vérifier une poutre", "item": "https://geniecivilpro.com/flexion-simple-contrainte.html"}]}]}</script>
+</head>
+<body>
+  <header class="nav" style="position:absolute">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+    <a class="btn btn-sm" href="./#livres" style="margin-left:auto">Voir les livres</a>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-rdm.html">Cours de RDM</a> › <span>Flexion simple : calculer la contrainte et vérifier une poutre</span></nav>
+    <p class="kicker mono">Cours de RDM · contraintes</p>
+    <h1>Flexion simple : calculer la contrainte et vérifier une poutre</h1>
+    <p class="lead">Le moment fléchissant crée dans la section des contraintes de traction d'un côté et de compression de l'autre. La flexion simple consiste à calculer cette contrainte maximale et à vérifier qu'elle reste sous ce que le matériau supporte.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 1er décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    
+<p class="callout">Page pédagogique. La formule σ = M·v/I vaut pour un matériau homogène et élastique (acier, bois). Le béton armé n'est pas homogène : on le calcule autrement (voir la page <a href="ferraillage-poutre-beton-arme.html">ferraillage d'une poutre</a>).</p>
+
+<h2>La formule</h2>
+<div class="eq">σ = M · v / I &nbsp;&nbsp; ou &nbsp;&nbsp; σ<sub>max</sub> = M / W &nbsp;avec&nbsp; W = I / v</div>
+<p><strong>M</strong> est le moment fléchissant dans la section (lu sur le <a href="diagrammes-effort-tranchant-moment-flechissant.html">diagramme de M</a>), <strong>v</strong> la distance entre le centre de gravité et la fibre la plus éloignée, <strong>I</strong> le <a href="moment-inertie-centre-gravite.html">moment d'inertie</a> de la section et <strong>W</strong> le module de flexion (donné dans les tables de profilés).</p>
+
+<figure class="fig"><svg viewBox="0 0 720 270" role="img" aria-label="Figure 1 — En flexion, la contrainte varie linéairement sur la hauteur de la section : nulle au centre, maximale sur les fibres extrêmes."><rect class="sec" x="115.0" y="60.0" width="70" height="140" rx="2"/><path class="dl" d="M93.0 130H207.0" stroke-dasharray="5 4"/><text class="t acc" x="89" y="134" text-anchor="end">G</text><path class="dl" d="M101 130V60M96 130H106M96 60H106"/><text class="t dim" x="92" y="99" text-anchor="end">v</text><text class="t dim" x="150" y="222" text-anchor="middle">Section (vue de face)</text><path class="axis" d="M400 50.0V210.0" stroke="#6b7480" stroke-width="1.5"/><path class="fl-t" d="M400 60.0H290L400 130z"/><path class="fl-m" d="M400 130L510 200.0H400z"/><path class="cv-t" d="M290 60.0L510 200.0"/><path class="dl" d="M270 130H530" stroke-dasharray="5 4"/><text class="t stl" x="284" y="52" text-anchor="start">compression (−)</text><text class="t acc" x="514" y="218" text-anchor="end">traction (+)</text><text class="t dim" x="473" y="124" text-anchor="start">σ = 0 sur l’axe neutre</text><text class="t big" x="408" y="240" text-anchor="middle">σ = M·v / I</text><text class="t dim" x="400" y="262" text-anchor="middle">plus on s’éloigne de G, plus la contrainte est forte</text></svg><figcaption>Figure 1 — En flexion, la contrainte varie linéairement sur la hauteur de la section : nulle au centre, maximale sur les fibres extrêmes.</figcaption></figure>
+
+<p>Deux idées à retenir : la contrainte est <strong>nulle sur l'axe neutre</strong> (au centre de gravité) et <strong>maximale sur les fibres extrêmes</strong>. C'est pourquoi un profilé en I place la matière loin de l'axe : c'est là qu'elle travaille le plus.</p>
+
+<h2>Exemple chiffré : un IPE 240 sur 5 m</h2>
+<p>Poutre en acier IPE 240 sur deux appuis, portée <strong>L = 5 m</strong>, charge répartie <strong>q = 15 kN/m</strong> (charges de calcul). Module de flexion de l'IPE 240 : <strong>W = 324 cm³</strong>. Acier S235 : limite élastique f<sub>y</sub> = 235 MPa.</p>
+<ol class="steps">
+  <li><strong>Moment maximal</strong> (poutre sur deux appuis, charge répartie) :
+    <div class="eq">M<sub>max</sub> = q L² / 8 = 15 × 5² / 8 = <b>46,875 kN·m</b></div></li>
+  <li><strong>Contrainte maximale</strong> :
+    <div class="eq">σ<sub>max</sub> = M / W = 46,875 × 10⁶ / (324 × 10³) = <b>144,7 MPa</b></div></li>
+  <li><strong>Vérification</strong> :
+    <div class="eq">σ<sub>max</sub> = 144,7 MPa ≤ f<sub>y</sub> = 235 MPa ✓<br>taux de travail = 144,7 / 235 = 62 %</div></li>
+</ol>
+<p>Le profilé résiste en flexion. Il reste à vérifier la flèche (voir la page <a href="fleche-poutre-formules.html">flèche d'une poutre</a>) et l'effort tranchant. Dans une vérification réglementaire, la limite est minorée par un coefficient de sécurité : cet exemple montre la méthode, pas un dimensionnement complet.</p>
+
+<h2>Les erreurs les plus fréquentes</h2>
+<ul>
+  <li>Mélanger les unités : M en kN·m et W en cm³ doivent être convertis (N·mm et mm³) avant de diviser.</li>
+  <li>Prendre le M de la mauvaise section : on vérifie la section où M est maximal.</li>
+  <li>Utiliser I au lieu de W (ou oublier de diviser par v).</li>
+  <li>Appliquer σ = M·v/I à une poutre en béton armé fissurée.</li>
+</ul>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=reOy9derSqQ" rel="noopener" target="_blank">Vidéo : la flexion expliquée simplement</a></li>
+  <li><a href="https://www.youtube.com/watch?v=9GeLu1VhPnQ" rel="noopener" target="_blank">Vidéo : où se fissure une poutre ? Les efforts internes N, T, M</a></li>
+</ul>
+
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Les calculs de RDM, corrigés étape par étape</h2>
+      <p>La flexion et les vérifications de contraintes sont détaillées dans les deux livres, avec plus de 110 exercices corrigés. Livres en PDF, téléchargement immédiat.</p>
+      <a class="btn" href="./#livres">Télécharger les livres <i aria-hidden="true">→</i></a>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quelle est la formule de la contrainte de flexion ?</summary><p>σ = M · v / I, où M est le moment fléchissant, v la distance à l&#x27;axe neutre et I le moment d&#x27;inertie. La contrainte maximale est σ_max = M / W, avec W = I / v le module de flexion.</p></details><details><summary>Où la contrainte est-elle maximale dans une section fléchie ?</summary><p>Sur les fibres les plus éloignées du centre de gravité : en haut (compression) et en bas (traction) pour une poutre posée sur deux appuis. Elle est nulle sur l&#x27;axe neutre.</p></details><details><summary>Comment vérifier une poutre en flexion ?</summary><p>On calcule le moment maximal, puis la contrainte σ_max = M / W, et on la compare à la limite du matériau (limite élastique de l&#x27;acier divisée par un coefficient de sécurité, par exemple). Il faut aussi vérifier la flèche et l&#x27;effort tranchant.</p></details>
+    </section>
+
+    <section class="related">
+      <h2>Dans le même cours</h2>
+      <ul><li><a href="cours-rdm.html">Cours de RDM</a></li><li><a href="reactions-appui-poutre.html">Réactions d&#x27;appui</a></li><li><a href="diagrammes-effort-tranchant-moment-flechissant.html">Diagrammes N, T, M</a></li><li><a href="moment-inertie-centre-gravite.html">Moment d&#x27;inertie</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="descente-de-charges.html">Descente de charges</a></li><li><a href="dimensionnement-semelle-isolee.html">Semelle isolée</a></li><li><a href="fleche-poutre-formules.html">Flèche d&#x27;une poutre</a></li><li><a href="loi-de-hooke-traction-compression.html">Loi de Hooke</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
+  </footer>
+
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+  <div class="consent" id="consent" role="dialog" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
+  </div>
+  <script src="consent.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
+</body>
+</html>
