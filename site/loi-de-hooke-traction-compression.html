@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loi de Hooke : traction, contrainte et allongement</title>
+  <meta name="description" content="Loi de Hooke en RDM : σ = N/A, ε = σ/E, allongement ΔL d&#x27;une barre tendue. Module d&#x27;Young, limite élastique et exemple chiffré avec une barre d&#x27;acier.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/loi-de-hooke-traction-compression.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Loi de Hooke : traction, contrainte et allongement">
+  <meta property="og:description" content="Loi de Hooke en RDM : σ = N/A, ε = σ/E, allongement ΔL d&#x27;une barre tendue. Module d&#x27;Young, limite élastique et exemple chiffré avec une barre d&#x27;acier.">
+  <meta property="og:url" content="https://geniecivilpro.com/loi-de-hooke-traction-compression.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dev">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Loi de Hooke : contrainte, déformation et allongement d'une barre", "description": "Loi de Hooke en RDM : σ = N/A, ε = σ/E, allongement ΔL d'une barre tendue. Module d'Young, limite élastique et exemple chiffré avec une barre d'acier.", "inLanguage": "fr", "url": "https://geniecivilpro.com/loi-de-hooke-traction-compression.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/loi-de-hooke-traction-compression.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la loi de Hooke en RDM ?", "acceptedAnswer": {"@type": "Answer", "text": "σ = E · ε : dans le domaine élastique, la contrainte est proportionnelle à la déformation. E est le module d'Young du matériau (environ 200 000 MPa pour l'acier)."}}, {"@type": "Question", "name": "Comment calculer l'allongement d'une barre ?", "acceptedAnswer": {"@type": "Answer", "text": "Par ΔL = N · L / (E · A), où N est l'effort normal, L la longueur, E le module d'Young et A l'aire de la section. Avec N en newtons, L en mm, A en mm² et E en MPa, ΔL est en mm."}}, {"@type": "Question", "name": "Quelle est la différence entre limite élastique et résistance ?", "acceptedAnswer": {"@type": "Answer", "text": "En dessous de la limite élastique, la pièce revient à sa forme initiale quand on retire la charge. Au-dessus, elle garde une déformation permanente. La résistance (contrainte maximale) est plus élevée et correspond à la rupture."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Loi de Hooke : contrainte, déformation et allongement d'une barre", "item": "https://geniecivilpro.com/loi-de-hooke-traction-compression.html"}]}]}</script>
+</head>
+<body>
+  <header class="nav" style="position:absolute">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+    <a class="btn btn-sm" href="./#livres" style="margin-left:auto">Voir les livres</a>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-rdm.html">Cours de RDM</a> › <span>Loi de Hooke : contrainte, déformation et allongement d&#x27;une barre</span></nav>
+    <p class="kicker mono">Cours de RDM · traction et compression</p>
+    <h1>Loi de Hooke : contrainte, déformation et allongement d&#x27;une barre</h1>
+    <p class="lead">Quand on tire sur une barre, elle s'allonge. La loi de Hooke relie la force appliquée à cet allongement : tant que le matériau reste élastique, la déformation est proportionnelle à la contrainte.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 1er décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    
+<h2>Contrainte, déformation, module d'Young</h2>
+<p>Trois grandeurs suffisent :</p>
+<div class="eq">σ = N / A &nbsp;&nbsp;(contrainte, en MPa)<br>ε = ΔL / L &nbsp;&nbsp;(déformation, sans unité)<br>σ = E · ε &nbsp;&nbsp;(loi de Hooke)</div>
+<p><strong>N</strong> est l'effort normal (en N), <strong>A</strong> l'aire de la section (en mm²), <strong>L</strong> la longueur de la barre et <strong>E</strong> le module d'Young du matériau (acier : environ 200 000 à 210 000 MPa). En combinant les trois formules, on obtient directement l'allongement :</p>
+<div class="eq">ΔL = N · L / (E · A)</div>
+
+<figure class="fig"><svg viewBox="0 0 720 240" role="img" aria-label="Figure 1 — Une barre tendue s'allonge de ΔL. Tant que σ reste sous la limite élastique, la courbe est une droite de pente E : c'est la loi de Hooke."><rect class="sec" x="60" y="101" width="270" height="18" rx="2"/><path class="sp" d="M54 74V146"/><path class="hat" d="M54 80l-9 6M54 88l-9 6M54 96l-9 6M54 104l-9 6M54 112l-9 6M54 120l-9 6M54 128l-9 6M54 136l-9 6M54 144l-9 6"/><path class="pl" d="M330 110H393"/><path class="plh" d="M392 106.4L400 110L392 113.6z"/><text class="t acc" x="370" y="88" text-anchor="middle">F = 50 kN</text><path class="dl" d="M354 88V132" stroke-dasharray="4 4"/><path class="dl" d="M330 88V132"/><text class="t dim" x="344" y="150" text-anchor="middle">ΔL</text><text class="t dim" x="195" y="150" text-anchor="middle">L = 3 m</text><text class="t dim" x="195" y="60" text-anchor="middle">barre d’acier Ø16 (A = 201 mm²)</text><path class="dl" d="M440 190V30M440 190H690"/><text class="t dim" x="434" y="38" text-anchor="end">σ (MPa)</text><text class="t dim" x="690" y="206" text-anchor="end">ε</text><path class="cv-m draw" d="M440 190L500 70H650"/><text class="t dim" x="504" y="64" text-anchor="start">fy = 500 MPa</text><circle class="m-dot" cx="469.8" cy="130.3" r="4.5"/><text class="t acc" x="479.8" y="148.3" text-anchor="start">σ = 248,7 MPa</text><text class="t stl" x="462" y="206" text-anchor="start">pente = E = 200 000 MPa</text></svg><figcaption>Figure 1 — Une barre tendue s'allonge de ΔL. Tant que σ reste sous la limite élastique, la courbe est une droite de pente E : c'est la loi de Hooke.</figcaption></figure>
+
+<h2>Exemple chiffré : une barre d'acier tendue</h2>
+<p>Barre d'acier de diamètre <strong>16 mm</strong> (aire A = 201 mm²), longueur <strong>L = 3 m</strong>, tirée par une force <strong>F = 50 kN</strong>. E = 200 000 MPa, limite élastique f<sub>y</sub> = 500 MPa.</p>
+<ol class="steps">
+  <li><strong>Contrainte</strong> :
+    <div class="eq">σ = N / A = 50 000 / 201 = <b>248,7 MPa</b></div></li>
+  <li><strong>Déformation</strong> :
+    <div class="eq">ε = σ / E = 248,7 / 200 000 = <b>1,24 × 10⁻³</b> (1,24 ‰)</div></li>
+  <li><strong>Allongement</strong> :
+    <div class="eq">ΔL = ε × L = 1,24 × 10⁻³ × 3 000 = <b>3,7 mm</b></div></li>
+  <li><strong>Vérification</strong> :
+    <div class="eq">σ = 248,7 MPa ≤ f<sub>y</sub> = 500 MPa ✓ &nbsp;: la barre reste dans le domaine élastique</div></li>
+</ol>
+<p>Au-delà de f<sub>y</sub>, la barre ne revient plus à sa longueur d'origine : c'est la déformation plastique. Une règle simple de dimensionnement consiste donc à garder σ nettement sous la limite élastique, avec un coefficient de sécurité.</p>
+
+<h2>Traction et compression</h2>
+<p>La compression est le même calcul avec un effort normal négatif : la pièce se raccourcit. Attention : une pièce longue et élancée comprimée peut <strong>flamber</strong> (se déformer de côté) bien avant d'atteindre sa limite de résistance. C'est un phénomène à traiter à part.</p>
+
+<h2>Les erreurs les plus fréquentes</h2>
+<ul>
+  <li>Mélanger les unités : N en newtons et A en mm² donnent des MPa ; en kN, il faut multiplier par 1 000.</li>
+  <li>Confondre diamètre et rayon dans A = π d² / 4.</li>
+  <li>Appliquer la loi de Hooke au-delà de la limite élastique.</li>
+  <li>Oublier que ε n'a pas d'unité (on l'exprime parfois en ‰).</li>
+</ul>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=Tq0kyL3FrR4" rel="noopener" target="_blank">Vidéo : traction, compression et loi de Hooke</a></li>
+  <li><a href="flexion-simple-contrainte.html">Flexion simple : calculer σ = M·v/I</a></li>
+</ul>
+
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Les calculs de RDM, corrigés étape par étape</h2>
+      <p>La traction, la compression et la loi de Hooke sont détaillées dans le Tome 1, avec des exemples résolus et des exercices corrigés. Livres en PDF, téléchargement immédiat.</p>
+      <a class="btn" href="./#livres">Télécharger les livres <i aria-hidden="true">→</i></a>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quelle est la loi de Hooke en RDM ?</summary><p>σ = E · ε : dans le domaine élastique, la contrainte est proportionnelle à la déformation. E est le module d&#x27;Young du matériau (environ 200 000 MPa pour l&#x27;acier).</p></details><details><summary>Comment calculer l&#x27;allongement d&#x27;une barre ?</summary><p>Par ΔL = N · L / (E · A), où N est l&#x27;effort normal, L la longueur, E le module d&#x27;Young et A l&#x27;aire de la section. Avec N en newtons, L en mm, A en mm² et E en MPa, ΔL est en mm.</p></details><details><summary>Quelle est la différence entre limite élastique et résistance ?</summary><p>En dessous de la limite élastique, la pièce revient à sa forme initiale quand on retire la charge. Au-dessus, elle garde une déformation permanente. La résistance (contrainte maximale) est plus élevée et correspond à la rupture.</p></details>
+    </section>
+
+    <section class="related">
+      <h2>Dans le même cours</h2>
+      <ul><li><a href="cours-rdm.html">Cours de RDM</a></li><li><a href="reactions-appui-poutre.html">Réactions d&#x27;appui</a></li><li><a href="diagrammes-effort-tranchant-moment-flechissant.html">Diagrammes N, T, M</a></li><li><a href="moment-inertie-centre-gravite.html">Moment d&#x27;inertie</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="descente-de-charges.html">Descente de charges</a></li><li><a href="dimensionnement-semelle-isolee.html">Semelle isolée</a></li><li><a href="fleche-poutre-formules.html">Flèche d&#x27;une poutre</a></li><li><a href="flexion-simple-contrainte.html">Flexion simple</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
+  </footer>
+
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+  <div class="consent" id="consent" role="dialog" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
+  </div>
+  <script src="consent.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
+</body>
+</html>

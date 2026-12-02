@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flèche d&#x27;une poutre : formules et exemple calculé</title>
+  <meta name="description" content="Calculer la flèche d&#x27;une poutre : formules pour charge répartie ou concentrée, poutre sur deux appuis ou console, flèche admissible L/250. Exemple chiffré.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/fleche-poutre-formules.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Flèche d&#x27;une poutre : formules et exemple calculé">
+  <meta property="og:description" content="Calculer la flèche d&#x27;une poutre : formules pour charge répartie ou concentrée, poutre sur deux appuis ou console, flèche admissible L/250. Exemple chiffré.">
+  <meta property="og:url" content="https://geniecivilpro.com/fleche-poutre-formules.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dev">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Flèche d'une poutre : formules et calcul pas à pas", "description": "Calculer la flèche d'une poutre : formules pour charge répartie ou concentrée, poutre sur deux appuis ou console, flèche admissible L/250. Exemple chiffré.", "inLanguage": "fr", "url": "https://geniecivilpro.com/fleche-poutre-formules.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/fleche-poutre-formules.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la formule de la flèche d'une poutre sur deux appuis ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour une charge uniformément répartie q, f = 5 q L⁴ / (384 E I). Pour une charge concentrée P au milieu, f = P L³ / (48 E I). E est le module d'élasticité, I le moment d'inertie et L la portée."}}, {"@type": "Question", "name": "Quelle est la flèche admissible d'une poutre ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle dépend du règlement et de l'ouvrage. Une valeur courante pour un plancher est L/250 ; pour des éléments fragiles ou fissurables, on est souvent plus sévère, par exemple L/500. Il faut toujours vérifier le règlement applicable."}}, {"@type": "Question", "name": "Comment réduire la flèche d'une poutre ?", "acceptedAnswer": {"@type": "Answer", "text": "En augmentant I (hauteur de section : elle joue au cube), en choisissant un matériau plus rigide (E plus grand) ou en réduisant la portée. Doubler la hauteur d'une section rectangulaire divise la flèche par 8."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Flèche d'une poutre : formules et calcul pas à pas", "item": "https://geniecivilpro.com/fleche-poutre-formules.html"}]}]}</script>
+</head>
+<body>
+  <header class="nav" style="position:absolute">
+    <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+    <a class="btn btn-sm" href="./#livres" style="margin-left:auto">Voir les livres</a>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-rdm.html">Cours de RDM</a> › <span>Flèche d&#x27;une poutre : formules et calcul pas à pas</span></nav>
+    <p class="kicker mono">Cours de RDM · déformations</p>
+    <h1>Flèche d&#x27;une poutre : formules et calcul pas à pas</h1>
+    <p class="lead">La flèche est le déplacement vertical maximal d'une poutre chargée. Une poutre peut résister et pourtant fléchir trop : on vérifie donc toujours la flèche, en plus de la résistance.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 1er décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    
+<p class="callout">Page pédagogique. Les formules ci-dessous valent pour une poutre à section constante, en matériau homogène élastique (acier, bois). Pour une poutre en béton armé, la fissuration change l'inertie : on suit alors les règles de l'Eurocode 2.</p>
+
+<h2>Les formules à connaître</h2>
+<p>Avec <strong>E</strong> le module d'élasticité du matériau, <strong>I</strong> le moment d'inertie de la section (voir la page <a href="moment-inertie-centre-gravite.html">moment d'inertie</a>) et <strong>L</strong> la portée :</p>
+<table class="data">
+  <thead><tr><th>Cas de charge</th><th>Flèche maximale</th></tr></thead>
+  <tbody>
+    <tr><td>Poutre sur 2 appuis, charge répartie q</td><td>f = 5 q L⁴ / (384 E I)</td></tr>
+    <tr><td>Poutre sur 2 appuis, charge P au milieu</td><td>f = P L³ / (48 E I)</td></tr>
+    <tr><td>Console, charge répartie q</td><td>f = q L⁴ / (8 E I)</td></tr>
+    <tr><td>Console, charge P en bout</td><td>f = P L³ / (3 E I)</td></tr>
+  </tbody>
+</table>
+<p>Remarque essentielle : la flèche varie en <strong>L⁴</strong> pour une charge répartie. Doubler la portée multiplie la flèche par 16. Et elle est inversement proportionnelle à <strong>E·I</strong> : doubler la hauteur d'une section rectangulaire multiplie I par 8, donc divise la flèche par 8.</p>
+
+<figure class="fig"><svg viewBox="0 0 720 240" role="img" aria-label="Figure 1 — La flèche f est le déplacement vertical maximal, au milieu d'une poutre sur deux appuis. La déformation est ici très exagérée."><path class="ld" d="M70 48H650"/><path class="ld" d="M70 48V77"/><path class="ldh" d="M66.4 76L70 84L73.6 76z"/><path class="ld" d="M128 48V77"/><path class="ldh" d="M124.4 76L128 84L131.6 76z"/><path class="ld" d="M186 48V77"/><path class="ldh" d="M182.4 76L186 84L189.6 76z"/><path class="ld" d="M244 48V77"/><path class="ldh" d="M240.4 76L244 84L247.6 76z"/><path class="ld" d="M302 48V77"/><path class="ldh" d="M298.4 76L302 84L305.6 76z"/><path class="ld" d="M360 48V77"/><path class="ldh" d="M356.4 76L360 84L363.6 76z"/><path class="ld" d="M418 48V77"/><path class="ldh" d="M414.4 76L418 84L421.6 76z"/><path class="ld" d="M476 48V77"/><path class="ldh" d="M472.4 76L476 84L479.6 76z"/><path class="ld" d="M534 48V77"/><path class="ldh" d="M530.4 76L534 84L537.6 76z"/><path class="ld" d="M592 48V77"/><path class="ldh" d="M588.4 76L592 84L595.6 76z"/><path class="ld" d="M650 48V77"/><path class="ldh" d="M646.4 76L650 84L653.6 76z"/><text class="t stl" x="70" y="38" text-anchor="start">q = 5 kN/m</text><path class="dl" d="M70 90H650" stroke-dasharray="5 5"/><path class="bm draw" d="M70 90L79.7 92.5L89.3 94.9L99 97.3L108.7 99.7L118.3 102.1L128 104.4L137.7 106.7L147.3 109L157 111.2L166.7 113.3L176.3 115.3L186 117.3L195.7 119.2L205.3 121L215 122.8L224.7 124.4L234.3 126L244 127.4L253.7 128.7L263.3 130L273 131.1L282.7 132.1L292.3 133L302 133.8L311.7 134.5L321.3 135L331 135.4L340.7 135.8L350.3 135.9L360 136L369.7 135.9L379.3 135.8L389 135.4L398.7 135L408.3 134.5L418 133.8L427.7 133L437.3 132.1L447 131.1L456.7 130L466.3 128.7L476 127.4L485.7 126L495.3 124.4L505 122.8L514.7 121L524.3 119.2L534 117.3L543.7 115.3L553.3 113.3L563 111.2L572.7 109L582.3 106.7L592 104.4L601.7 102.1L611.3 99.7L621 97.3L630.7 94.9L640.3 92.5L650 90"/><path class="sp" d="M70 96l-11 16h22z"/><path class="sp" d="M52 112h36"/><path class="hat" d="M59 112l-4 6M66 112l-4 6M73 112l-4 6M80 112l-4 6M87 112l-4 6"/><path class="sp" d="M650 96l-10 12h20z"/><circle class="sp" cx="645" cy="111.5" r="3.4"/><circle class="sp" cx="655" cy="111.5" r="3.4"/><path class="sp" d="M632 115h36"/><path class="hat" d="M639 115l-4 6M646 115l-4 6M653 115l-4 6M660 115l-4 6M667 115l-4 6"/><path class="dl" d="M400 90V136M395 90H405M395 136H405"/><text class="t dim" x="409" y="117" text-anchor="start">f</text><text class="t acc" x="422" y="158" text-anchor="start">f = 5 q L⁴ / (384 E I) = 4,1 mm</text><path class="dl" d="M70 190H650M70 185V195M650 185V195"/><text class="t dim" x="360" y="184" text-anchor="middle">L = 4 m</text><text class="t dim" x="70" y="228" text-anchor="start">Déformation exagérée pour être visible : la vraie flèche vaut 4 mm sur 4 m (L/980).</text></svg><figcaption>Figure 1 — La flèche f est le déplacement vertical maximal, au milieu d'une poutre sur deux appuis. La déformation est ici très exagérée.</figcaption></figure>
+
+<h2>Exemple chiffré : un profilé IPE 200 sur 4 m</h2>
+<p>Poutre en acier IPE 200 sur deux appuis, portée <strong>L = 4 m</strong>, charge répartie <strong>q = 5 kN/m</strong> (poids propre compris). Données : E = 210 000 MPa et I = 1 943 cm⁴.</p>
+<div class="eq">q = 5 kN/m = 5 N/mm &nbsp;;&nbsp; L = 4 000 mm &nbsp;;&nbsp; I = 1 943 cm⁴ = 1,943 × 10⁷ mm⁴<br>f = 5 × 5 × 4 000⁴ / (384 × 210 000 × 1,943 × 10⁷)<br>f = 6,4 × 10¹⁵ / 1,567 × 10¹⁵ = <b>4,1 mm</b></div>
+
+<h2>Comparer à la flèche admissible</h2>
+<p>Pour une poutre de plancher, on retient souvent comme limite la portée divisée par 250 (la valeur exacte dépend du règlement et de l'ouvrage) :</p>
+<div class="eq">f<sub>adm</sub> = L / 250 = 4 000 / 250 = 16 mm<br>f = 4,1 mm ≤ 16 mm ✓ &nbsp;(soit L / 980)</div>
+<p>La poutre est donc très largement suffisante pour la flèche. Si ce n'était pas le cas, on augmenterait I (profilé plus haut) : c'est la solution la plus efficace.</p>
+
+<h2>Les erreurs les plus fréquentes</h2>
+<ul>
+  <li>Mélanger les unités : kN/m et cm⁴ avec des mm. Passer tout en N et en mm avant de calculer.</li>
+  <li>Prendre la portée en mètres dans L⁴ alors que E est en MPa.</li>
+  <li>Utiliser la formule d'une charge répartie pour une charge concentrée (ou l'inverse).</li>
+  <li>Oublier le poids propre dans q.</li>
+</ul>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+  <li><a href="diagrammes-effort-tranchant-moment-flechissant.html">Les diagrammes T et M</a> : la flèche se déduit du moment fléchissant.</li>
+  <li><a href="https://www.youtube.com/watch?v=aUsqLQZyETA" rel="noopener" target="_blank">Vidéo : le formulaire rapide de T(x) et M(x)</a></li>
+  <li><a href="https://www.youtube.com/watch?v=00HgTP2vEkE" rel="noopener" target="_blank">Vidéo : planche à plat ou sur chant, le moment d'inertie expliqué</a></li>
+</ul>
+
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Les calculs de RDM, corrigés étape par étape</h2>
+      <p>Le calcul des déformations et le formulaire complet sont expliqués pas à pas dans le Tome 2, avec des exercices corrigés. Livres en PDF, téléchargement immédiat.</p>
+      <a class="btn" href="./#livres">Télécharger les livres <i aria-hidden="true">→</i></a>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quelle est la formule de la flèche d&#x27;une poutre sur deux appuis ?</summary><p>Pour une charge uniformément répartie q, f = 5 q L⁴ / (384 E I). Pour une charge concentrée P au milieu, f = P L³ / (48 E I). E est le module d&#x27;élasticité, I le moment d&#x27;inertie et L la portée.</p></details><details><summary>Quelle est la flèche admissible d&#x27;une poutre ?</summary><p>Elle dépend du règlement et de l&#x27;ouvrage. Une valeur courante pour un plancher est L/250 ; pour des éléments fragiles ou fissurables, on est souvent plus sévère, par exemple L/500. Il faut toujours vérifier le règlement applicable.</p></details><details><summary>Comment réduire la flèche d&#x27;une poutre ?</summary><p>En augmentant I (hauteur de section : elle joue au cube), en choisissant un matériau plus rigide (E plus grand) ou en réduisant la portée. Doubler la hauteur d&#x27;une section rectangulaire divise la flèche par 8.</p></details>
+    </section>
+
+    <section class="related">
+      <h2>Dans le même cours</h2>
+      <ul><li><a href="cours-rdm.html">Cours de RDM</a></li><li><a href="reactions-appui-poutre.html">Réactions d&#x27;appui</a></li><li><a href="diagrammes-effort-tranchant-moment-flechissant.html">Diagrammes N, T, M</a></li><li><a href="moment-inertie-centre-gravite.html">Moment d&#x27;inertie</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="descente-de-charges.html">Descente de charges</a></li><li><a href="dimensionnement-semelle-isolee.html">Semelle isolée</a></li><li><a href="flexion-simple-contrainte.html">Flexion simple</a></li><li><a href="loi-de-hooke-traction-compression.html">Loi de Hooke</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22"/></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./">Accueil</a><a href="cours-rdm.html">Cours de RDM</a><a href="./#livres">Livres</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <p class="mono copy">© 2026 Pierre Ngalaha · Génie Civil Pro · Contenu pédagogique : ne remplace pas la vérification d'un ouvrage par un professionnel qualifié.</p>
+  </footer>
+
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+  <div class="consent" id="consent" role="dialog" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites avec Metricool, <u>uniquement si tu acceptes</u>. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns"><button type="button" class="btn btn-sm" data-consent="yes">Accepter</button><button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button></div>
+  </div>
+  <script src="consent.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
+</body>
+</html>
