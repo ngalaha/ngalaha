@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Descente de charges d&#x27;un bâtiment : méthode et exemple de poteau</title>
-  <meta name="description" content="Faire une descente de charges : surface d&#x27;influence, charges G et Q, ELU et ELS. Exemple chiffré sur un poteau de 3 niveaux (étudiants, élèves ingénieurs).">
+  <meta name="description" content="Descente de charges : surface d&#x27;influence, G et Q, ELU et ELS, exemple chiffré sur un poteau et simulateur interactif jusqu&#x27;à la semelle.">
   <meta name="author" content="Pierre Ngalaha">
   <link rel="canonical" href="https://geniecivilpro.com/descente-de-charges.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Descente de charges d&#x27;un bâtiment : méthode et exemple de poteau">
-  <meta property="og:description" content="Faire une descente de charges : surface d&#x27;influence, charges G et Q, ELU et ELS. Exemple chiffré sur un poteau de 3 niveaux (étudiants, élèves ingénieurs).">
+  <meta property="og:description" content="Descente de charges : surface d&#x27;influence, G et Q, ELU et ELS, exemple chiffré sur un poteau et simulateur interactif jusqu&#x27;à la semelle.">
   <meta property="og:url" content="https://geniecivilpro.com/descente-de-charges.html">
   <meta property="og:locale" content="fr_CA">
   <meta property="og:site_name" content="Génie Civil Pro">
@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=dev">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Descente de charges : méthode et exemple sur un poteau", "description": "Faire une descente de charges : surface d'influence, charges G et Q, ELU et ELS. Exemple chiffré sur un poteau de 3 niveaux (étudiants, élèves ingénieurs).", "inLanguage": "fr", "url": "https://geniecivilpro.com/descente-de-charges.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/descente-de-charges.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu'est-ce qu'une descente de charges ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est le calcul des charges qui s'accumulent du toit jusqu'aux fondations, niveau par niveau, pour connaître l'effort que reprend chaque poteau, chaque mur et chaque semelle."}}, {"@type": "Question", "name": "Quelle différence entre ELU et ELS pour une descente de charges ?", "acceptedAnswer": {"@type": "Answer", "text": "L'ELU (1,35 G + 1,5 Q) sert à vérifier la résistance des éléments en béton armé. L'ELS (G + Q) sert à vérifier la contrainte du sol et le comportement en service."}}, {"@type": "Question", "name": "Comment trouver la surface d'influence d'un poteau ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est la zone de plancher qui revient au poteau, limitée par les mi-portées des poutres voisines. Dans l'exemple de la page, elle fait 4 m × 5 m = 20 m²."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Descente de charges : méthode et exemple sur un poteau", "item": "https://geniecivilpro.com/descente-de-charges.html"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Descente de charges : méthode et exemple sur un poteau", "description": "Descente de charges : surface d'influence, G et Q, ELU et ELS, exemple chiffré sur un poteau et simulateur interactif jusqu'à la semelle.", "inLanguage": "fr", "url": "https://geniecivilpro.com/descente-de-charges.html", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/descente-de-charges.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu'est-ce qu'une descente de charges ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est le calcul des charges qui s'accumulent du toit jusqu'aux fondations, niveau par niveau, pour connaître l'effort que reprend chaque poteau, chaque mur et chaque semelle."}}, {"@type": "Question", "name": "Quelle différence entre ELU et ELS pour une descente de charges ?", "acceptedAnswer": {"@type": "Answer", "text": "L'ELU (1,35 G + 1,5 Q) sert à vérifier la résistance des éléments en béton armé. L'ELS (G + Q) sert à vérifier la contrainte du sol et le comportement en service."}}, {"@type": "Question", "name": "Comment trouver la surface d'influence d'un poteau ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est la zone de plancher qui revient au poteau, limitée par les mi-portées des poutres voisines. Dans l'exemple de la page, elle fait 4 m × 5 m = 20 m²."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de RDM", "item": "https://geniecivilpro.com/cours-rdm.html"}, {"@type": "ListItem", "position": 3, "name": "Descente de charges : méthode et exemple sur un poteau", "item": "https://geniecivilpro.com/descente-de-charges.html"}]}]}</script>
 </head>
 <body>
   <header class="nav" style="position:absolute">
@@ -66,6 +66,137 @@
 
 <figure class="fig"><svg viewBox="0 0 720 332" role="img" aria-label="Figure 2 — Les charges de chaque niveau s'additionnent de haut en bas : 243 kN, puis 486 kN, puis 729 kN à la base."><path class="axis" d="M40 300H260"/><path class="col" d="M150 300V90"/><rect class="slab" x="60" y="230" width="180" height="10"/><path class="ld" d="M70 194V221"/><path class="ldh" d="M66.4 220L70 228L73.6 220z"/><path class="ld" d="M95 194V221"/><path class="ldh" d="M91.4 220L95 228L98.6 220z"/><path class="ld" d="M120 194V221"/><path class="ldh" d="M116.4 220L120 228L123.6 220z"/><path class="ld" d="M145 194V221"/><path class="ldh" d="M141.4 220L145 228L148.6 220z"/><path class="ld" d="M170 194V221"/><path class="ldh" d="M166.4 220L170 228L173.6 220z"/><path class="ld" d="M195 194V221"/><path class="ldh" d="M191.4 220L195 228L198.6 220z"/><path class="ld" d="M220 194V221"/><path class="ldh" d="M216.4 220L220 228L223.6 220z"/><path class="ld" d="M245 194V221"/><path class="ldh" d="M241.4 220L245 228L248.6 220z"/><text class="t dim" x="48" y="238" text-anchor="end">niveau 1</text><rect class="slab" x="60" y="160" width="180" height="10"/><path class="ld" d="M70 124V151"/><path class="ldh" d="M66.4 150L70 158L73.6 150z"/><path class="ld" d="M95 124V151"/><path class="ldh" d="M91.4 150L95 158L98.6 150z"/><path class="ld" d="M120 124V151"/><path class="ldh" d="M116.4 150L120 158L123.6 150z"/><path class="ld" d="M145 124V151"/><path class="ldh" d="M141.4 150L145 158L148.6 150z"/><path class="ld" d="M170 124V151"/><path class="ldh" d="M166.4 150L170 158L173.6 150z"/><path class="ld" d="M195 124V151"/><path class="ldh" d="M191.4 150L195 158L198.6 150z"/><path class="ld" d="M220 124V151"/><path class="ldh" d="M216.4 150L220 158L223.6 150z"/><path class="ld" d="M245 124V151"/><path class="ldh" d="M241.4 150L245 158L248.6 150z"/><text class="t dim" x="48" y="168" text-anchor="end">niveau 2</text><rect class="slab" x="60" y="90" width="180" height="10"/><path class="ld" d="M70 54V81"/><path class="ldh" d="M66.4 80L70 88L73.6 80z"/><path class="ld" d="M95 54V81"/><path class="ldh" d="M91.4 80L95 88L98.6 80z"/><path class="ld" d="M120 54V81"/><path class="ldh" d="M116.4 80L120 88L123.6 80z"/><path class="ld" d="M145 54V81"/><path class="ldh" d="M141.4 80L145 88L148.6 80z"/><path class="ld" d="M170 54V81"/><path class="ldh" d="M166.4 80L170 88L173.6 80z"/><path class="ld" d="M195 54V81"/><path class="ldh" d="M191.4 80L195 88L198.6 80z"/><path class="ld" d="M220 54V81"/><path class="ldh" d="M216.4 80L220 88L223.6 80z"/><path class="ld" d="M245 54V81"/><path class="ldh" d="M241.4 80L245 88L248.6 80z"/><text class="t dim" x="48" y="98" text-anchor="end">niveau 3</text><path class="dl" d="M155 95H330" stroke-dasharray="3 4"/><rect class="cum" x="330" y="81" width="77.8" height="22" rx="3"/><text class="t acc" x="415.8" y="97" text-anchor="start">243,1 kN</text><path class="dl" d="M155 165H330" stroke-dasharray="3 4"/><rect class="cum" x="330" y="151" width="155.6" height="22" rx="3"/><text class="t acc" x="493.6" y="167" text-anchor="start">486,2 kN</text><path class="dl" d="M155 235H330" stroke-dasharray="3 4"/><rect class="cum" x="330" y="221" width="233.4" height="22" rx="3"/><text class="t acc" x="571.4" y="237" text-anchor="start">729,3 kN</text><text class="t dim" x="330" y="50" text-anchor="start">N<tspan class="sub" dy="3">u</tspan><tspan dy="-3"> cumulé à la base du poteau de chaque niveau</tspan></text><path class="pl" d="M150 300V319"/><path class="plh" d="M146.4 318L150 326L153.6 318z"/><text class="t acc" x="162" y="322" text-anchor="start">729 kN vers la semelle</text><text class="t dim" x="150" y="44" text-anchor="middle">G + Q d'un niveau (flèches)</text></svg><figcaption>Figure 2 — Les charges de chaque niveau s'additionnent de haut en bas : 243 kN, puis 486 kN, puis 729 kN à la base.</figcaption></figure>
 <p>Ces deux valeurs servent ensuite à ferrailler le poteau (N<sub>u</sub>) et à dimensionner sa semelle (N<sub>ser</sub>) : voir la page <a href="dimensionnement-semelle-isolee.html">dimensionnement d'une semelle isolée</a>.</p>
+
+<h2>À toi de jouer : le simulateur</h2>
+<p>Change les charges, la surface, la portée ou le nombre de niveaux : le simulateur refait la descente de charges et propose une section de poutre, de poteau et de semelle avec un ferraillage indicatif. Clique sur un élément du schéma pour voir son détail, ou lance la voix-off.</p>
+<section class="ddc" id="ddc" aria-labelledby="ddc-title">
+  <header class="ddc-head">
+    <div>
+      <p class="ddc-kicker">Simulateur interactif · pré-dimensionnement simplifié</p>
+      <h3 id="ddc-title">Où va le poids de ta maison ?</h3>
+    </div>
+    <div class="ddc-actions">
+      <button type="button" class="ddc-btn ddc-btn-primary" id="ddc-play" aria-pressed="false"><span aria-hidden="true">▶</span> <span id="ddc-play-txt">Écouter la voix-off</span></button>
+      <button type="button" class="ddc-btn" id="ddc-reset">Réinitialiser</button>
+    </div>
+  </header>
+
+  <div class="ddc-stage">
+    <svg id="ddc-svg" viewBox="0 0 780 465" role="img" aria-label="Coupe d'un bâtiment : la dalle, les poutres, les poteaux et les semelles. Clique sur un élément pour voir son pré-dimensionnement.">
+      <defs>
+        <marker id="ddc-arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="m-steel" d="M0 1L8 5L0 9z"/></marker>
+        <marker id="ddc-soil" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path class="m-soil" d="M0 1L8 5L0 9z"/></marker>
+        <pattern id="ddc-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" class="grid-l"/></pattern>
+      </defs>
+      <rect x="0" y="0" width="780" height="465" fill="url(#ddc-grid)" rx="8"/>
+      <path d="M110 112L340 34L570 112" class="roof"/>
+
+      <g class="loads">
+        <line x1="158" y1="64" x2="522" y2="64" class="ld"/>
+        <line x1="160" y1="64" x2="160" y2="106" class="ld" marker-end="url(#ddc-arr)"/>
+        <line x1="250" y1="64" x2="250" y2="106" class="ld" marker-end="url(#ddc-arr)"/>
+        <line x1="340" y1="64" x2="340" y2="106" class="ld" marker-end="url(#ddc-arr)"/>
+        <line x1="430" y1="64" x2="430" y2="106" class="ld" marker-end="url(#ddc-arr)"/>
+        <line x1="520" y1="64" x2="520" y2="106" class="ld" marker-end="url(#ddc-arr)"/>
+        <text id="ddc-lbl-q" x="340" y="52" text-anchor="middle" class="lbl"></text>
+      </g>
+
+      <g class="ddc-hit" data-stage="dalle" tabindex="0" role="button" aria-label="Dalle">
+        <rect id="ddc-sh-dalle" class="el" x="120" y="112" width="440" height="26" rx="2"/>
+        <path d="M330 125L200 125L200 142" class="flow"/>
+        <path d="M350 125L480 125L480 142" class="flow"/>
+      </g>
+
+      <g class="ddc-hit" data-stage="poutres" tabindex="0" role="button" aria-label="Poutres">
+        <rect id="ddc-sh-poutres" class="el" x="140" y="138" width="400" height="32" rx="2"/>
+        <path d="M332 154L190 154L190 176" class="flow"/>
+        <path d="M348 154L490 154L490 176" class="flow"/>
+      </g>
+
+      <g class="ddc-hit" data-stage="poteaux" tabindex="0" role="button" aria-label="Poteaux">
+        <rect id="ddc-sh-pol" class="el" x="172" y="170" width="36" height="162"/>
+        <rect id="ddc-sh-por" class="el" x="472" y="170" width="36" height="162"/>
+        <line x1="190" y1="178" x2="190" y2="322" class="flow strong" marker-end="url(#ddc-arr)"/>
+        <line x1="490" y1="178" x2="490" y2="322" class="flow strong" marker-end="url(#ddc-arr)"/>
+        <text id="ddc-lbl-stories" x="340" y="250" text-anchor="middle" class="lbl dim"></text>
+      </g>
+
+      <rect x="26" y="370" width="728" height="82" class="soil-bg" rx="4"/>
+      <line x1="26" y1="370" x2="754" y2="370" class="soil-l"/>
+
+      <g class="ddc-hit" data-stage="semelles" tabindex="0" role="button" aria-label="Semelles">
+        <path id="ddc-sh-sel" class="el" d="M172 332L208 332L248 352L248 370L132 370L132 352Z"/>
+        <path id="ddc-sh-ser" class="el" d="M472 332L508 332L548 352L548 370L432 370L432 352Z"/>
+        <line x1="154" y1="408" x2="154" y2="377" class="sl" marker-end="url(#ddc-soil)"/>
+        <line x1="190" y1="408" x2="190" y2="377" class="sl" marker-end="url(#ddc-soil)"/>
+        <line x1="226" y1="408" x2="226" y2="377" class="sl" marker-end="url(#ddc-soil)"/>
+        <line x1="454" y1="408" x2="454" y2="377" class="sl" marker-end="url(#ddc-soil)"/>
+        <line x1="490" y1="408" x2="490" y2="377" class="sl" marker-end="url(#ddc-soil)"/>
+        <line x1="526" y1="408" x2="526" y2="377" class="sl" marker-end="url(#ddc-soil)"/>
+        <text id="ddc-lbl-soil" x="340" y="432" text-anchor="middle" class="lbl"></text>
+      </g>
+
+      <g class="ddc-legend">
+        <g class="ddc-hit" data-stage="dalle" aria-hidden="true"><line x1="562" y1="125" x2="594" y2="125" class="lead"/><text x="602" y="121" class="lt">01. Dalle</text><text id="ddc-tag-dalle" x="602" y="137" class="lm"></text></g>
+        <g class="ddc-hit" data-stage="poutres" aria-hidden="true"><line x1="542" y1="158" x2="594" y2="182" class="lead"/><text x="602" y="178" class="lt">02. Poutre</text><text id="ddc-tag-poutres" x="602" y="194" class="lm"></text></g>
+        <g class="ddc-hit" data-stage="poteaux" aria-hidden="true"><line x1="510" y1="252" x2="594" y2="252" class="lead"/><text x="602" y="248" class="lt">03. Poteau</text><text id="ddc-tag-poteaux" x="602" y="264" class="lm"></text></g>
+        <g class="ddc-hit" data-stage="semelles" aria-hidden="true"><line x1="550" y1="354" x2="594" y2="354" class="lead"/><text x="602" y="350" class="lt">04. Semelle</text><text id="ddc-tag-semelles" x="602" y="366" class="lm"></text></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="ddc-inspector">
+    <div class="ddc-tabs" id="ddc-tabs" role="group" aria-label="Choisir un élément">
+      <button type="button" class="ddc-tab on" data-stage="overview" aria-pressed="true">Vue complète</button>
+      <button type="button" class="ddc-tab" data-stage="dalle" aria-pressed="false">01 Dalle</button>
+      <button type="button" class="ddc-tab" data-stage="poutres" aria-pressed="false">02 Poutres</button>
+      <button type="button" class="ddc-tab" data-stage="poteaux" aria-pressed="false">03 Poteaux</button>
+      <button type="button" class="ddc-tab" data-stage="semelles" aria-pressed="false">04 Semelles</button>
+    </div>
+    <div id="ddc-inspect" aria-live="polite"></div>
+  </div>
+
+  <div class="ddc-controls">
+    <h4>Tes données</h4>
+    <div class="ddc-grid">
+      <div class="ddc-f"><label for="ddc-stories">Niveaux</label>
+        <select id="ddc-stories"><option value="1">RDC (1 niveau)</option><option value="2">R+1 (2 niveaux)</option><option value="3" selected>R+2 (3 niveaux)</option><option value="4">R+3 (4 niveaux)</option><option value="5">R+4 (5 niveaux)</option></select></div>
+      <div class="ddc-f"><label for="ddc-fck">Béton</label>
+        <select id="ddc-fck"><option value="25" selected>C25/30</option><option value="30">C30/37</option><option value="35">C35/45</option></select></div>
+      <div class="ddc-f"><label for="n-G">Charges permanentes G (kN/m²)</label>
+        <div class="ddc-pair"><input type="range" id="r-G" min="2.5" max="10" step="0.1" aria-label="G, curseur"><input type="number" id="n-G" min="2.5" max="10" step="0.1" inputmode="decimal"></div></div>
+      <div class="ddc-f"><label for="n-Q">Exploitation Q (kN/m²)</label>
+        <div class="ddc-pair"><input type="range" id="r-Q" min="1" max="6" step="0.5" aria-label="Q, curseur"><input type="number" id="n-Q" min="1" max="6" step="0.5" inputmode="decimal"></div></div>
+      <div class="ddc-f"><label for="n-S">Surface d'influence S (m²)</label>
+        <div class="ddc-pair"><input type="range" id="r-S" min="8" max="48" step="1" aria-label="S, curseur"><input type="number" id="n-S" min="8" max="48" step="1" inputmode="decimal"></div></div>
+      <div class="ddc-f"><label for="n-L">Portée des poutres L (m)</label>
+        <div class="ddc-pair"><input type="range" id="r-L" min="3" max="8.5" step="0.5" aria-label="L, curseur"><input type="number" id="n-L" min="3" max="8.5" step="0.5" inputmode="decimal"></div></div>
+      <div class="ddc-f"><label for="n-H0">Hauteur d'étage H (m)</label>
+        <div class="ddc-pair"><input type="range" id="r-H0" min="2.4" max="4.5" step="0.1" aria-label="H, curseur"><input type="number" id="n-H0" min="2.4" max="4.5" step="0.1" inputmode="decimal"></div></div>
+      <div class="ddc-f"><label for="n-soil">Sol admissible σ<sub>sol</sub> (MPa)</label>
+        <div class="ddc-pair"><input type="range" id="r-soil" min="0.1" max="0.45" step="0.01" aria-label="Sol, curseur"><input type="number" id="n-soil" min="0.1" max="0.45" step="0.01" inputmode="decimal"></div></div>
+    </div>
+  </div>
+
+  <div class="ddc-voice">
+    <h4>La voix-off, phrase par phrase</h4>
+    <ul class="ddc-cues" id="ddc-cues"></ul>
+  </div>
+
+  <div class="ddc-sum">
+    <div class="ddc-tablewrap">
+      <table>
+        <caption class="sr">Récapitulatif du pré-dimensionnement</caption>
+        <thead><tr><th scope="col">Élément</th><th scope="col">Efforts</th><th scope="col" class="r">Section retenue</th><th scope="col" class="r">Ferraillage indicatif</th></tr></thead>
+        <tbody id="ddc-rows"></tbody>
+      </table>
+    </div>
+    <p class="ddc-status" id="ddc-status" role="status"></p>
+    <p class="ddc-note">Outil pédagogique de pré-dimensionnement simplifié : il fait des hypothèses fortes (charge centrée, appuis simples, poids des poutres estimé) et ses valeurs diffèrent donc légèrement de l'exemple calculé à la main plus haut. Il ne remplace ni une étude de sol, ni une note de calcul d'un bureau d'études.</p>
+  </div>
+</section>
+<script src="descente-widget.js?v=dev" defer></script>
+
 
 <h2>Les erreurs les plus fréquentes</h2>
 <ul>
