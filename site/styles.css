@@ -854,3 +854,5 @@ table.data th { background: var(--panel); font-family: var(--mono); font-size: 1
   .buy-box .price b { font-size: 44px; }
   .ba-final-price b { font-size: 48px; }
 }
+.ba-stage .book { width: min(360px, 78vw); }
+@media (max-width: 760px) { .ba-stage .book { width: min(280px, 72vw); } }
