@@ -805,3 +805,52 @@ table.data th { background: var(--panel); font-family: var(--mono); font-size: 1
 .ddc li { margin: 0; padding: 0; list-style: none; }
 .ddc .ddc-cue .ctag { border: 0; padding: 0; background: none; border-radius: 0; }
 .article .ddc .ddc-cues { padding: 0; margin: 0; } .article .ddc .ddc-cues li { padding: 0; margin: 0; }
+
+/* ---------- Livre béton armé : page de vente + offre de lancement ---------- */
+[data-when][hidden], .promo[hidden] { display: none !important; }
+.price [data-when], .price-inline [data-when] { display: inline-flex; align-items: baseline; gap: 12px; }
+.sale-note { margin: 6px 0 0; font-size: 13px; color: var(--accent-2); letter-spacing: .04em; text-transform: uppercase; }
+.badge-sale { background: var(--accent); }
+.btn-lg { padding: 18px 34px; font-size: 18px; }
+.new-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,106,26,.45); background: rgba(255,106,26,.1); color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; transition: background .25s, transform .25s; }
+.new-pill:hover { background: rgba(255,106,26,.2); transform: translateY(-1px); }
+.new-pill b { background: var(--accent); color: #140a03; border-radius: 999px; padding: 2px 10px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.promo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 18px; padding: 12px 16px; border: 1px dashed var(--accent); border-radius: 12px; background: rgba(255,106,26,.08); }
+.promo .mono { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.promo b { font: 700 22px var(--mono); letter-spacing: .08em; color: var(--text); }
+.promo small { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+.ba-grid { display: grid; grid-template-columns: minmax(240px, .8fr) 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.ba-info h1 { margin-bottom: 14px; }
+.ba-info .sub { color: var(--muted); margin: 0 0 18px; font-size: 18px; }
+.ba-info .byline { margin: 0 0 22px; }
+.ba-info .checks { margin-bottom: 24px; }
+.buy-box { padding-top: 22px; border-top: 1px dashed var(--line-2); }
+.buy-box .price b { font-size: 52px; }
+.reassure { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+.ba-stats { margin-top: clamp(30px, 5vw, 56px); }
+.ba-checks { grid-template-columns: 1fr 1fr; gap: 14px 40px; max-width: 980px; }
+.ba-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 22px; margin-top: 30px; }
+.price-inline b { font-size: 28px; font-weight: 800; }
+.price-inline s { color: var(--dim); }
+.ba-perks { grid-template-columns: repeat(4, 1fr); }
+.ba-extra { max-width: 820px; margin: 28px 0 24px; }
+.ba-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 32px); }
+.ba-card { padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.ba-card h2 { font-size: clamp(22px, 2.6vw, 30px); margin: 6px 0 12px; line-height: 1.15; }
+.ba-card p:last-child { color: var(--muted); margin: 0; }
+.ba-final-price b { font-size: 60px; }
+.ba-final-price { justify-content: center; margin: 0 0 6px; }
+.ba-final .sale-note { margin-bottom: 26px; }
+.ba-page .section-head h2 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -.03em; margin: 0 0 16px; }
+@media (max-width: 900px) {
+  .ba-perks { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .ba-grid { grid-template-columns: 1fr; gap: 18px; }
+  .ba-checks { grid-template-columns: 1fr; }
+  .ba-two { grid-template-columns: 1fr; }
+  .ba-perks { grid-template-columns: 1fr; }
+  .buy-box .btn-lg { width: 100%; justify-content: center; }
+  .buy-box .price b { font-size: 44px; }
+  .ba-final-price b { font-size: 48px; }
+}

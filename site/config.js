@@ -13,6 +13,11 @@ window.SITE = {
   /* Numéro WhatsApp (chiffres seulement, avec l'indicatif du pays). */
   whatsapp: "15817811987",
 
+  /* Code promo du livre « Béton armé, Tome 1 » : s'affiche sur la page du livre et
+     sur la carte de l'accueil, avec un bouton « Copier ». Laisser code: "" pour le cacher.
+     note : une phrase courte (ex. « À saisir au paiement sur Chariow »). */
+  promo: { code: "", note: "" },
+
   /* Réseaux sociaux : coller l'adresse complète de chaque page. */
   socials: {
     facebook:  "https://www.facebook.com/share/1TTpaNo5F3/",

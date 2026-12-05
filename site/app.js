@@ -422,6 +422,31 @@
     if (!ok && el.tagName === "A") el.remove();
   });
 
+  /* ---- offre de lancement : data-sale-until="AAAA-MM-JJTHH:MM:SSZ" sur un conteneur.
+          Avant cette date : [data-when="sale"] visible (prix barré). Après : [data-when="regular"]. ---- */
+  const now = Date.now();
+  $$("[data-sale-until]").forEach(box => {
+    const end = Date.parse(box.dataset.saleUntil);
+    const onSale = isNaN(end) || now < end;
+    $$("[data-when]", box).forEach(el => { el.hidden = (el.dataset.when === "sale") !== onSale; });
+  });
+
+  /* ---- code promo (config.js → promo.code), avec bouton « Copier » ---- */
+  const promo = C.promo || {};
+  $$("[data-promo]").forEach(box => {
+    if (!promo.code) return;
+    $("[data-promo-code]", box).textContent = promo.code;
+    const note = $("[data-promo-note]", box);
+    if (note) { note.textContent = promo.note || ""; note.hidden = !promo.note; }
+    box.hidden = false;
+    const copy = $("[data-promo-copy]", box);
+    if (copy) copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(promo.code); copy.textContent = "Copié ✓"; }
+      catch { copy.textContent = promo.code; }
+      setTimeout(() => { copy.textContent = "Copier"; }, 2200);
+    });
+  });
+
   /* ---- renumérote les sections visibles (§ 01, § 02...) ---- */
   let n = 0;
   $$(".section .kicker").forEach(k => {
