@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculateur de ferraillage d&#x27;une poutre (Eurocode 2), gratuit</title>
+  <meta name="description" content="Calculateur gratuit : entre la section, la portée et les charges d&#x27;une poutre en béton armé et obtiens la section d&#x27;acier à l&#x27;ELU et un choix de barres.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/calculateur-ferraillage-poutre.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Calculateur de ferraillage d&#x27;une poutre (Eurocode 2), gratuit">
+  <meta property="og:description" content="Calculateur gratuit : entre la section, la portée et les charges d&#x27;une poutre en béton armé et obtiens la section d&#x27;acier à l&#x27;ELU et un choix de barres.">
+  <meta property="og:url" content="https://geniecivilpro.com/calculateur-ferraillage-poutre.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta property="og:image" content="https://geniecivilpro.com/images/og-geniecivilpro.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dev">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Calculateur de ferraillage d'une poutre en béton armé", "description": "Calculateur gratuit : entre la section, la portée et les charges d'une poutre en béton armé et obtiens la section d'acier à l'ELU et un choix de barres.", "inLanguage": "fr", "url": "https://geniecivilpro.com/calculateur-ferraillage-poutre.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "image": "https://geniecivilpro.com/images/og-geniecivilpro.jpg", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/a-propos.html"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/calculateur-ferraillage-poutre.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ce calculateur est-il conforme à l'Eurocode 2 ?", "acceptedAnswer": {"@type": "Answer", "text": "Il applique la méthode de la flexion simple à l'ELU de l'Eurocode 2 avec les valeurs recommandées (γc = 1,5, γs = 1,15, αcc = 1) et le diagramme rectangulaire simplifié. Il ne tient pas compte des annexes nationales."}}, {"@type": "Question", "name": "Que faire si le calculateur indique que la section est insuffisante ?", "acceptedAnswer": {"@type": "Answer", "text": "Le moment réduit dépasse la limite : le béton comprimé ne suffit plus. Il faut augmenter la hauteur de la poutre (le plus efficace), sa largeur, ou la classe du béton."}}, {"@type": "Question", "name": "Puis-je utiliser le résultat pour un vrai chantier ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'outil est pédagogique : il ne vérifie ni l'effort tranchant, ni la flèche, ni la fissuration, ni les dispositions constructives. Un ouvrage réel doit être calculé et vérifié par un professionnel qualifié."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Outils", "item": "https://geniecivilpro.com/outils.html"}, {"@type": "ListItem", "position": 3, "name": "Calculateur de ferraillage d'une poutre en béton armé", "item": "https://geniecivilpro.com/calculateur-ferraillage-poutre.html"}]}]}</script>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="./" aria-label="Génie Civil Pro, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg>
+      <span>Génie Civil <b>Pro</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="./#livres">Livres</a>
+      <a href="cours-rdm.html">Cours RDM</a>
+      <a href="cours-beton-arme.html">Béton armé</a>
+      <a href="outils.html">Outils</a>
+      <a href="videos.html" data-needs="videos">Vidéos</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-sm" href="./#livres">Voir les livres</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="outils.html">Outils</a> › <span>Calculateur de ferraillage</span></nav>
+    <p class="kicker mono">Outil gratuit · Eurocode 2</p>
+    <h1>Calculateur de ferraillage d&#x27;une poutre en béton armé</h1>
+    <p class="lead">Entre la section de ta poutre, sa portée et ses charges. L'outil calcule le moment à l'ELU, la section d'acier nécessaire et propose un choix de barres. Chaque étape du calcul est affichée, pour que tu puisses la refaire à la main.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 12 décembre 2026</p>
+
+    <p class="audience">Outil pédagogique destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    <nav class="toc" aria-label="Sommaire de la page"><p class="mono">Sur cette page</p><ol><li><a href="#ce-que-fait-le-calculateur">Ce que fait le calculateur</a></li><li><a href="#ce-qu-il-ne-fait-pas">Ce qu'il ne fait pas</a></li><li><a href="#comment-choisir-la-hauteur-utile-d">Comment choisir la hauteur utile d ?</a></li></ol></nav>
+
+    
+<figure class="fig widget calc" data-widget="ferraillage">
+  <div class="w-head mono"><span>CALCULATEUR</span><span>POUTRE RECTANGULAIRE · FLEXION SIMPLE · ELU · EUROCODE 2</span></div>
+  <div class="w-split">
+    <div class="w-side">
+      <div class="calc-row">
+        <label><span>Largeur b (cm)</span><input type="number" min="15" max="100" step="1" value="25" data-in="b" inputmode="decimal"></label>
+        <label><span>Hauteur h (cm)</span><input type="number" min="20" max="200" step="1" value="50" data-in="h" inputmode="decimal"></label>
+      </div>
+      <div class="calc-row">
+        <label><span>Hauteur utile d (cm)</span><input type="number" min="15" max="195" step="0.5" value="45" data-in="d" inputmode="decimal"></label>
+        <label><span>Béton</span><select data-in="fck"><option value="20">C20/25</option><option value="25" selected>C25/30</option><option value="30">C30/37</option><option value="35">C35/45</option><option value="40">C40/50</option></select></label>
+      </div>
+      <div class="calc-row">
+        <label><span>Charge permanente g (kN/m)</span><input type="number" min="0" max="500" step="0.5" value="12" data-in="g" inputmode="decimal"></label>
+        <label><span>Charge d'exploitation q (kN/m)</span><input type="number" min="0" max="500" step="0.5" value="6" data-in="q" inputmode="decimal"></label>
+      </div>
+      <div class="calc-row">
+        <label><span>Portée L (m), poutre sur deux appuis</span><input type="number" min="1" max="20" step="0.1" value="5" data-in="L" inputmode="decimal"></label>
+        <label><span>Acier</span><select data-in="fyk"><option value="500" selected>B500</option><option value="400">B400</option></select></label>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-act="reset">Revenir à l'exemple</button>
+    </div>
+    <div>
+      <svg class="w-svg" viewBox="0 0 300 250" role="img" aria-label="Section de la poutre avec les barres proposées"></svg>
+      <p class="calc-big mono" data-out="as" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="w-out mono" data-out="txt"></p>
+  <p class="calc-status" data-out="status" role="status"></p>
+  <figcaption>Calculateur pédagogique : poutre rectangulaire sur deux appuis, charge répartie, sans armatures comprimées, α<sub>cc</sub> = 1. Il ne vérifie ni l'effort tranchant, ni la flèche, ni la fissuration, et ne remplace pas une note de calcul.</figcaption>
+</figure>
+
+<h2 id="ce-que-fait-le-calculateur">Ce que fait le calculateur</h2>
+<ol class="steps">
+  <li>Il combine les charges à l'ELU : p<sub>Ed</sub> = 1,35 g + 1,5 q.</li>
+  <li>Il calcule le moment maximal d'une poutre sur deux appuis : M<sub>Ed</sub> = p<sub>Ed</sub> · L² / 8.</li>
+  <li>Il calcule le moment réduit μ = M<sub>Ed</sub> / (b · d² · f<sub>cd</sub>) et vérifie qu'il n'y a pas besoin d'aciers comprimés.</li>
+  <li>Il en déduit le bras de levier z, puis la section d'acier A<sub>s</sub> = M<sub>Ed</sub> / (z · f<sub>yd</sub>).</li>
+  <li>Il compare au minimum et au maximum d'acier, puis cherche les barres qui tiennent sur un lit dans la largeur.</li>
+</ol>
+<p>La méthode est expliquée en détail, avec un exemple, dans le cours <a href="ferraillage-poutre-beton-arme.html">ferraillage d'une poutre en béton armé</a>.</p>
+
+<h2 id="ce-qu-il-ne-fait-pas">Ce qu'il ne fait pas</h2>
+<ul>
+  <li>Il ne calcule pas les <a href="effort-tranchant-cadres-poutre.html">cadres à l'effort tranchant</a>.</li>
+  <li>Il ne vérifie ni la flèche ni l'ouverture des fissures (ELS).</li>
+  <li>Il ne traite que la poutre rectangulaire sur deux appuis simples, sous charge répartie.</li>
+  <li>Il suppose un enrobage nominal de 30 mm et des cadres de 8 mm pour vérifier que les barres tiennent dans la largeur.</li>
+</ul>
+<p>C'est un outil pour apprendre et pour contrôler un calcul fait à la main. Il ne remplace pas la note de calcul d'un professionnel qualifié.</p>
+
+<h2 id="comment-choisir-la-hauteur-utile-d">Comment choisir la hauteur utile d ?</h2>
+<p>La hauteur utile va de la fibre la plus comprimée jusqu'au centre des aciers tendus. Pour une poutre courante : d = h − enrobage − diamètre du cadre − demi-diamètre de la barre. On prend souvent d ≈ 0,9 h en première approche. Le détail est dans la page sur l'<a href="enrobage-beton-arme.html">enrobage des armatures</a>.</p>
+<p class="note">Les calculs de cette page suivent l'Eurocode 2 (EN 1992-1-1) avec ses <strong>valeurs recommandées</strong> : γ<sub>c</sub> = 1,5, γ<sub>s</sub> = 1,15, α<sub>cc</sub> = 1. Chaque pays peut modifier certaines valeurs dans son annexe nationale : vérifie celle qui s'applique à ton projet.</p>
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Le béton armé, calculé étape par étape</h2>
+      <p>Ce calcul est détaillé, avec tous les autres éléments d&#x27;un bâtiment, dans mon livre « Calculer une structure en béton armé, enfin simple » (Tome 1, Eurocode 2) : 179 pages, plus de 190 exercices corrigés et un projet R+2 complet de A à Z. Livre en PDF, téléchargement immédiat.</p>
+      <p class="cta-btns"><a class="btn" href="livre-beton-arme-eurocode-2.html">Découvrir le livre béton armé <i aria-hidden="true">→</i></a> <a class="btn btn-ghost" href="./#livres">Tous les livres</a></p>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Ce calculateur est-il conforme à l&#x27;Eurocode 2 ?</summary><p>Il applique la méthode de la flexion simple à l&#x27;ELU de l&#x27;Eurocode 2 avec les valeurs recommandées (γc = 1,5, γs = 1,15, αcc = 1) et le diagramme rectangulaire simplifié. Il ne tient pas compte des annexes nationales.</p></details><details><summary>Que faire si le calculateur indique que la section est insuffisante ?</summary><p>Le moment réduit dépasse la limite : le béton comprimé ne suffit plus. Il faut augmenter la hauteur de la poutre (le plus efficace), sa largeur, ou la classe du béton.</p></details><details><summary>Puis-je utiliser le résultat pour un vrai chantier ?</summary><p>Non. L&#x27;outil est pédagogique : il ne vérifie ni l&#x27;effort tranchant, ni la flèche, ni la fissuration, ni les dispositions constructives. Un ouvrage réel doit être calculé et vérifié par un professionnel qualifié.</p></details>
+    </section>
+
+    <nav class="prevnext" aria-label="Leçon précédente et suivante"><a class="pn prev" href="outils.html"><span class="mono">← Précédent</span><b>Outils</b></a><a class="pn next" href="formulaire-rdm.html"><span class="mono">Suivant →</span><b>Formulaire de RDM</b></a></nav>
+
+    <section class="related">
+      <h2>Les autres outils</h2>
+      <ul><li><a href="outils.html">Outils</a></li><li><a href="formulaire-rdm.html">Formulaire de RDM</a></li><li><a href="lexique-genie-civil.html">Lexique</a></li></ul>
+      <p class="related-more">Voir aussi : <a href="cours-rdm.html">cours de RDM</a> · <a href="cours-beton-arme.html">cours de béton armé</a> · <a href="videos.html">vidéos gratuites</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./#livres">Livres</a><a href="livre-beton-arme-eurocode-2.html">Livre béton armé</a><a href="cours-rdm.html">Cours de RDM</a><a href="cours-beton-arme.html">Cours de béton armé</a><a href="outils.html">Outils</a><a href="formulaire-rdm.html">Formulaire</a><a href="lexique-genie-civil.html">Lexique</a><a href="videos.html" data-needs="videos">Vidéos</a><a href="programme.html">Programme</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <div class="foot-social">
+      <p class="mono">Suivre Pierre Ngalaha</p>
+      <div class="socials" aria-label="Réseaux sociaux"></div>
+    </div>
+    <p class="mono copy">© <span id="year">2026</span> Pierre Ngalaha · Génie Civil Pro · Paiement sécurisé via Chariow</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/15817811987?text=Bonjour%20Pierre%2C%20j'ai%20une%20question%20sur%20tes%20livres." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <!-- Suivi d'audience Metricool : ne s'exécute qu'après acceptation (voir app.js) -->
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites (pages vues, provenance, pays) avec Metricool, <u>uniquement si tu acceptes</u>. Si tu refuses, rien n'est mesuré. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns">
+      <button type="button" class="btn btn-sm" data-consent="yes">Accepter</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button>
+    </div>
+  </div>
+
+    <script src="config.js?v=dev"></script>
+  <script src="app.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
+</body>
+</html>

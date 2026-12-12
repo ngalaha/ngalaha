@@ -17,6 +17,9 @@
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/", "email": "contact@geniecivilpro.com", "telephone": "+1-581-781-1987", "sameAs": ["https://www.facebook.com/share/1TTpaNo5F3/", "https://www.linkedin.com/in/pierre-ngalaha-421797405", "https://www.youtube.com/channel/UC7PMl8XA_weEr8ogXugtCUw", "https://www.tiktok.com/@np.construction_officiel"]}, {"@type": "WebSite", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/", "inLanguage": "fr", "author": {"@type": "Person", "name": "Pierre Ngalaha"}}, {"@type": "Book", "name": "RDM expliquée simplement – Tome 1", "author": {"@type": "Person", "name": "Pierre Ngalaha"}, "inLanguage": "fr", "bookFormat": "https://schema.org/EBook", "numberOfPages": 133, "description": "Cours de RDM avec plus de 60 exemples et exercices corrigés : réactions d'appui, diagrammes N T M, moment d'inertie, flexion simple.", "offers": {"@type": "Offer", "price": "10", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://geniecivilpro.com/#livres"}}, {"@type": "Book", "name": "La RDM sans détour – Tome 2", "author": {"@type": "Person", "name": "Pierre Ngalaha"}, "inLanguage": "fr", "bookFormat": "https://schema.org/EBook", "numberOfPages": 174, "description": "Treillis, poutres continues, hyperstatique, torsion, flambement, lignes d'influence : plus de 50 exercices corrigés pas à pas.", "offers": {"@type": "Offer", "price": "10", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://geniecivilpro.com/#livres"}}, {"@type": "Book", "name": "Calculer une structure en béton armé, enfin simple – Tome 1 (Eurocode 2)", "author": {"@type": "Person", "name": "Pierre Ngalaha"}, "inLanguage": "fr", "bookFormat": "https://schema.org/EBook", "numberOfPages": 179, "image": "https://geniecivilpro.com/images/couverture-beton-arme-tome1.jpg", "description": "De la descente de charges au plan de ferraillage avec l'Eurocode 2 : plus de 190 exercices corrigés et un projet R+2 complet.", "offers": {"@type": "Offer", "price": "12", "priceCurrency": "USD", "priceValidUntil": "2026-12-14", "availability": "https://schema.org/InStock", "url": "https://geniecivilpro.com/livre-beton-arme-eurocode-2.html"}}]}
   </script>
+  <meta property="og:image" content="https://geniecivilpro.com/images/og-geniecivilpro.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="theme-color" content="#0d0f12">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,9 +39,10 @@
     </a>
     <nav class="nav-links" aria-label="Navigation principale">
       <a href="#livres">Livres</a>
-      <a href="cours-rdm.html">Cours</a>
+      <a href="cours-rdm.html">Cours RDM</a>
+      <a href="cours-beton-arme.html">Béton armé</a>
+      <a href="outils.html">Outils</a>
       <a href="videos.html" data-needs="videos">Vidéos</a>
-      <a href="methode.html">Béton armé</a>
       <a href="a-propos.html">À propos</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -281,21 +285,20 @@
   <!-- ============ COURS GRATUITS ============ -->
   <section class="section courses" id="cours">
     <header class="section-head reveal">
-      <p class="kicker mono">Cours gratuits</p>
-      <h2>Apprends la RDM <span class="muted">en lisant, gratuitement.</span></h2>
-      <p class="lead">Une page par notion, avec un exemple chiffré corrigé et la vidéo correspondante. Pour les étudiants, les élèves ingénieurs et les techniciens.</p>
+      <p class="kicker mono">Cours et outils gratuits</p>
+      <h2>Apprends la RDM et le béton armé <span class="muted">en lisant, gratuitement.</span></h2>
+      <p class="lead">Une page par notion, avec un schéma, un exemple chiffré corrigé et des outils pour vérifier tes calculs. Pour les étudiants, les élèves ingénieurs et les techniciens.</p>
     </header>
     <div class="course-grid">
-      <a class="course-card reveal" href="cours-rdm.html"><span class="mono n">01</span><b>Cours de RDM</b><span class="d">Le plan complet, du principe aux exercices corrigés</span><i aria-hidden="true">→</i></a>
-      <a class="course-card reveal" href="reactions-appui-poutre.html"><span class="mono n">02</span><b>Réactions d'appui</b><span class="d">La méthode des 3 équations, avec exemples</span><i aria-hidden="true">→</i></a>
-      <a class="course-card reveal" href="diagrammes-effort-tranchant-moment-flechissant.html"><span class="mono n">03</span><b>Diagrammes N, T, M</b><span class="d">Effort tranchant et moment fléchissant</span><i aria-hidden="true">→</i></a>
-      <a class="course-card reveal" href="moment-inertie-centre-gravite.html"><span class="mono n">04</span><b>Moment d'inertie</b><span class="d">Centre de gravité et théorème de Huygens</span><i aria-hidden="true">→</i></a>
-      <a class="course-card reveal" href="ferraillage-poutre-beton-arme.html"><span class="mono n">05</span><b>Ferraillage d'une poutre</b><span class="d">Calcul des armatures à l'ELU (Eurocode 2)</span><i aria-hidden="true">→</i></a>
-      <a class="course-card reveal" href="descente-de-charges.html"><span class="mono n">06</span><b>Descente de charges</b><span class="d">Du plancher au poteau, avec simulateur interactif</span><i aria-hidden="true">→</i></a>
-      <a class="course-card reveal" href="dimensionnement-semelle-isolee.html"><span class="mono n">07</span><b>Semelle isolée</b><span class="d">Surface, hauteur et armatures sous un poteau</span><i aria-hidden="true">→</i></a>
-      <a class="course-card reveal" href="fleche-poutre-formules.html"><span class="mono n">08</span><b>Flèche d'une poutre</b><span class="d">Formules et flèche admissible, exemple calculé</span><i aria-hidden="true">→</i></a>
-      <a class="course-card reveal" href="flexion-simple-contrainte.html"><span class="mono n">09</span><b>Flexion simple</b><span class="d">Contrainte σ = M·v/I et vérification</span><i aria-hidden="true">→</i></a>
-      <a class="course-card reveal" href="loi-de-hooke-traction-compression.html"><span class="mono n">10</span><b>Loi de Hooke</b><span class="d">Contrainte, déformation et allongement</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="cours-rdm.html"><span class="mono n">COURS · 6 LEÇONS</span><b>Cours de RDM</b><span class="d">Réactions d'appui, diagrammes N, T, M, inertie, flexion, flèche</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="cours-beton-arme.html"><span class="mono n">COURS · 8 LEÇONS</span><b>Cours de béton armé</b><span class="d">Dalle, escalier, poutre, cadres, poteau, semelle (Eurocode 2)</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="outils.html"><span class="mono n">OUTILS</span><b>Calculateurs et formulaire</b><span class="d">Pour apprendre et contrôler un calcul fait à la main</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="calculateur-ferraillage-poutre.html"><span class="mono n">CALCULATEUR</span><b>Ferraillage d'une poutre</b><span class="d">La section d'acier à l'ELU et un choix de barres</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="descente-de-charges.html"><span class="mono n">SIMULATEUR</span><b>Descente de charges</b><span class="d">Du plancher au poteau, étage par étage</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="formulaire-rdm.html"><span class="mono n">À IMPRIMER</span><b>Formulaire de RDM</b><span class="d">Moments, réactions et flèches des cas courants</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="reactions-appui-poutre.html"><span class="mono n">LEÇON</span><b>Réactions d'appui</b><span class="d">La méthode des 3 équations, avec exemples</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="effort-tranchant-cadres-poutre.html"><span class="mono n">LEÇON</span><b>Effort tranchant et cadres</b><span class="d">L'espacement des cadres d'une poutre</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="lexique-genie-civil.html"><span class="mono n">LEXIQUE</span><b>40 mots expliqués</b><span class="d">ELU, ELS, enrobage, élancement, sans jargon</span><i aria-hidden="true">→</i></a>
     </div>
   </section>
 
@@ -306,7 +309,7 @@
       <h2>Et le reste ? <span class="muted">Une page par sujet.</span></h2>
     </header>
     <div class="course-grid">
-      <a class="course-card reveal" href="videos.html" data-needs="videos"><span class="mono n">VIDÉOS</span><b>Épreuves corrigées</b><span class="d">22 vidéos gratuites de cours et d'examens</span><i aria-hidden="true">→</i></a>
+      <a class="course-card reveal" href="videos.html" data-needs="videos"><span class="mono n">VIDÉOS</span><b>Épreuves corrigées</b><span class="d">Vidéos gratuites de cours et d'examens</span><i aria-hidden="true">→</i></a>
       <a class="course-card reveal" href="methode.html"><span class="mono n">ANIMATION</span><b>Le béton armé</b><span class="d">La coupe d'une poutre, étape par étape</span><i aria-hidden="true">→</i></a>
       <a class="course-card reveal" href="programme.html"><span class="mono n">PROGRAMME</span><b>12 chapitres</b><span class="d">Du chapitre 0 aux méthodes énergétiques</span><i aria-hidden="true">→</i></a>
       <a class="course-card reveal" href="a-propos.html"><span class="mono n">À PROPOS</span><b>Pierre Ngalaha et les avis</b><span class="d">L'auteur, les chiffres et les lecteurs</span><i aria-hidden="true">→</i></a>
@@ -332,7 +335,7 @@
       <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
     </div>
     <nav class="foot-links" aria-label="Liens de bas de page">
-      <a href="#livres">Livres</a><a href="livre-beton-arme-eurocode-2.html">Livre béton armé</a><a href="cours-rdm.html">Cours de RDM</a><a href="videos.html" data-needs="videos">Vidéos</a><a href="programme.html">Programme</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+      <a href="#livres">Livres</a><a href="livre-beton-arme-eurocode-2.html">Livre béton armé</a><a href="cours-rdm.html">Cours de RDM</a><a href="cours-beton-arme.html">Cours de béton armé</a><a href="outils.html">Outils</a><a href="formulaire-rdm.html">Formulaire</a><a href="lexique-genie-civil.html">Lexique</a><a href="videos.html" data-needs="videos">Vidéos</a><a href="programme.html">Programme</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
     </nav>
     <div class="foot-social">
       <p class="mono">Suivre Pierre Ngalaha</p>
