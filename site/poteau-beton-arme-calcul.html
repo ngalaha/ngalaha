@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poteau en béton armé : calcul, élancement et armatures</title>
+  <meta name="description" content="Calcul d&#x27;un poteau en béton armé selon l&#x27;Eurocode 2 : longueur de flambement, élancement, armatures minimales et cadres. Exemple chiffré 30 × 30 cm.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/poteau-beton-arme-calcul.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Poteau en béton armé : calcul, élancement et armatures">
+  <meta property="og:description" content="Calcul d&#x27;un poteau en béton armé selon l&#x27;Eurocode 2 : longueur de flambement, élancement, armatures minimales et cadres. Exemple chiffré 30 × 30 cm.">
+  <meta property="og:url" content="https://geniecivilpro.com/poteau-beton-arme-calcul.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta property="og:image" content="https://geniecivilpro.com/images/og-geniecivilpro.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dev">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Calcul d'un poteau en béton armé : élancement, flambement, armatures", "description": "Calcul d'un poteau en béton armé selon l'Eurocode 2 : longueur de flambement, élancement, armatures minimales et cadres. Exemple chiffré 30 × 30 cm.", "inLanguage": "fr", "url": "https://geniecivilpro.com/poteau-beton-arme-calcul.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "image": "https://geniecivilpro.com/images/og-geniecivilpro.jpg", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/a-propos.html"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/poteau-beton-arme-calcul.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la section minimale d'un poteau en béton armé ?", "acceptedAnswer": {"@type": "Answer", "text": "Il n'y a pas une valeur unique : la section dépend de la charge, de la hauteur et des règles locales. On la prédimensionne à partir de l'effort NEd et de la résistance du béton, puis on vérifie l'élancement."}}, {"@type": "Question", "name": "Combien de barres faut-il dans un poteau ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins une barre dans chaque angle : 4 pour un poteau carré ou rectangulaire, et au moins 4 pour un poteau circulaire (6 sont préférables). La section totale ne doit pas être inférieure à As,min."}}, {"@type": "Question", "name": "Comment éviter le flambement d'un poteau ?", "acceptedAnswer": {"@type": "Answer", "text": "En réduisant son élancement : augmenter la section, réduire la hauteur libre, ou mieux bloquer ses extrémités avec des poutres ou des dalles rigides."}}, {"@type": "Question", "name": "Que se passe-t-il si λ dépasse λlim ?", "acceptedAnswer": {"@type": "Answer", "text": "Le poteau est dit élancé : la déformation latérale ajoute un moment supplémentaire, dit du second ordre. Il faut le calculer et vérifier la section en flexion composée."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de béton armé", "item": "https://geniecivilpro.com/cours-beton-arme.html"}, {"@type": "ListItem", "position": 3, "name": "Calcul d'un poteau en béton armé : élancement, flambement, armatures", "item": "https://geniecivilpro.com/poteau-beton-arme-calcul.html"}]}]}</script>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="./" aria-label="Génie Civil Pro, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg>
+      <span>Génie Civil <b>Pro</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="./#livres">Livres</a>
+      <a href="cours-rdm.html">Cours RDM</a>
+      <a href="cours-beton-arme.html">Béton armé</a>
+      <a href="outils.html">Outils</a>
+      <a href="videos.html" data-needs="videos">Vidéos</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-sm" href="./#livres">Voir les livres</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-beton-arme.html">Cours de béton armé</a> › <span>Poteau</span></nav>
+    <p class="kicker mono">Béton armé · Eurocode 2</p>
+    <h1>Calcul d&#x27;un poteau en béton armé : élancement, flambement, armatures</h1>
+    <p class="lead">Un poteau porte une charge verticale. S'il est trapu, il s'écrase. S'il est élancé, il flambe avant de s'écraser : il se dérobe sur le côté. Calculer un poteau, c'est d'abord mesurer ce risque avec l'élancement.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 12 décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    <nav class="toc" aria-label="Sommaire de la page"><p class="mono">Sur cette page</p><ol><li><a href="#longueur-de-flambement-et-elancement">Longueur de flambement et élancement</a></li><li><a href="#la-methode-en-5-etapes">La méthode en 5 étapes</a></li><li><a href="#les-formules-utiles">Les formules utiles</a></li><li><a href="#exemple-chiffre">Exemple chiffré</a></li><li><a href="#les-erreurs-frequentes">Les erreurs fréquentes</a></li></ol></nav>
+
+    
+<h2 id="longueur-de-flambement-et-elancement">Longueur de flambement et élancement</h2>
+<p>La <strong>longueur de flambement</strong> l<sub>0</sub> dépend de la façon dont le poteau est tenu à ses deux extrémités : l<sub>0</sub> = β × l. Plus les extrémités sont bloquées, plus l<sub>0</sub> est courte.</p>
+<figure class="fig"><svg viewBox="0 0 740 310" role="img" aria-label="Figure 1 — La longueur de flambement l0 = β × l dépend des liaisons du poteau à ses extrémités. La courbe orange montre la déformée."><path class="colp" d="M100 44V200"/><circle class="sp" cx="100" cy="206" r="5"/><path class="sp" d="M82 212H118"/><circle class="sp" cx="100" cy="38" r="5"/><path class="sp" d="M82 32H118"/><path class="cv-m draw" d="M100 200Q146 122 100 44"/><path class="pl" d="M100 8V23"/><path class="plh" d="M96.4 22L100 30L103.6 22z"/><text class="t s" x="100" y="234" text-anchor="middle">pied articulé</text><text class="t s" x="100" y="250" text-anchor="middle">tête articulé</text><text class="t acc" x="100" y="272" text-anchor="middle">β = 1,0</text><path class="colp" d="M280 44V200"/><path class="sp" d="M258 200H302"/><path class="hat" d="M265 200l-5 7M272 200l-5 7M279 200l-5 7M286 200l-5 7M293 200l-5 7M300 200l-5 7"/><circle class="sp" cx="280" cy="38" r="5"/><path class="sp" d="M262 32H298"/><path class="cv-m draw" d="M280 200C280 130 324 110 280 44"/><path class="pl" d="M280 8V23"/><path class="plh" d="M276.4 22L280 30L283.6 22z"/><text class="t s" x="280" y="234" text-anchor="middle">pied encastré</text><text class="t s" x="280" y="250" text-anchor="middle">tête articulé</text><text class="t acc" x="280" y="272" text-anchor="middle">β = 0,7</text><path class="colp" d="M460 44V200"/><path class="sp" d="M438 200H482"/><path class="hat" d="M445 200l-5 7M452 200l-5 7M459 200l-5 7M466 200l-5 7M473 200l-5 7M480 200l-5 7"/><path class="sp" d="M438 44H482"/><path class="hat" d="M445 44l-5 -7M452 44l-5 -7M459 44l-5 -7M466 44l-5 -7M473 44l-5 -7M480 44l-5 -7"/><path class="cv-m draw" d="M460 200C460 160 492 160 492 122S460 84 460 44"/><path class="pl" d="M460 8V23"/><path class="plh" d="M456.4 22L460 30L463.6 22z"/><text class="t s" x="460" y="234" text-anchor="middle">pied encastré</text><text class="t s" x="460" y="250" text-anchor="middle">tête encastré</text><text class="t acc" x="460" y="272" text-anchor="middle">β = 0,5</text><path class="colp" d="M640 44V200"/><path class="sp" d="M618 200H662"/><path class="hat" d="M625 200l-5 7M632 200l-5 7M639 200l-5 7M646 200l-5 7M653 200l-5 7M660 200l-5 7"/><path class="cv-m draw" d="M640 200C640 120 656 94 688 44"/><path class="pl" d="M688 8V35"/><path class="plh" d="M684.4 34L688 42L691.6 34z"/><text class="t s" x="640" y="234" text-anchor="middle">pied encastré</text><text class="t s" x="640" y="250" text-anchor="middle">tête libre</text><text class="t acc" x="640" y="272" text-anchor="middle">β = 2,0</text><text class="t dim" x="370" y="298" text-anchor="middle">l<tspan class="sub" dy="3">0</tspan><tspan dy="-3"> = β × l   ·   λ = l</tspan><tspan class="sub" dy="3">0</tspan><tspan dy="-3"> / i   ·   i = h / √12 (section rectangulaire)</tspan></text></svg><figcaption>Figure 1 — La longueur de flambement l0 = β × l dépend des liaisons du poteau à ses extrémités. La courbe orange montre la déformée.</figcaption></figure>
+<p>L'<strong>élancement</strong> compare cette longueur à la section : λ = l<sub>0</sub> / i, avec i = √(I / A) le rayon de giration. Pour une section rectangulaire de côté h dans le sens du flambement, i = h / √12, donc λ = 3,46 × l<sub>0</sub> / h.</p>
+
+<h2 id="la-methode-en-5-etapes">La méthode en 5 étapes</h2>
+<ol class="steps">
+  <li><strong>Calculer N<sub>Ed</sub></strong> par la <a href="descente-de-charges.html">descente de charges</a> : 1,35 G + 1,5 Q.</li>
+  <li><strong>Calculer l<sub>0</sub> et λ</strong> dans la direction la plus défavorable (le plus petit côté).</li>
+  <li><strong>Comparer λ à λ<sub>lim</sub></strong> : en dessous, on peut négliger les effets du second ordre ; au-dessus, il faut en tenir compte.</li>
+  <li><strong>Calculer les armatures longitudinales</strong>, sans descendre sous le minimum.</li>
+  <li><strong>Calculer les cadres</strong> : diamètre et espacement.</li>
+</ol>
+
+<h2 id="les-formules-utiles">Les formules utiles</h2>
+<table class="data">
+  <tr><th>Grandeur</th><th>Formule (Eurocode 2)</th></tr>
+  <tr><td>Élancement limite</td><td>λ<sub>lim</sub> = 20 · A · B · C / √n, avec n = N<sub>Ed</sub> / (A<sub>c</sub> · f<sub>cd</sub>)</td></tr>
+  <tr><td>Valeurs par défaut</td><td>A = 0,7 · B = 1,1 · C = 0,7</td></tr>
+  <tr><td>Armatures minimales</td><td>A<sub>s,min</sub> = max (0,10 · N<sub>Ed</sub> / f<sub>yd</sub> ; 0,002 · A<sub>c</sub>)</td></tr>
+  <tr><td>Armatures maximales</td><td>A<sub>s,max</sub> = 0,04 · A<sub>c</sub> (hors zones de recouvrement)</td></tr>
+  <tr><td>Excentricité minimale</td><td>e<sub>0</sub> = max (h / 30 ; 20 mm)</td></tr>
+  <tr><td>Diamètre des cadres</td><td>Ø<sub>t</sub> ≥ max (6 mm ; Ø<sub>l</sub> / 4)</td></tr>
+  <tr><td>Espacement des cadres</td><td>s ≤ min (20 · Ø<sub>l</sub> ; plus petit côté ; 400 mm)</td></tr>
+</table>
+
+<h2 id="exemple-chiffre">Exemple chiffré</h2>
+<p>Poteau de 30 × 30 cm, hauteur libre 3,00 m, encastré en pied dans la semelle et articulé en tête (β = 0,7). N<sub>Ed</sub> = 900 kN. Béton C25/30, acier B500.</p>
+<p><strong>1. Élancement.</strong> l<sub>0</sub> = 0,7 × 3,00 = 2,10 m. i = 300 / √12 = 86,6 mm. λ = 2 100 / 86,6 = <strong>24,2</strong>.</p>
+<p><strong>2. Élancement limite.</strong> A<sub>c</sub> · f<sub>cd</sub> = 90 000 × 16,67 = 1 500 kN. n = 900 / 1 500 = 0,60. λ<sub>lim</sub> = 20 × 0,7 × 1,1 × 0,7 / √0,60 = <strong>13,9</strong>. Comme 24,2 &gt; 13,9, les effets du second ordre doivent être pris en compte.</p>
+<p><strong>3. Armatures minimales.</strong> A<sub>s,min</sub> = max (0,10 × 900 000 / 435 ; 0,002 × 90 000) = max (207 ; 180) = 207 mm². On place au moins une barre par angle : <strong>4 HA12 = 4,52 cm²</strong>. Le maximum vaut 0,04 × 90 000 = 3 600 mm².</p>
+<p><strong>4. Résistance de la section.</strong> En compression centrée : N<sub>Rd</sub> = A<sub>c</sub> · f<sub>cd</sub> + A<sub>s</sub> · f<sub>yd</sub> = 1 500 + 197 = <strong>1 697 kN</strong>. C'est une borne haute : elle ne tient compte ni de l'excentricité ni du flambement.</p>
+<figure class="fig"><svg viewBox="0 0 640 232" role="img" aria-label="Figure 2 — La section du poteau de l'exemple et sa résistance en compression centrée."><rect class="sec" x="70" y="30" width="180" height="180"/><rect class="stir" x="88" y="48" width="144" height="144" rx="10"/><circle class="bar" cx="104" cy="64" r="7.5"/><circle class="bar" cx="216" cy="64" r="7.5"/><circle class="bar" cx="104" cy="176" r="7.5"/><circle class="bar" cx="216" cy="176" r="7.5"/><text class="t dim" x="160" y="234" text-anchor="middle">30 cm</text><path class="dl" d="M56 30V210M51 30H61M51 210H61"/><text class="t dim" x="47" y="124" text-anchor="end">30 cm</text><text class="t acc" x="300" y="60" text-anchor="start">4 HA12 = 4,52 cm²</text><text class="t dim s" x="300" y="80" text-anchor="start">une barre dans chaque angle</text><text class="t stl" x="300" y="116" text-anchor="start">cadres HA6 tous les 24 cm</text><text class="t dim s" x="300" y="136" text-anchor="start">espacement ≤ min (20 Ø ; b ; 40 cm)</text><text class="t" x="300" y="172" text-anchor="start">N<tspan class="sub" dy="3">Rd</tspan><tspan dy="-3"> = A</tspan><tspan class="sub" dy="3">c</tspan><tspan dy="-3"> f</tspan><tspan class="sub" dy="3">cd</tspan><tspan dy="-3"> + A</tspan><tspan class="sub" dy="3">s</tspan><tspan dy="-3"> f</tspan><tspan class="sub" dy="3">yd</tspan><tspan dy="-3"></tspan></text><text class="t big" x="300" y="192" text-anchor="start">= 1 500 + 197 = 1 697 kN</text></svg><figcaption>Figure 2 — La section du poteau de l'exemple et sa résistance en compression centrée.</figcaption></figure>
+<p><strong>5. Excentricité et second ordre.</strong> L'excentricité minimale vaut max (300 / 30 ; 20) = 20 mm, soit un moment de 900 × 0,020 = 18 kN·m. Puisque λ &gt; λ<sub>lim</sub>, on y ajoute un moment du second ordre, calculé par la méthode de la rigidité nominale ou de la courbure nominale, puis on vérifie la section en flexion composée. Ce calcul complet est déroulé pas à pas dans le livre.</p>
+<p><strong>6. Cadres.</strong> Ø<sub>t</sub> ≥ max (6 ; 12 / 4) = 6 mm. s ≤ min (20 × 12 ; 300 ; 400) = 240 mm. On retient <strong>des cadres HA6 tous les 24 cm</strong>, resserrés en tête et en pied du poteau.</p>
+
+<h2 id="les-erreurs-frequentes">Les erreurs fréquentes</h2>
+<ul>
+  <li><strong>Calculer l'élancement sur le grand côté</strong> : un poteau flambe dans le sens de son plus petit côté.</li>
+  <li><strong>S'arrêter à la compression centrée</strong> : un poteau réel n'est jamais parfaitement centré.</li>
+  <li><strong>Oublier le minimum d'acier</strong> : même si le béton seul suffit, il faut au moins A<sub>s,min</sub> et une barre par angle.</li>
+  <li><strong>Espacer trop les cadres</strong> : ils empêchent les barres comprimées de flamber vers l'extérieur.</li>
+</ul>
+<p class="note">Les calculs de cette page suivent l'Eurocode 2 (EN 1992-1-1) avec ses <strong>valeurs recommandées</strong> : γ<sub>c</sub> = 1,5, γ<sub>s</sub> = 1,15, α<sub>cc</sub> = 1. Chaque pays peut modifier certaines valeurs dans son annexe nationale : vérifie celle qui s'applique à ton projet.</p>
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Le béton armé, calculé étape par étape</h2>
+      <p>Ce calcul est détaillé, avec tous les autres éléments d&#x27;un bâtiment, dans mon livre « Calculer une structure en béton armé, enfin simple » (Tome 1, Eurocode 2) : 179 pages, plus de 190 exercices corrigés et un projet R+2 complet de A à Z. Livre en PDF, téléchargement immédiat.</p>
+      <p class="cta-btns"><a class="btn" href="livre-beton-arme-eurocode-2.html">Découvrir le livre béton armé <i aria-hidden="true">→</i></a> <a class="btn btn-ghost" href="./#livres">Tous les livres</a></p>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quelle est la section minimale d&#x27;un poteau en béton armé ?</summary><p>Il n&#x27;y a pas une valeur unique : la section dépend de la charge, de la hauteur et des règles locales. On la prédimensionne à partir de l&#x27;effort NEd et de la résistance du béton, puis on vérifie l&#x27;élancement.</p></details><details><summary>Combien de barres faut-il dans un poteau ?</summary><p>Au moins une barre dans chaque angle : 4 pour un poteau carré ou rectangulaire, et au moins 4 pour un poteau circulaire (6 sont préférables). La section totale ne doit pas être inférieure à As,min.</p></details><details><summary>Comment éviter le flambement d&#x27;un poteau ?</summary><p>En réduisant son élancement : augmenter la section, réduire la hauteur libre, ou mieux bloquer ses extrémités avec des poutres ou des dalles rigides.</p></details><details><summary>Que se passe-t-il si λ dépasse λlim ?</summary><p>Le poteau est dit élancé : la déformation latérale ajoute un moment supplémentaire, dit du second ordre. Il faut le calculer et vérifier la section en flexion composée.</p></details>
+    </section>
+
+    <nav class="prevnext" aria-label="Leçon précédente et suivante"><a class="pn prev" href="effort-tranchant-cadres-poutre.html"><span class="mono">← Précédent</span><b>Effort tranchant et cadres</b></a><a class="pn next" href="dimensionnement-semelle-isolee.html"><span class="mono">Suivant →</span><b>Semelle isolée</b></a></nav>
+
+    <section class="related">
+      <h2>Dans le cours de béton armé</h2>
+      <ul><li><a href="cours-beton-arme.html">Cours de béton armé</a></li><li><a href="descente-de-charges.html">Descente de charges</a></li><li><a href="enrobage-beton-arme.html">Enrobage</a></li><li><a href="dalle-pleine-beton-arme.html">Dalle pleine</a></li><li><a href="escalier-beton-arme-calcul.html">Escalier</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="effort-tranchant-cadres-poutre.html">Effort tranchant et cadres</a></li><li><a href="dimensionnement-semelle-isolee.html">Semelle isolée</a></li></ul>
+      <p class="related-more">Voir aussi : <a href="cours-rdm.html">cours de RDM</a> · <a href="outils.html">outils</a> · <a href="videos.html">vidéos gratuites</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./#livres">Livres</a><a href="livre-beton-arme-eurocode-2.html">Livre béton armé</a><a href="cours-rdm.html">Cours de RDM</a><a href="cours-beton-arme.html">Cours de béton armé</a><a href="outils.html">Outils</a><a href="formulaire-rdm.html">Formulaire</a><a href="lexique-genie-civil.html">Lexique</a><a href="videos.html" data-needs="videos">Vidéos</a><a href="programme.html">Programme</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <div class="foot-social">
+      <p class="mono">Suivre Pierre Ngalaha</p>
+      <div class="socials" aria-label="Réseaux sociaux"></div>
+    </div>
+    <p class="mono copy">© <span id="year">2026</span> Pierre Ngalaha · Génie Civil Pro · Paiement sécurisé via Chariow</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/15817811987?text=Bonjour%20Pierre%2C%20j'ai%20une%20question%20sur%20tes%20livres." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <!-- Suivi d'audience Metricool : ne s'exécute qu'après acceptation (voir app.js) -->
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites (pages vues, provenance, pays) avec Metricool, <u>uniquement si tu acceptes</u>. Si tu refuses, rien n'est mesuré. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns">
+      <button type="button" class="btn btn-sm" data-consent="yes">Accepter</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button>
+    </div>
+  </div>
+
+    <script src="config.js?v=dev"></script>
+  <script src="app.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
+</body>
+</html>

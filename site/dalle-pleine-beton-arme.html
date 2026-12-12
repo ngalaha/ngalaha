@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dalle pleine en béton armé : épaisseur et ferraillage</title>
+  <meta name="description" content="Calcul d&#x27;une dalle pleine en béton armé selon l&#x27;Eurocode 2 : sens de portée, épaisseur, armatures par mètre et tableau des sections. Exemple chiffré.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/dalle-pleine-beton-arme.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dalle pleine en béton armé : épaisseur et ferraillage">
+  <meta property="og:description" content="Calcul d&#x27;une dalle pleine en béton armé selon l&#x27;Eurocode 2 : sens de portée, épaisseur, armatures par mètre et tableau des sections. Exemple chiffré.">
+  <meta property="og:url" content="https://geniecivilpro.com/dalle-pleine-beton-arme.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta property="og:image" content="https://geniecivilpro.com/images/og-geniecivilpro.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dev">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Dalle pleine en béton armé : épaisseur, sens de portée et armatures", "description": "Calcul d'une dalle pleine en béton armé selon l'Eurocode 2 : sens de portée, épaisseur, armatures par mètre et tableau des sections. Exemple chiffré.", "inLanguage": "fr", "url": "https://geniecivilpro.com/dalle-pleine-beton-arme.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "image": "https://geniecivilpro.com/images/og-geniecivilpro.jpg", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/a-propos.html"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/dalle-pleine-beton-arme.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle épaisseur pour une dalle pleine de 4 m de portée ?", "acceptedAnswer": {"@type": "Answer", "text": "En prédimensionnement, une dalle sur deux appuis simples de 4 m de portée fait environ 16 à 20 cm (portée / 25 à portée / 20). La valeur finale dépend des charges et de la vérification de la flèche."}}, {"@type": "Question", "name": "Comment savoir si une dalle porte dans un ou deux sens ?", "acceptedAnswer": {"@type": "Answer", "text": "On calcule α = petite portée / grande portée. Si α est inférieur ou égal à 0,5, la dalle porte dans un seul sens ; au-dessus, elle porte dans les deux sens."}}, {"@type": "Question", "name": "Quel espacement maximal entre les barres d'une dalle ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon l'Eurocode 2 (valeurs recommandées), les armatures principales sont espacées au plus de 3 fois l'épaisseur de la dalle sans dépasser 40 cm, et les armatures de répartition de 3,5 fois l'épaisseur sans dépasser 45 cm. Les espacements sont plus serrés dans les zones de moment maximal."}}, {"@type": "Question", "name": "Faut-il des cadres dans une dalle ?", "acceptedAnswer": {"@type": "Answer", "text": "En général non : dans une dalle courante de bâtiment, le béton seul reprend l'effort tranchant. On le vérifie en comparant VEd à VRd,c."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de béton armé", "item": "https://geniecivilpro.com/cours-beton-arme.html"}, {"@type": "ListItem", "position": 3, "name": "Dalle pleine en béton armé : épaisseur, sens de portée et armatures", "item": "https://geniecivilpro.com/dalle-pleine-beton-arme.html"}]}]}</script>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="./" aria-label="Génie Civil Pro, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg>
+      <span>Génie Civil <b>Pro</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="./#livres">Livres</a>
+      <a href="cours-rdm.html">Cours RDM</a>
+      <a href="cours-beton-arme.html">Béton armé</a>
+      <a href="outils.html">Outils</a>
+      <a href="videos.html" data-needs="videos">Vidéos</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-sm" href="./#livres">Voir les livres</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-beton-arme.html">Cours de béton armé</a> › <span>Dalle pleine</span></nav>
+    <p class="kicker mono">Béton armé · Eurocode 2</p>
+    <h1>Dalle pleine en béton armé : épaisseur, sens de portée et armatures</h1>
+    <p class="lead">Une dalle pleine se calcule comme une poutre large de 1 mètre. Il faut d'abord savoir dans quel sens elle porte, puis choisir son épaisseur, puis calculer les aciers par mètre de largeur.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 12 décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    <nav class="toc" aria-label="Sommaire de la page"><p class="mono">Sur cette page</p><ol><li><a href="#un-sens-ou-deux-sens">Un sens ou deux sens ?</a></li><li><a href="#choisir-l-epaisseur">Choisir l'épaisseur</a></li><li><a href="#exemple-chiffre-dalle-portant-dans-un-sens">Exemple chiffré : dalle portant dans un sens</a></li><li><a href="#tableau-section-d-acier-par-metre-de-dalle">Tableau : section d'acier par mètre de dalle</a></li><li><a href="#les-erreurs-frequentes">Les erreurs fréquentes</a></li></ol></nav>
+
+    
+<h2 id="un-sens-ou-deux-sens">Un sens ou deux sens ?</h2>
+<p>On compare la petite portée l<sub>x</sub> à la grande portée l<sub>y</sub> avec le rapport α = l<sub>x</sub> / l<sub>y</sub>.</p>
+<ul>
+  <li><strong>α ≤ 0,5</strong> : la dalle porte dans <strong>un seul sens</strong>, celui de la petite portée. On calcule une bande de 1 m.</li>
+  <li><strong>α &gt; 0,5</strong> : la dalle porte dans <strong>les deux sens</strong>. Les moments se répartissent entre les deux directions.</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 720 250" role="img" aria-label="Figure 1 — Le rapport α = lx / ly décide du fonctionnement : sur un sens (bande de 1 m) ou sur deux sens."><rect class="sec" x="50" y="50" width="250" height="100"/><path class="pl" d="M95 62V138"/><path class="plh" d="M91 132L95 140L99 132z"/><path class="plh" d="M91 68L95 60L99 68z"/><path class="pl" d="M150 62V138"/><path class="plh" d="M146 132L150 140L154 132z"/><path class="plh" d="M146 68L150 60L154 68z"/><path class="pl" d="M205 62V138"/><path class="plh" d="M201 132L205 140L209 132z"/><path class="plh" d="M201 68L205 60L209 68z"/><path class="pl" d="M260 62V138"/><path class="plh" d="M256 132L260 140L264 132z"/><path class="plh" d="M256 68L260 60L264 68z"/><path class="dl" d="M50 170H300M50 165V175M300 165V175"/><text class="t dim" x="175" y="185" text-anchor="middle">l<tspan class="sub" dy="3">y</tspan><tspan dy="-3"> = 7,0 m</tspan></text><path class="dl" d="M34 50V150M29 50H39M29 150H39"/><text class="t dim" x="25" y="104" text-anchor="end"></text><text class="t dim" x="26" y="104" text-anchor="end">l<tspan class="sub" dy="3">x</tspan><tspan dy="-3"></tspan></text><text class="t" x="175" y="32" text-anchor="middle">Un sens : α ≤ 0,5</text><text class="t dim s" x="175" y="206" text-anchor="middle">la dalle porte sur la petite portée</text><rect class="sec" x="440" y="30" width="170" height="140"/><path class="pl" d="M496 44V156"/><path class="plh" d="M492 150L496 158L500 150z"/><path class="plh" d="M492 50L496 42L500 50z"/><path class="pl" d="M554 44V156"/><path class="plh" d="M550 150L554 158L558 150z"/><path class="plh" d="M550 50L554 42L558 50z"/><path class="ld" d="M454 76H596"/><path class="ldh" d="M590 72L598 76L590 80z"/><path class="ldh" d="M460 72L452 76L460 80z"/><path class="ld" d="M454 124H596"/><path class="ldh" d="M590 120L598 124L590 128z"/><path class="ldh" d="M460 120L452 124L460 128z"/><text class="t" x="525" y="18" text-anchor="middle">Deux sens : α &gt; 0,5</text><text class="t dim s" x="525" y="206" text-anchor="middle">la dalle porte dans les deux directions</text><text class="t acc" x="360" y="236" text-anchor="middle">α = l<tspan class="sub" dy="3">x</tspan><tspan dy="-3"> / l</tspan><tspan class="sub" dy="3">y</tspan><tspan dy="-3">   (petite portée / grande portée)</tspan></text></svg><figcaption>Figure 1 — Le rapport α = lx / ly décide du fonctionnement : sur un sens (bande de 1 m) ou sur deux sens.</figcaption></figure>
+
+<h2 id="choisir-l-epaisseur">Choisir l'épaisseur</h2>
+<p>Pour un premier choix, on utilise des rapports courants entre la portée et l'épaisseur. Ce sont des ordres de grandeur de prédimensionnement, à confirmer par le calcul de la flèche.</p>
+<table class="data">
+  <tr><th>Type de dalle</th><th>Épaisseur de départ</th></tr>
+  <tr><td>Un sens, sur deux appuis simples</td><td>l<sub>x</sub> / 25 à l<sub>x</sub> / 20</td></tr>
+  <tr><td>Un sens, continue</td><td>l<sub>x</sub> / 30 à l<sub>x</sub> / 25</td></tr>
+  <tr><td>Deux sens, sur quatre appuis</td><td>l<sub>x</sub> / 35 à l<sub>x</sub> / 30</td></tr>
+  <tr><td>Console</td><td>l / 10</td></tr>
+</table>
+
+<h2 id="exemple-chiffre-dalle-portant-dans-un-sens">Exemple chiffré : dalle portant dans un sens</h2>
+<p>Dalle de 3,20 × 7,00 m sur appuis simples. α = 3,20 / 7,00 = 0,46 ≤ 0,5 : elle porte dans le sens de 3,20 m. Épaisseur choisie : 15 cm (l<sub>x</sub> / 21). Béton C25/30, acier B500.</p>
+<p><strong>1. Charges par m².</strong> Poids propre : 25 × 0,15 = 3,75 kN/m². Revêtement et cloisons : 2,00 kN/m². Donc g = 5,75 kN/m². Exploitation (logement) : q = 2,5 kN/m². À l'ELU : p<sub>Ed</sub> = 1,35 × 5,75 + 1,5 × 2,5 = <strong>11,51 kN/m²</strong>.</p>
+<p><strong>2. Moment.</strong> Sur une bande de 1 m : M<sub>Ed</sub> = 11,51 × 3,20² / 8 = <strong>14,74 kN·m/m</strong>.</p>
+<p><strong>3. Armatures principales.</strong> Hauteur utile d = 12 cm. μ = 14,74 × 10⁶ / (1 000 × 120² × 16,67) = 0,061. α = 1,25 × (1 − √(1 − 2 × 0,061)) = 0,079. z = 120 × (1 − 0,4 × 0,079) = 116 mm. A<sub>s</sub> = 14,74 × 10⁶ / (116 × 435) = <strong>2,92 cm²/m</strong>.</p>
+<p><strong>4. Minimum.</strong> A<sub>s,min</sub> = 0,26 × (f<sub>ctm</sub> / f<sub>yk</sub>) × b × d = 0,26 × (2,56 / 500) × 1 000 × 120 = 1,62 cm²/m. Le calcul gouverne.</p>
+<p><strong>5. Choix.</strong> HA8 tous les 15 cm donne 3,35 cm²/m ≥ 2,92. Dans l'autre sens, les armatures de répartition valent au moins 20 % des principales : 0,58 cm²/m. On place <strong>HA8 tous les 25 cm</strong> (2,01 cm²/m).</p>
+<p><strong>6. Effort tranchant.</strong> V<sub>Ed</sub> = 11,51 × 3,20 / 2 = 18,4 kN/m. La résistance du béton seul vaut V<sub>Rd,c</sub> = 59,4 kN/m : pas besoin d'armatures d'effort tranchant.</p>
+<figure class="fig"><svg viewBox="-60 0 820 156" role="img" aria-label="Figure 2 — Coupe de la bande de 1 m : les armatures principales sont au lit inférieur, les armatures de répartition sont posées dessus."><rect class="sec" x="60" y="40" width="600" height="60"/><circle class="bar" cx="90" cy="86" r="4"/><circle class="bar" cx="150" cy="86" r="4"/><circle class="bar" cx="210" cy="86" r="4"/><circle class="bar" cx="270" cy="86" r="4"/><circle class="bar" cx="330" cy="86" r="4"/><circle class="bar" cx="390" cy="86" r="4"/><circle class="bar" cx="450" cy="86" r="4"/><circle class="bar" cx="510" cy="86" r="4"/><circle class="bar" cx="570" cy="86" r="4"/><circle class="bar" cx="630" cy="86" r="4"/><path class="ghostl" d="M70 76H650"/><path class="dl" d="M60 124H660M60 119V129M660 119V129"/><text class="t dim" x="360" y="139" text-anchor="middle">bande de 1,00 m</text><path class="dl" d="M676 40V100M671 40H681M671 100H681"/><text class="t dim" x="685" y="74" text-anchor="start">h = 15 cm</text><path class="dl" d="M44 40V86M39 40H49M39 86H49"/><text class="t dim" x="35" y="67" text-anchor="end">d = 12 cm</text><text class="t dim" x="360" y="24" text-anchor="middle">armatures principales HA8 tous les 15 cm (3,35 cm²/m) · répartition HA8 tous les 25 cm</text></svg><figcaption>Figure 2 — Coupe de la bande de 1 m : les armatures principales sont au lit inférieur, les armatures de répartition sont posées dessus.</figcaption></figure>
+
+<h2 id="tableau-section-d-acier-par-metre-de-dalle">Tableau : section d'acier par mètre de dalle</h2>
+<p>Section en cm² par mètre de largeur, selon le diamètre et l'espacement des barres.</p>
+<table class="data">
+  <tr><th>Barre</th><th>e = 10 cm</th><th>e = 12,5 cm</th><th>e = 15 cm</th><th>e = 20 cm</th><th>e = 25 cm</th></tr>
+  <tr><td>HA6</td><td>2,83</td><td>2,26</td><td>1,88</td><td>1,41</td><td>1,13</td></tr>
+  <tr><td>HA8</td><td>5,03</td><td>4,02</td><td>3,35</td><td>2,51</td><td>2,01</td></tr>
+  <tr><td>HA10</td><td>7,85</td><td>6,28</td><td>5,24</td><td>3,93</td><td>3,14</td></tr>
+  <tr><td>HA12</td><td>11,31</td><td>9,05</td><td>7,54</td><td>5,65</td><td>4,52</td></tr>
+  <tr><td>HA14</td><td>15,39</td><td>12,32</td><td>10,26</td><td>7,70</td><td>6,16</td></tr>
+  <tr><td>HA16</td><td>20,11</td><td>16,08</td><td>13,40</td><td>10,05</td><td>8,04</td></tr>
+</table>
+
+<h2 id="les-erreurs-frequentes">Les erreurs fréquentes</h2>
+<ul>
+  <li><strong>Mettre les aciers principaux dans le mauvais sens</strong> : ils suivent la petite portée et se placent au lit inférieur, le plus bas possible.</li>
+  <li><strong>Oublier les aciers en chapeau</strong> : sur un appui continu ou un encastrement, la traction est en haut de la dalle.</li>
+  <li><strong>Oublier le poids propre</strong> : pour une dalle, c'est souvent la charge la plus importante.</li>
+  <li><strong>Ne pas vérifier la flèche</strong> : une dalle mince peut résister et pourtant trop se déformer.</li>
+</ul>
+<p class="note">Les calculs de cette page suivent l'Eurocode 2 (EN 1992-1-1) avec ses <strong>valeurs recommandées</strong> : γ<sub>c</sub> = 1,5, γ<sub>s</sub> = 1,15, α<sub>cc</sub> = 1. Chaque pays peut modifier certaines valeurs dans son annexe nationale : vérifie celle qui s'applique à ton projet.</p>
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Le béton armé, calculé étape par étape</h2>
+      <p>Ce calcul est détaillé, avec tous les autres éléments d&#x27;un bâtiment, dans mon livre « Calculer une structure en béton armé, enfin simple » (Tome 1, Eurocode 2) : 179 pages, plus de 190 exercices corrigés et un projet R+2 complet de A à Z. Livre en PDF, téléchargement immédiat.</p>
+      <p class="cta-btns"><a class="btn" href="livre-beton-arme-eurocode-2.html">Découvrir le livre béton armé <i aria-hidden="true">→</i></a> <a class="btn btn-ghost" href="./#livres">Tous les livres</a></p>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quelle épaisseur pour une dalle pleine de 4 m de portée ?</summary><p>En prédimensionnement, une dalle sur deux appuis simples de 4 m de portée fait environ 16 à 20 cm (portée / 25 à portée / 20). La valeur finale dépend des charges et de la vérification de la flèche.</p></details><details><summary>Comment savoir si une dalle porte dans un ou deux sens ?</summary><p>On calcule α = petite portée / grande portée. Si α est inférieur ou égal à 0,5, la dalle porte dans un seul sens ; au-dessus, elle porte dans les deux sens.</p></details><details><summary>Quel espacement maximal entre les barres d&#x27;une dalle ?</summary><p>Selon l&#x27;Eurocode 2 (valeurs recommandées), les armatures principales sont espacées au plus de 3 fois l&#x27;épaisseur de la dalle sans dépasser 40 cm, et les armatures de répartition de 3,5 fois l&#x27;épaisseur sans dépasser 45 cm. Les espacements sont plus serrés dans les zones de moment maximal.</p></details><details><summary>Faut-il des cadres dans une dalle ?</summary><p>En général non : dans une dalle courante de bâtiment, le béton seul reprend l&#x27;effort tranchant. On le vérifie en comparant VEd à VRd,c.</p></details>
+    </section>
+
+    <nav class="prevnext" aria-label="Leçon précédente et suivante"><a class="pn prev" href="enrobage-beton-arme.html"><span class="mono">← Précédent</span><b>Enrobage</b></a><a class="pn next" href="escalier-beton-arme-calcul.html"><span class="mono">Suivant →</span><b>Escalier</b></a></nav>
+
+    <section class="related">
+      <h2>Dans le cours de béton armé</h2>
+      <ul><li><a href="cours-beton-arme.html">Cours de béton armé</a></li><li><a href="descente-de-charges.html">Descente de charges</a></li><li><a href="enrobage-beton-arme.html">Enrobage</a></li><li><a href="escalier-beton-arme-calcul.html">Escalier</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="effort-tranchant-cadres-poutre.html">Effort tranchant et cadres</a></li><li><a href="poteau-beton-arme-calcul.html">Poteau</a></li><li><a href="dimensionnement-semelle-isolee.html">Semelle isolée</a></li></ul>
+      <p class="related-more">Voir aussi : <a href="cours-rdm.html">cours de RDM</a> · <a href="outils.html">outils</a> · <a href="videos.html">vidéos gratuites</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./#livres">Livres</a><a href="livre-beton-arme-eurocode-2.html">Livre béton armé</a><a href="cours-rdm.html">Cours de RDM</a><a href="cours-beton-arme.html">Cours de béton armé</a><a href="outils.html">Outils</a><a href="formulaire-rdm.html">Formulaire</a><a href="lexique-genie-civil.html">Lexique</a><a href="videos.html" data-needs="videos">Vidéos</a><a href="programme.html">Programme</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <div class="foot-social">
+      <p class="mono">Suivre Pierre Ngalaha</p>
+      <div class="socials" aria-label="Réseaux sociaux"></div>
+    </div>
+    <p class="mono copy">© <span id="year">2026</span> Pierre Ngalaha · Génie Civil Pro · Paiement sécurisé via Chariow</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/15817811987?text=Bonjour%20Pierre%2C%20j'ai%20une%20question%20sur%20tes%20livres." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <!-- Suivi d'audience Metricool : ne s'exécute qu'après acceptation (voir app.js) -->
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites (pages vues, provenance, pays) avec Metricool, <u>uniquement si tu acceptes</u>. Si tu refuses, rien n'est mesuré. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns">
+      <button type="button" class="btn btn-sm" data-consent="yes">Accepter</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button>
+    </div>
+  </div>
+
+    <script src="config.js?v=dev"></script>
+  <script src="app.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
+</body>
+</html>

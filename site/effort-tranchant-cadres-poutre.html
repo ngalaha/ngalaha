@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Effort tranchant : calcul des cadres d&#x27;une poutre (EC2)</title>
+  <meta name="description" content="Calcul des cadres d&#x27;une poutre en béton armé à l&#x27;effort tranchant selon l&#x27;Eurocode 2 : VRd,c, bielles, Asw/s et espacement maximal. Exemple chiffré.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/effort-tranchant-cadres-poutre.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Effort tranchant : calcul des cadres d&#x27;une poutre (EC2)">
+  <meta property="og:description" content="Calcul des cadres d&#x27;une poutre en béton armé à l&#x27;effort tranchant selon l&#x27;Eurocode 2 : VRd,c, bielles, Asw/s et espacement maximal. Exemple chiffré.">
+  <meta property="og:url" content="https://geniecivilpro.com/effort-tranchant-cadres-poutre.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta property="og:image" content="https://geniecivilpro.com/images/og-geniecivilpro.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dev">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Effort tranchant d'une poutre : calculer l'espacement des cadres", "description": "Calcul des cadres d'une poutre en béton armé à l'effort tranchant selon l'Eurocode 2 : VRd,c, bielles, Asw/s et espacement maximal. Exemple chiffré.", "inLanguage": "fr", "url": "https://geniecivilpro.com/effort-tranchant-cadres-poutre.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "image": "https://geniecivilpro.com/images/og-geniecivilpro.jpg", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/a-propos.html"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/effort-tranchant-cadres-poutre.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est l'espacement maximal des cadres d'une poutre ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon l'Eurocode 2 (valeur recommandée), l'espacement des cadres droits ne dépasse pas 0,75 fois la hauteur utile d. Pour une poutre de hauteur utile 50 cm, cela donne 37,5 cm au maximum."}}, {"@type": "Question", "name": "Que signifie cot θ = 2,5 ?", "acceptedAnswer": {"@type": "Answer", "text": "θ est l'angle des bielles de béton comprimées. L'Eurocode 2 laisse choisir cot θ entre 1 et 2,5. Avec 2,5, les bielles sont plus couchées : il faut moins de cadres, mais la bielle de béton est plus sollicitée."}}, {"@type": "Question", "name": "Faut-il des cadres si VEd est inférieur à VRd,c ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, dans une poutre on met toujours au moins les cadres minimaux, même si le béton seul suffit par le calcul."}}, {"@type": "Question", "name": "Quel diamètre choisir pour les cadres ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans les poutres courantes de bâtiment, on utilise le plus souvent des cadres de 6 ou 8 mm de diamètre. On choisit d'abord le diamètre, puis on en déduit l'espacement."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de béton armé", "item": "https://geniecivilpro.com/cours-beton-arme.html"}, {"@type": "ListItem", "position": 3, "name": "Effort tranchant d'une poutre : calculer l'espacement des cadres", "item": "https://geniecivilpro.com/effort-tranchant-cadres-poutre.html"}]}]}</script>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="./" aria-label="Génie Civil Pro, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg>
+      <span>Génie Civil <b>Pro</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="./#livres">Livres</a>
+      <a href="cours-rdm.html">Cours RDM</a>
+      <a href="cours-beton-arme.html">Béton armé</a>
+      <a href="outils.html">Outils</a>
+      <a href="videos.html" data-needs="videos">Vidéos</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-sm" href="./#livres">Voir les livres</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-beton-arme.html">Cours de béton armé</a> › <span>Effort tranchant et cadres</span></nav>
+    <p class="kicker mono">Béton armé · Eurocode 2</p>
+    <h1>Effort tranchant d&#x27;une poutre : calculer l&#x27;espacement des cadres</h1>
+    <p class="lead">Les barres longitudinales reprennent la flexion. Mais près des appuis, la poutre a tendance à se fissurer en diagonale : c'est l'effort tranchant. Les cadres sont là pour coudre ces fissures. Voici comment calculer leur espacement, étape par étape.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 12 décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    <nav class="toc" aria-label="Sommaire de la page"><p class="mono">Sur cette page</p><ol><li><a href="#pourquoi-des-cadres">Pourquoi des cadres ?</a></li><li><a href="#la-methode-en-5-etapes">La méthode en 5 étapes</a></li><li><a href="#les-formules">Les formules</a></li><li><a href="#exemple-chiffre">Exemple chiffré</a></li><li><a href="#les-erreurs-frequentes">Les erreurs fréquentes</a></li></ol></nav>
+
+    
+<h2 id="pourquoi-des-cadres">Pourquoi des cadres ?</h2>
+<p>L'effort tranchant est maximal aux appuis et nul au milieu d'une poutre chargée uniformément. Il crée des <strong>fissures inclinées</strong> à environ 45°. L'Eurocode 2 modélise la poutre comme un <strong>treillis</strong> : des bielles de béton comprimées, inclinées d'un angle θ, et des cadres en acier tendus.</p>
+<figure class="fig"><svg viewBox="0 0 720 300" role="img" aria-label="Figure 1 — Près de l'appui, l'effort tranchant fissure la poutre en diagonale. Les cadres cousent ces fissures : ils sont serrés près de l'appui, plus espacés vers le milieu."><path class="ld" d="M60 34H660"/><path class="ld" d="M80 34V59"/><path class="ldh" d="M76.4 58L80 66L83.6 58z"/><path class="ld" d="M138 34V59"/><path class="ldh" d="M134.4 58L138 66L141.6 58z"/><path class="ld" d="M196 34V59"/><path class="ldh" d="M192.4 58L196 66L199.6 58z"/><path class="ld" d="M254 34V59"/><path class="ldh" d="M250.4 58L254 66L257.6 58z"/><path class="ld" d="M312 34V59"/><path class="ldh" d="M308.4 58L312 66L315.6 58z"/><path class="ld" d="M370 34V59"/><path class="ldh" d="M366.4 58L370 66L373.6 58z"/><path class="ld" d="M428 34V59"/><path class="ldh" d="M424.4 58L428 66L431.6 58z"/><path class="ld" d="M486 34V59"/><path class="ldh" d="M482.4 58L486 66L489.6 58z"/><path class="ld" d="M544 34V59"/><path class="ldh" d="M540.4 58L544 66L547.6 58z"/><path class="ld" d="M602 34V59"/><path class="ldh" d="M598.4 58L602 66L605.6 58z"/><path class="ld" d="M660 34V59"/><path class="ldh" d="M656.4 58L660 66L663.6 58z"/><text class="t stl" x="360" y="24" text-anchor="middle">p<tspan class="sub" dy="3">Ed</tspan><tspan dy="-3"> = 51,75 kN/m</tspan></text><rect class="sec" x="60" y="70" width="600" height="90"/><rect class="pc" x="60" y="160" width="49" height="56"/><text class="t dim s" x="84" y="234" text-anchor="middle">poteau 30 cm</text><path class="barl" d="M68 150H654"/><path class="ghost" d="M68 80H654"/><path class="cad draw" d="M118 78V152"/><path class="cad draw" d="M150 78V152"/><path class="cad draw" d="M182 78V152"/><path class="cad draw" d="M216 78V152"/><path class="cad draw" d="M252 78V152"/><path class="cad draw" d="M292 78V152"/><path class="cad draw" d="M336 78V152"/><path class="cad draw" d="M384 78V152"/><path class="cad draw" d="M436 78V152"/><path class="cad draw" d="M492 78V152"/><path class="cad draw" d="M552 78V152"/><path class="cad draw" d="M616 78V152"/><path class="crk" d="M122 158L198 82"/><path class="crk" d="M166 158L242 82"/><path class="crk" d="M212 158L288 82"/><path class="na" d="M191 56V256"/><text class="t acc s" x="200" y="238" text-anchor="start">section de calcul,</text><text class="t acc s" x="200" y="254" text-anchor="start">à d du nu de l'appui</text><path class="dl" d="M109 174H191M109 169V179M191 169V179"/><text class="t dim" x="150" y="189" text-anchor="middle">d = 50 cm</text><text class="t acc s" x="352" y="186" text-anchor="start">- - fissures à 45°</text><text class="t dim s" x="580" y="186" text-anchor="middle">cadres plus espacés</text><text class="t dim s" x="580" y="201" text-anchor="middle">vers le milieu</text><path class="rc" d="M84 292V259"/><path class="rch" d="M80.4 260L84 252L87.6 260z"/><text class="t grn" x="98" y="286" text-anchor="start">V<tspan class="sub" dy="3">Ed,appui</tspan><tspan dy="-3"> = 155,3 kN</tspan></text><text class="t" x="300" y="286" text-anchor="start">à d du nu : V<tspan class="sub" dy="3">Ed</tspan><tspan dy="-3"> = 121,6 kN  →  HA8 tous les 35 cm</tspan></text></svg><figcaption>Figure 1 — Près de l'appui, l'effort tranchant fissure la poutre en diagonale. Les cadres cousent ces fissures : ils sont serrés près de l'appui, plus espacés vers le milieu.</figcaption></figure>
+
+<h2 id="la-methode-en-5-etapes">La méthode en 5 étapes</h2>
+<ol class="steps">
+  <li><strong>Calculer V<sub>Ed</sub></strong>. Pour une charge répartie appliquée sur le dessus de la poutre, on peut prendre l'effort tranchant à la distance d du nu de l'appui.</li>
+  <li><strong>Calculer V<sub>Rd,c</sub></strong>, la résistance du béton sans cadres. Si V<sub>Ed</sub> ≤ V<sub>Rd,c</sub>, les cadres minimaux suffisent.</li>
+  <li><strong>Vérifier la bielle de béton</strong> : V<sub>Ed</sub> ≤ V<sub>Rd,max</sub>. Sinon, il faut agrandir la section.</li>
+  <li><strong>Calculer A<sub>sw</sub> / s</strong>, la section de cadres par mètre de poutre.</li>
+  <li><strong>Choisir le cadre et l'espacement</strong>, en respectant le minimum et l'espacement maximal.</li>
+</ol>
+
+<h2 id="les-formules">Les formules</h2>
+<table class="data">
+  <tr><th>Vérification</th><th>Formule (Eurocode 2)</th></tr>
+  <tr><td>Béton seul</td><td>V<sub>Rd,c</sub> = 0,12 · k · (100 · ρ<sub>l</sub> · f<sub>ck</sub>)<sup>1/3</sup> · b<sub>w</sub> · d</td></tr>
+  <tr><td>avec</td><td>k = 1 + √(200 / d) ≤ 2 (d en mm) · ρ<sub>l</sub> = A<sub>sl</sub> / (b<sub>w</sub> · d) ≤ 0,02</td></tr>
+  <tr><td>Bielle de béton</td><td>V<sub>Rd,max</sub> = b<sub>w</sub> · z · ν<sub>1</sub> · f<sub>cd</sub> / (cot θ + tan θ)</td></tr>
+  <tr><td>avec</td><td>z = 0,9 d · ν<sub>1</sub> = 0,6 · (1 − f<sub>ck</sub> / 250) · 1 ≤ cot θ ≤ 2,5</td></tr>
+  <tr><td>Cadres</td><td>A<sub>sw</sub> / s = V<sub>Ed</sub> / (z · f<sub>ywd</sub> · cot θ)</td></tr>
+  <tr><td>Minimum</td><td>A<sub>sw</sub> / s ≥ 0,08 · √f<sub>ck</sub> / f<sub>yk</sub> · b<sub>w</sub></td></tr>
+  <tr><td>Espacement maximal</td><td>s ≤ 0,75 · d (cadres droits)</td></tr>
+</table>
+
+<h2 id="exemple-chiffre">Exemple chiffré</h2>
+<p>Poutre de 30 × 55 cm, hauteur utile d = 50 cm, portée 6 m entre axes, posée sur des poteaux de 30 cm. Béton C25/30, acier B500. Charges : g = 25 kN/m, q = 12 kN/m. La flexion a donné 4 HA20 en partie basse (12,57 cm²).</p>
+<p><strong>1. Effort tranchant.</strong> p<sub>Ed</sub> = 1,35 × 25 + 1,5 × 12 = 51,75 kN/m. À l'axe de l'appui : V = 51,75 × 6 / 2 = 155,3 kN. La section de calcul est à d du nu de l'appui, soit à 0,15 + 0,50 = 0,65 m de l'axe : V<sub>Ed</sub> = 155,3 − 51,75 × 0,65 = <strong>121,6 kN</strong>.</p>
+<p><strong>2. Béton seul.</strong> k = 1 + √(200 / 500) = 1,63. ρ<sub>l</sub> = 1 257 / (300 × 500) = 0,0084. V<sub>Rd,c</sub> = 0,12 × 1,63 × (100 × 0,0084 × 25)<sup>1/3</sup> × 300 × 500 = <strong>81,0 kN</strong>. Comme 121,6 &gt; 81,0, il faut calculer les cadres.</p>
+<p><strong>3. Bielle.</strong> z = 0,9 × 500 = 450 mm, ν<sub>1</sub> = 0,6 × (1 − 25/250) = 0,54. Avec cot θ = 2,5 : V<sub>Rd,max</sub> = 300 × 450 × 0,54 × 16,67 / (2,5 + 0,4) = <strong>419 kN</strong>. La bielle tient largement.</p>
+<p><strong>4. Cadres.</strong> A<sub>sw</sub> / s = 121 600 / (450 × 435 × 2,5) = 0,249 mm²/mm. Le minimum vaut 0,08 × √25 / 500 × 300 = 0,240 mm²/mm : le calcul gouverne de peu.</p>
+<p><strong>5. Choix.</strong> Un cadre HA8 a deux brins : A<sub>sw</sub> = 2 × 50,3 = 100,5 mm². Espacement : s ≤ 100,5 / 0,249 = 404 mm. Mais s ≤ 0,75 × 500 = 375 mm. On retient <strong>des cadres HA8 tous les 35 cm</strong>.</p>
+<figure class="fig" data-seq="1"><svg viewBox="0 0 720 140" role="img" aria-label="Figure 2 — La chaîne de calcul de l'exemple : du V_Ed à l'espacement des cadres."><g class="step" style="transition-delay:0.00s"><rect class="box" x="12" y="40" width="102" height="86" rx="12"/><text class="t dim" x="63" y="64" text-anchor="middle">V Ed</text><text class="t big" x="63" y="92" text-anchor="middle">121,6 kN</text><text class="t dim s" x="63" y="114" text-anchor="middle">à d du nu</text></g><g class="step" style="transition-delay:0.12s"><path class="ld" d="M116 83h10"/><path class="ldh" d="M124 79l6 4-6 4z"/></g><g class="step" style="transition-delay:0.25s"><rect class="box" x="130" y="40" width="102" height="86" rx="12"/><text class="t dim" x="181" y="64" text-anchor="middle">V Rd,c</text><text class="t big" x="181" y="92" text-anchor="middle">81,0 kN</text><text class="t dim s" x="181" y="114" text-anchor="middle">béton seul</text></g><g class="step" style="transition-delay:0.37s"><path class="ld" d="M234 83h10"/><path class="ldh" d="M242 79l6 4-6 4z"/></g><g class="step" style="transition-delay:0.50s"><rect class="box" x="248" y="40" width="102" height="86" rx="12"/><text class="t dim" x="299" y="64" text-anchor="middle">V Rd,max</text><text class="t big" x="299" y="92" text-anchor="middle">419 kN</text><text class="t dim s" x="299" y="114" text-anchor="middle">cot θ = 2,5</text></g><g class="step" style="transition-delay:0.62s"><path class="ld" d="M352 83h10"/><path class="ldh" d="M360 79l6 4-6 4z"/></g><g class="step" style="transition-delay:0.75s"><rect class="box" x="366" y="40" width="102" height="86" rx="12"/><text class="t dim" x="417" y="64" text-anchor="middle">A sw / s</text><text class="t big" x="417" y="92" text-anchor="middle">0,249</text><text class="t dim s" x="417" y="114" text-anchor="middle">mm²/mm</text></g><g class="step" style="transition-delay:0.87s"><path class="ld" d="M470 83h10"/><path class="ldh" d="M478 79l6 4-6 4z"/></g><g class="step" style="transition-delay:1.00s"><rect class="box" x="484" y="40" width="102" height="86" rx="12"/><text class="t dim" x="535" y="64" text-anchor="middle">s max</text><text class="t big" x="535" y="92" text-anchor="middle">37,5 cm</text><text class="t dim s" x="535" y="114" text-anchor="middle">0,75 d</text></g><g class="step" style="transition-delay:1.12s"><path class="ld" d="M588 83h10"/><path class="ldh" d="M596 79l6 4-6 4z"/></g><g class="step" style="transition-delay:1.25s"><rect class="box last" x="602" y="40" width="102" height="86" rx="12"/><text class="t dim" x="653" y="64" text-anchor="middle">choix</text><text class="t big" x="653" y="92" text-anchor="middle">HA8 / 35</text><text class="t dim s" x="653" y="114" text-anchor="middle">2 branches</text></g><text class="t dim" x="360" y="22" text-anchor="middle">Poutre 30 × 55 cm · d = 50 cm · C25/30 · B500 · 4 HA20 · L = 6 m</text></svg><figcaption>Figure 2 — La chaîne de calcul de l'exemple : du V_Ed à l'espacement des cadres.</figcaption></figure>
+<p>En pratique, on resserre souvent les premiers cadres près de l'appui et on place le premier à quelques centimètres du nu du poteau.</p>
+
+<h2 id="les-erreurs-frequentes">Les erreurs fréquentes</h2>
+<ul>
+  <li><strong>Oublier l'espacement maximal</strong> : ici c'est lui qui décide, pas le calcul.</li>
+  <li><strong>Prendre V à l'axe de l'appui</strong> sans réduction : c'est permis et du côté de la sécurité, mais cela surdimensionne les cadres.</li>
+  <li><strong>Ne pas vérifier la bielle</strong> : si V<sub>Ed</sub> &gt; V<sub>Rd,max</sub>, ajouter des cadres ne sert à rien, il faut agrandir la section.</li>
+  <li><strong>Compter un seul brin</strong> : un cadre simple travaille avec ses deux brins verticaux.</li>
+</ul>
+<p class="note">Les calculs de cette page suivent l'Eurocode 2 (EN 1992-1-1) avec ses <strong>valeurs recommandées</strong> : γ<sub>c</sub> = 1,5, γ<sub>s</sub> = 1,15, α<sub>cc</sub> = 1. Chaque pays peut modifier certaines valeurs dans son annexe nationale : vérifie celle qui s'applique à ton projet.</p>
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Le béton armé, calculé étape par étape</h2>
+      <p>Ce calcul est détaillé, avec tous les autres éléments d&#x27;un bâtiment, dans mon livre « Calculer une structure en béton armé, enfin simple » (Tome 1, Eurocode 2) : 179 pages, plus de 190 exercices corrigés et un projet R+2 complet de A à Z. Livre en PDF, téléchargement immédiat.</p>
+      <p class="cta-btns"><a class="btn" href="livre-beton-arme-eurocode-2.html">Découvrir le livre béton armé <i aria-hidden="true">→</i></a> <a class="btn btn-ghost" href="./#livres">Tous les livres</a></p>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quel est l&#x27;espacement maximal des cadres d&#x27;une poutre ?</summary><p>Selon l&#x27;Eurocode 2 (valeur recommandée), l&#x27;espacement des cadres droits ne dépasse pas 0,75 fois la hauteur utile d. Pour une poutre de hauteur utile 50 cm, cela donne 37,5 cm au maximum.</p></details><details><summary>Que signifie cot θ = 2,5 ?</summary><p>θ est l&#x27;angle des bielles de béton comprimées. L&#x27;Eurocode 2 laisse choisir cot θ entre 1 et 2,5. Avec 2,5, les bielles sont plus couchées : il faut moins de cadres, mais la bielle de béton est plus sollicitée.</p></details><details><summary>Faut-il des cadres si VEd est inférieur à VRd,c ?</summary><p>Oui, dans une poutre on met toujours au moins les cadres minimaux, même si le béton seul suffit par le calcul.</p></details><details><summary>Quel diamètre choisir pour les cadres ?</summary><p>Dans les poutres courantes de bâtiment, on utilise le plus souvent des cadres de 6 ou 8 mm de diamètre. On choisit d&#x27;abord le diamètre, puis on en déduit l&#x27;espacement.</p></details>
+    </section>
+
+    <nav class="prevnext" aria-label="Leçon précédente et suivante"><a class="pn prev" href="ferraillage-poutre-beton-arme.html"><span class="mono">← Précédent</span><b>Ferraillage poutre</b></a><a class="pn next" href="poteau-beton-arme-calcul.html"><span class="mono">Suivant →</span><b>Poteau</b></a></nav>
+
+    <section class="related">
+      <h2>Dans le cours de béton armé</h2>
+      <ul><li><a href="cours-beton-arme.html">Cours de béton armé</a></li><li><a href="descente-de-charges.html">Descente de charges</a></li><li><a href="enrobage-beton-arme.html">Enrobage</a></li><li><a href="dalle-pleine-beton-arme.html">Dalle pleine</a></li><li><a href="escalier-beton-arme-calcul.html">Escalier</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="poteau-beton-arme-calcul.html">Poteau</a></li><li><a href="dimensionnement-semelle-isolee.html">Semelle isolée</a></li></ul>
+      <p class="related-more">Voir aussi : <a href="cours-rdm.html">cours de RDM</a> · <a href="outils.html">outils</a> · <a href="videos.html">vidéos gratuites</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./#livres">Livres</a><a href="livre-beton-arme-eurocode-2.html">Livre béton armé</a><a href="cours-rdm.html">Cours de RDM</a><a href="cours-beton-arme.html">Cours de béton armé</a><a href="outils.html">Outils</a><a href="formulaire-rdm.html">Formulaire</a><a href="lexique-genie-civil.html">Lexique</a><a href="videos.html" data-needs="videos">Vidéos</a><a href="programme.html">Programme</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <div class="foot-social">
+      <p class="mono">Suivre Pierre Ngalaha</p>
+      <div class="socials" aria-label="Réseaux sociaux"></div>
+    </div>
+    <p class="mono copy">© <span id="year">2026</span> Pierre Ngalaha · Génie Civil Pro · Paiement sécurisé via Chariow</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/15817811987?text=Bonjour%20Pierre%2C%20j'ai%20une%20question%20sur%20tes%20livres." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <!-- Suivi d'audience Metricool : ne s'exécute qu'après acceptation (voir app.js) -->
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites (pages vues, provenance, pays) avec Metricool, <u>uniquement si tu acceptes</u>. Si tu refuses, rien n'est mesuré. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns">
+      <button type="button" class="btn btn-sm" data-consent="yes">Accepter</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button>
+    </div>
+  </div>
+
+    <script src="config.js?v=dev"></script>
+  <script src="app.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
+</body>
+</html>

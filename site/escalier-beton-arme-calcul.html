@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escalier en béton armé : calcul des marches et ferraillage</title>
+  <meta name="description" content="Calcul d&#x27;un escalier droit en béton armé : loi de Blondel, nombre de marches, épaisseur de paillasse, charges et armatures. Exemple chiffré complet.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/escalier-beton-arme-calcul.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Escalier en béton armé : calcul des marches et ferraillage">
+  <meta property="og:description" content="Calcul d&#x27;un escalier droit en béton armé : loi de Blondel, nombre de marches, épaisseur de paillasse, charges et armatures. Exemple chiffré complet.">
+  <meta property="og:url" content="https://geniecivilpro.com/escalier-beton-arme-calcul.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta property="og:image" content="https://geniecivilpro.com/images/og-geniecivilpro.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dev">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Calcul d'un escalier en béton armé : marches, paillasse et ferraillage", "description": "Calcul d'un escalier droit en béton armé : loi de Blondel, nombre de marches, épaisseur de paillasse, charges et armatures. Exemple chiffré complet.", "inLanguage": "fr", "url": "https://geniecivilpro.com/escalier-beton-arme-calcul.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "image": "https://geniecivilpro.com/images/og-geniecivilpro.jpg", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/a-propos.html"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/escalier-beton-arme-calcul.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la hauteur idéale d'une marche ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour un logement, entre 16 et 18 cm, avec un giron de 25 à 30 cm, de façon à respecter la loi de Blondel : 2h + g compris entre 59 et 66 cm. Les règles locales d'accessibilité peuvent imposer des valeurs plus strictes."}}, {"@type": "Question", "name": "Quelle épaisseur pour la paillasse d'un escalier ?", "acceptedAnswer": {"@type": "Answer", "text": "En prédimensionnement, entre la portée / 30 et la portée / 20. Pour une portée horizontale de 4,20 m, cela donne entre 14 et 21 cm."}}, {"@type": "Question", "name": "Comment calculer le nombre de marches ?", "acceptedAnswer": {"@type": "Answer", "text": "On divise la hauteur à franchir par la hauteur de marche souhaitée, puis on arrondit à un nombre entier et on recalcule la hauteur exacte. Le nombre de girons vaut le nombre de hauteurs moins un."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de béton armé", "item": "https://geniecivilpro.com/cours-beton-arme.html"}, {"@type": "ListItem", "position": 3, "name": "Calcul d'un escalier en béton armé : marches, paillasse et ferraillage", "item": "https://geniecivilpro.com/escalier-beton-arme-calcul.html"}]}]}</script>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="./" aria-label="Génie Civil Pro, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg>
+      <span>Génie Civil <b>Pro</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="./#livres">Livres</a>
+      <a href="cours-rdm.html">Cours RDM</a>
+      <a href="cours-beton-arme.html">Béton armé</a>
+      <a href="outils.html">Outils</a>
+      <a href="videos.html" data-needs="videos">Vidéos</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-sm" href="./#livres">Voir les livres</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-beton-arme.html">Cours de béton armé</a> › <span>Escalier</span></nav>
+    <p class="kicker mono">Béton armé · Eurocode 2</p>
+    <h1>Calcul d&#x27;un escalier en béton armé : marches, paillasse et ferraillage</h1>
+    <p class="lead">Un escalier droit se calcule comme une dalle inclinée portant dans un sens. La seule vraie difficulté, c'est de bien compter les charges : la paillasse est inclinée et les marches ajoutent du poids.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 12 décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    <nav class="toc" aria-label="Sommaire de la page"><p class="mono">Sur cette page</p><ol><li><a href="#le-vocabulaire">Le vocabulaire</a></li><li><a href="#la-loi-de-blondel">La loi de Blondel</a></li><li><a href="#exemple-chiffre">Exemple chiffré</a></li><li><a href="#les-erreurs-frequentes">Les erreurs fréquentes</a></li></ol></nav>
+
+    
+<h2 id="le-vocabulaire">Le vocabulaire</h2>
+<ul>
+  <li><strong>Hauteur de marche h</strong> (ou contremarche) : la hauteur à monter à chaque pas.</li>
+  <li><strong>Giron g</strong> : la profondeur de la marche, là où on pose le pied.</li>
+  <li><strong>Paillasse</strong> : la dalle inclinée qui porte les marches. Son épaisseur est notée e.</li>
+  <li><strong>Emmarchement</strong> : la largeur de l'escalier.</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="Figure 1 — Vocabulaire d'un escalier droit : hauteur de marche h, giron g, paillasse d'épaisseur e et portée horizontale L."><path class="sec" d="M150 236L150 209.3L194 209.3L194 182.6L238 182.6L238 155.9L282 155.9L282 129.2L326 129.2L326 102.5L370 102.5L370 75.8L414 75.8L484 75.8L484 99.8L420 103.8L156 265.5L80 265.5L80 236z"/><path class="barl" d="M90 258.5H152L418 96.8H476"/><path class="dl" d="M228 155.9V182.6M223 155.9H233M223 182.6H233"/><text class="t dim" x="219" y="173.2" text-anchor="end">h</text><path class="dl" d="M282 117.2H326M282 112.2V122.2M326 112.2V122.2"/><text class="t dim" x="304" y="111.2" text-anchor="middle">g</text><text class="t stl s" x="316" y="217.9" text-anchor="start">paillasse, épaisseur e</text><path class="na" d="M292 157.9L308 182.9"/><path class="dl" d="M150 293.5H414M150 288.5V298.5M414 288.5V298.5"/><text class="t dim" x="282" y="308.5" text-anchor="middle">portée horizontale L = 4,20 m</text><text class="t big" x="540" y="60" text-anchor="start">2h + g = 62 cm</text><text class="t dim s" x="540" y="82" text-anchor="start">loi de Blondel : 59 à 66 cm</text><text class="t acc" x="540" y="118" text-anchor="start">h = 17 cm · g = 28 cm</text><text class="t dim s" x="540" y="138" text-anchor="start">16 marches pour 2,72 m</text><text class="t stl" x="540" y="174" text-anchor="start">e = 16 cm ≈ L / 26</text><text class="t dim s" x="540" y="194" text-anchor="start">pente α = 31,3°</text></svg><figcaption>Figure 1 — Vocabulaire d'un escalier droit : hauteur de marche h, giron g, paillasse d'épaisseur e et portée horizontale L.</figcaption></figure>
+
+<h2 id="la-loi-de-blondel">La loi de Blondel</h2>
+<p>Pour qu'un escalier soit confortable, la hauteur et le giron sont liés par la <strong>loi de Blondel</strong> : 59 cm ≤ 2h + g ≤ 66 cm. La valeur idéale est proche de 62 à 64 cm. Dans un logement, on vise souvent h entre 16 et 18 cm et g entre 25 et 30 cm.</p>
+
+<h2 id="exemple-chiffre">Exemple chiffré</h2>
+<p>Escalier droit à une volée, hauteur à franchir H = 2,72 m, appuyé en bas et en haut. Béton C25/30, acier B500.</p>
+<p><strong>1. Les marches.</strong> Avec h = 17 cm : 272 / 17 = 16 hauteurs. Il y a toujours un giron de moins que de hauteurs : 15 girons. Avec g = 28 cm : 2 × 17 + 28 = <strong>62 cm</strong>, la loi de Blondel est respectée. Portée horizontale : L = 15 × 0,28 = 4,20 m.</p>
+<p><strong>2. L'inclinaison.</strong> tan α = 17 / 28, donc α = 31,3° et cos α = 0,855.</p>
+<p><strong>3. L'épaisseur de la paillasse.</strong> En prédimensionnement, e est compris entre L / 30 et L / 20. On prend e = 16 cm (L / 26).</p>
+<p><strong>4. Les charges, par m² de projection horizontale.</strong></p>
+<table class="data">
+  <tr><th>Charge</th><th>Calcul</th><th>Valeur</th></tr>
+  <tr><td>Paillasse inclinée</td><td>25 × 0,16 / 0,855</td><td>4,68 kN/m²</td></tr>
+  <tr><td>Marches (épaisseur moyenne h / 2)</td><td>25 × 0,17 / 2</td><td>2,12 kN/m²</td></tr>
+  <tr><td>Revêtement et garde-corps</td><td></td><td>1,00 kN/m²</td></tr>
+  <tr><td><strong>Total permanent g</strong></td><td></td><td><strong>7,80 kN/m²</strong></td></tr>
+  <tr><td>Exploitation q</td><td></td><td>3,00 kN/m²</td></tr>
+</table>
+<p>À l'ELU : p<sub>Ed</sub> = 1,35 × 7,80 + 1,5 × 3,00 = <strong>15,04 kN/m²</strong>.</p>
+<p><strong>5. Le moment.</strong> M<sub>Ed</sub> = 15,04 × 4,20² / 8 = <strong>33,15 kN·m/m</strong>.</p>
+<p><strong>6. Les armatures.</strong> d = 12,9 cm. μ = 33,15 × 10⁶ / (1 000 × 129² × 16,67) = 0,120. α = 0,160. z = 121 mm. A<sub>s</sub> = 33,15 × 10⁶ / (121 × 435) = <strong>6,31 cm²/m</strong>. On choisit <strong>HA12 tous les 15 cm</strong> (7,54 cm²/m). Répartition : au moins 20 %, soit 1,26 cm²/m, par exemple HA8 tous les 25 cm.</p>
+<p><strong>7. L'effort tranchant.</strong> V<sub>Ed</sub> = 15,04 × 4,20 / 2 = 31,6 kN/m, inférieur à V<sub>Rd,c</sub> = 75,7 kN/m : pas d'armatures d'effort tranchant.</p>
+
+<h2 id="les-erreurs-frequentes">Les erreurs fréquentes</h2>
+<ul>
+  <li><strong>Oublier de diviser par cos α</strong> : la paillasse est inclinée, elle pèse plus lourd par m² horizontal.</li>
+  <li><strong>Oublier le poids des marches</strong> : elles ajoutent l'équivalent d'une dalle d'épaisseur h / 2.</li>
+  <li><strong>Compter autant de girons que de hauteurs</strong> : il y a toujours un giron de moins.</li>
+  <li><strong>Mal placer les aciers aux angles</strong> : à la jonction entre la paillasse et le palier, les barres tendues doivent se croiser et s'ancrer dans la zone comprimée, sans suivre l'angle rentrant.</li>
+</ul>
+<p class="note">Les calculs de cette page suivent l'Eurocode 2 (EN 1992-1-1) avec ses <strong>valeurs recommandées</strong> : γ<sub>c</sub> = 1,5, γ<sub>s</sub> = 1,15, α<sub>cc</sub> = 1. Chaque pays peut modifier certaines valeurs dans son annexe nationale : vérifie celle qui s'applique à ton projet.</p>
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Le béton armé, calculé étape par étape</h2>
+      <p>Ce calcul est détaillé, avec tous les autres éléments d&#x27;un bâtiment, dans mon livre « Calculer une structure en béton armé, enfin simple » (Tome 1, Eurocode 2) : 179 pages, plus de 190 exercices corrigés et un projet R+2 complet de A à Z. Livre en PDF, téléchargement immédiat.</p>
+      <p class="cta-btns"><a class="btn" href="livre-beton-arme-eurocode-2.html">Découvrir le livre béton armé <i aria-hidden="true">→</i></a> <a class="btn btn-ghost" href="./#livres">Tous les livres</a></p>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quelle est la hauteur idéale d&#x27;une marche ?</summary><p>Pour un logement, entre 16 et 18 cm, avec un giron de 25 à 30 cm, de façon à respecter la loi de Blondel : 2h + g compris entre 59 et 66 cm. Les règles locales d&#x27;accessibilité peuvent imposer des valeurs plus strictes.</p></details><details><summary>Quelle épaisseur pour la paillasse d&#x27;un escalier ?</summary><p>En prédimensionnement, entre la portée / 30 et la portée / 20. Pour une portée horizontale de 4,20 m, cela donne entre 14 et 21 cm.</p></details><details><summary>Comment calculer le nombre de marches ?</summary><p>On divise la hauteur à franchir par la hauteur de marche souhaitée, puis on arrondit à un nombre entier et on recalcule la hauteur exacte. Le nombre de girons vaut le nombre de hauteurs moins un.</p></details>
+    </section>
+
+    <nav class="prevnext" aria-label="Leçon précédente et suivante"><a class="pn prev" href="dalle-pleine-beton-arme.html"><span class="mono">← Précédent</span><b>Dalle pleine</b></a><a class="pn next" href="ferraillage-poutre-beton-arme.html"><span class="mono">Suivant →</span><b>Ferraillage poutre</b></a></nav>
+
+    <section class="related">
+      <h2>Dans le cours de béton armé</h2>
+      <ul><li><a href="cours-beton-arme.html">Cours de béton armé</a></li><li><a href="descente-de-charges.html">Descente de charges</a></li><li><a href="enrobage-beton-arme.html">Enrobage</a></li><li><a href="dalle-pleine-beton-arme.html">Dalle pleine</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="effort-tranchant-cadres-poutre.html">Effort tranchant et cadres</a></li><li><a href="poteau-beton-arme-calcul.html">Poteau</a></li><li><a href="dimensionnement-semelle-isolee.html">Semelle isolée</a></li></ul>
+      <p class="related-more">Voir aussi : <a href="cours-rdm.html">cours de RDM</a> · <a href="outils.html">outils</a> · <a href="videos.html">vidéos gratuites</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./#livres">Livres</a><a href="livre-beton-arme-eurocode-2.html">Livre béton armé</a><a href="cours-rdm.html">Cours de RDM</a><a href="cours-beton-arme.html">Cours de béton armé</a><a href="outils.html">Outils</a><a href="formulaire-rdm.html">Formulaire</a><a href="lexique-genie-civil.html">Lexique</a><a href="videos.html" data-needs="videos">Vidéos</a><a href="programme.html">Programme</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <div class="foot-social">
+      <p class="mono">Suivre Pierre Ngalaha</p>
+      <div class="socials" aria-label="Réseaux sociaux"></div>
+    </div>
+    <p class="mono copy">© <span id="year">2026</span> Pierre Ngalaha · Génie Civil Pro · Paiement sécurisé via Chariow</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/15817811987?text=Bonjour%20Pierre%2C%20j'ai%20une%20question%20sur%20tes%20livres." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <!-- Suivi d'audience Metricool : ne s'exécute qu'après acceptation (voir app.js) -->
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites (pages vues, provenance, pays) avec Metricool, <u>uniquement si tu acceptes</u>. Si tu refuses, rien n'est mesuré. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns">
+      <button type="button" class="btn btn-sm" data-consent="yes">Accepter</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button>
+    </div>
+  </div>
+
+    <script src="config.js?v=dev"></script>
+  <script src="app.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
+</body>
+</html>

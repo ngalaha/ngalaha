@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enrobage des armatures : calcul selon l&#x27;Eurocode 2</title>
+  <meta name="description" content="Enrobage du béton armé selon l&#x27;Eurocode 2 : classes d&#x27;exposition, cmin, cnom, tableau des valeurs et exemple chiffré pour une poutre intérieure.">
+  <meta name="author" content="Pierre Ngalaha">
+  <link rel="canonical" href="https://geniecivilpro.com/enrobage-beton-arme.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Enrobage des armatures : calcul selon l&#x27;Eurocode 2">
+  <meta property="og:description" content="Enrobage du béton armé selon l&#x27;Eurocode 2 : classes d&#x27;exposition, cmin, cnom, tableau des valeurs et exemple chiffré pour une poutre intérieure.">
+  <meta property="og:url" content="https://geniecivilpro.com/enrobage-beton-arme.html">
+  <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="Génie Civil Pro">
+  <meta property="og:image" content="https://geniecivilpro.com/images/og-geniecivilpro.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=dev">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f12'/%3E%3Cpath d='M10 22h44M10 42h44M32 22v20' stroke='%23ff6a1a' stroke-width='7'/%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Enrobage des armatures : le calcul selon l'Eurocode 2", "description": "Enrobage du béton armé selon l'Eurocode 2 : classes d'exposition, cmin, cnom, tableau des valeurs et exemple chiffré pour une poutre intérieure.", "inLanguage": "fr", "url": "https://geniecivilpro.com/enrobage-beton-arme.html", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "image": "https://geniecivilpro.com/images/og-geniecivilpro.jpg", "author": {"@type": "Person", "name": "Pierre Ngalaha", "jobTitle": "Professionnel du génie civil", "url": "https://geniecivilpro.com/a-propos.html"}, "publisher": {"@type": "Organization", "name": "Génie Civil Pro", "url": "https://geniecivilpro.com/"}, "mainEntityOfPage": "https://geniecivilpro.com/enrobage-beton-arme.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel enrobage pour une poutre intérieure ?", "acceptedAnswer": {"@type": "Answer", "text": "En classe XC1 (intérieur d'un bâtiment), avec les valeurs recommandées de l'Eurocode 2 et des barres courantes, l'enrobage nominal est de 25 mm, mesuré jusqu'au cadre."}}, {"@type": "Question", "name": "Quel enrobage pour une fondation ?", "acceptedAnswer": {"@type": "Answer", "text": "Une fondation est en général en classe XC2 : l'enrobage nominal est de 35 mm sur coffrage. Si le béton est coulé sur un béton de propreté, on prend au moins 40 mm ; directement contre le sol, au moins 75 mm."}}, {"@type": "Question", "name": "Quelle est la différence entre cmin et cnom ?", "acceptedAnswer": {"@type": "Answer", "text": "cmin est l'enrobage minimal qui doit exister dans l'ouvrage fini. cnom est la valeur portée sur les plans : on ajoute une tolérance d'exécution (10 mm en valeur recommandée) pour être sûr d'obtenir cmin malgré les imprécisions du chantier."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://geniecivilpro.com/"}, {"@type": "ListItem", "position": 2, "name": "Cours de béton armé", "item": "https://geniecivilpro.com/cours-beton-arme.html"}, {"@type": "ListItem", "position": 3, "name": "Enrobage des armatures : le calcul selon l'Eurocode 2", "item": "https://geniecivilpro.com/enrobage-beton-arme.html"}]}]}</script>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="./" aria-label="Génie Civil Pro, accueil">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg>
+      <span>Génie Civil <b>Pro</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="./#livres">Livres</a>
+      <a href="cours-rdm.html">Cours RDM</a>
+      <a href="cours-beton-arme.html">Béton armé</a>
+      <a href="outils.html">Outils</a>
+      <a href="videos.html" data-needs="videos">Vidéos</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-sm" href="./#livres">Voir les livres</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main class="article">
+    <nav class="crumbs mono" aria-label="Fil d'Ariane"><a href="./">Accueil</a> › <a href="cours-beton-arme.html">Cours de béton armé</a> › <span>Enrobage</span></nav>
+    <p class="kicker mono">Béton armé · Eurocode 2</p>
+    <h1>Enrobage des armatures : le calcul selon l&#x27;Eurocode 2</h1>
+    <p class="lead">L'enrobage est l'épaisseur de béton entre l'armature et l'extérieur. Trop faible, l'acier rouille et fait éclater le béton. Trop fort, on perd de la hauteur utile. L'Eurocode 2 donne une règle simple pour le fixer.</p>
+    <p class="byline-line mono">Par <b>Pierre Ngalaha</b>, professionnel du génie civil · mis à jour le 12 décembre 2026</p>
+
+    <p class="audience">Cours destiné aux étudiants en génie civil, aux élèves ingénieurs et aux techniciens.</p>
+
+    <nav class="toc" aria-label="Sommaire de la page"><p class="mono">Sur cette page</p><ol><li><a href="#a-quoi-sert-l-enrobage">À quoi sert l'enrobage ?</a></li><li><a href="#la-formule">La formule</a></li><li><a href="#les-classes-d-exposition">Les classes d'exposition</a></li><li><a href="#tableau-des-enrobages">Tableau des enrobages</a></li><li><a href="#exemple-chiffre">Exemple chiffré</a></li><li><a href="#les-erreurs-frequentes">Les erreurs fréquentes</a></li></ol></nav>
+
+    
+<h2 id="a-quoi-sert-l-enrobage">À quoi sert l'enrobage ?</h2>
+<ul>
+  <li><strong>Protéger l'acier contre la corrosion</strong> : le béton forme une barrière contre l'eau, l'air et les sels.</li>
+  <li><strong>Transmettre les efforts</strong> : sans assez de béton autour d'elle, une barre ne peut pas s'ancrer correctement.</li>
+  <li><strong>Résister au feu</strong> : le béton retarde l'échauffement de l'acier.</li>
+</ul>
+
+<h2 id="la-formule">La formule</h2>
+<p>L'enrobage à inscrire sur les plans est l'<strong>enrobage nominal</strong> :</p>
+<p class="formula">c<sub>nom</sub> = c<sub>min</sub> + Δc<sub>dev</sub></p>
+<p>avec c<sub>min</sub> = max (c<sub>min,b</sub> ; c<sub>min,dur</sub> ; 10 mm).</p>
+<ul>
+  <li><strong>c<sub>min,b</sub></strong> : condition d'adhérence, égale au diamètre de la barre.</li>
+  <li><strong>c<sub>min,dur</sub></strong> : condition de durabilité, selon la classe d'exposition.</li>
+  <li><strong>Δc<sub>dev</sub></strong> : tolérance d'exécution, 10 mm en valeur recommandée.</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 850 304" role="img" aria-label="Figure 1 — L'enrobage nominal se mesure du parement jusqu'à l'armature la plus proche (ici le cadre). Zoom sur un angle de poutre."><path class="sec" d="M60 16V236H430V16"/><path class="stirw" d="M176 16V88a32 32 0 0 0 32 32H430"/><circle class="bar" cx="226" cy="70" r="32"/><text class="t s" x="226" y="75" text-anchor="middle">HA16</text><path class="dl" d="M60 256H160M60 251V261M160 251V261"/><text class="t dim" x="110" y="271" text-anchor="middle">c<tspan class="sub" dy="3">nom</tspan><tspan dy="-3"> = 25 mm</tspan></text><path class="dl" d="M446 136V236M441 136H451M441 236H451"/><text class="t dim" x="455" y="190" text-anchor="start"></text><text class="t dim" x="456" y="190" text-anchor="start">c<tspan class="sub" dy="3">nom</tspan><tspan dy="-3"> = 25 mm</tspan></text><text class="t stl s" x="290" y="84" text-anchor="start">cadre HA8 ↓</text><path class="dl" d="M60 286H194M60 281V291M194 281V291"/><text class="t dim" x="127" y="301" text-anchor="middle"></text><text class="t dim" x="204" y="290" text-anchor="start">barre : 25 + 8 = 33 mm</text><text class="t big" x="524" y="40" text-anchor="start">c<tspan class="sub" dy="3">nom</tspan><tspan dy="-3"> = c</tspan><tspan class="sub" dy="3">min</tspan><tspan dy="-3"> + Δc</tspan><tspan class="sub" dy="3">dev</tspan><tspan dy="-3"></tspan></text><text class="t dim s" x="524" y="64" text-anchor="start">c<tspan class="sub" dy="3">min</tspan><tspan dy="-3"> = max (c</tspan><tspan class="sub" dy="3">min,b</tspan><tspan dy="-3"> ; c</tspan><tspan class="sub" dy="3">min,dur</tspan><tspan dy="-3"> ; 10 mm)</tspan></text><text class="t" x="524" y="96" text-anchor="start">XC1 (intérieur sec) :</text><text class="t acc" x="524" y="116" text-anchor="start">max (8 ; 15 ; 10) + 10 = 25 mm</text><text class="t dim s" x="524" y="148" text-anchor="start">mesuré jusqu'à l'acier le plus</text><text class="t dim s" x="524" y="164" text-anchor="start">proche du parement : le cadre</text></svg><figcaption>Figure 1 — L'enrobage nominal se mesure du parement jusqu'à l'armature la plus proche (ici le cadre). Zoom sur un angle de poutre.</figcaption></figure>
+
+<h2 id="les-classes-d-exposition">Les classes d'exposition</h2>
+<table class="data">
+  <tr><th>Classe</th><th>Environnement</th><th>Exemple</th></tr>
+  <tr><td>X0</td><td>Aucun risque de corrosion</td><td>Béton à l'intérieur, air très sec</td></tr>
+  <tr><td>XC1</td><td>Sec ou toujours humide</td><td>Intérieur d'un bâtiment</td></tr>
+  <tr><td>XC2</td><td>Humide, rarement sec</td><td>Fondations</td></tr>
+  <tr><td>XC3</td><td>Humidité modérée</td><td>Extérieur abrité de la pluie</td></tr>
+  <tr><td>XC4</td><td>Alternance humide et sec</td><td>Façade exposée à la pluie</td></tr>
+  <tr><td>XD1 à XD3</td><td>Chlorures autres que marins</td><td>Parking, piscine</td></tr>
+  <tr><td>XS1 à XS3</td><td>Chlorures de l'eau de mer</td><td>Bord de mer, ouvrage maritime</td></tr>
+</table>
+
+<h2 id="tableau-des-enrobages">Tableau des enrobages</h2>
+<p>Valeurs de c<sub>min,dur</sub> pour les armatures de béton armé, classe structurale S4 (durée de vie de 50 ans), et enrobage nominal correspondant avec Δc<sub>dev</sub> = 10 mm, quand la durabilité gouverne.</p>
+<table class="data">
+  <tr><th>Classe d'exposition</th><th>c<sub>min,dur</sub></th><th>c<sub>nom</sub></th></tr>
+  <tr><td>X0</td><td>10 mm</td><td>20 mm</td></tr>
+  <tr><td>XC1</td><td>15 mm</td><td>25 mm</td></tr>
+  <tr><td>XC2, XC3</td><td>25 mm</td><td>35 mm</td></tr>
+  <tr><td>XC4</td><td>30 mm</td><td>40 mm</td></tr>
+  <tr><td>XD1, XS1</td><td>35 mm</td><td>45 mm</td></tr>
+  <tr><td>XD2, XS2</td><td>40 mm</td><td>50 mm</td></tr>
+  <tr><td>XD3, XS3</td><td>45 mm</td><td>55 mm</td></tr>
+</table>
+<p>Pour un béton coulé directement contre le sol, l'Eurocode 2 recommande un enrobage d'au moins 75 mm, ou 40 mm sur un béton de propreté.</p>
+
+<h2 id="exemple-chiffre">Exemple chiffré</h2>
+<p>Poutre à l'intérieur d'un bâtiment (classe XC1), barres longitudinales HA16, cadres HA8.</p>
+<p><strong>Pour le cadre</strong>, qui est l'acier le plus proche du parement : c<sub>min</sub> = max (8 ; 15 ; 10) = 15 mm, donc c<sub>nom</sub> = 15 + 10 = <strong>25 mm</strong>.</p>
+<p><strong>Pour la barre HA16</strong> : c<sub>min</sub> = max (16 ; 15 ; 10) = 16 mm, donc il lui faut 26 mm. Avec le cadre, elle se trouve à 25 + 8 = 33 mm du parement : la condition est respectée.</p>
+<p><strong>Conséquence sur la hauteur utile</strong> : pour une poutre de 50 cm de haut, d = 500 − 25 − 8 − 16 / 2 = 459 mm. C'est la valeur à utiliser dans le <a href="ferraillage-poutre-beton-arme.html">calcul des armatures</a>.</p>
+
+<h2 id="les-erreurs-frequentes">Les erreurs fréquentes</h2>
+<ul>
+  <li><strong>Mesurer l'enrobage jusqu'à la barre longitudinale</strong> : il se mesure jusqu'à l'acier le plus proche du parement, donc le cadre.</li>
+  <li><strong>Oublier la tolérance de 10 mm</strong> : sur le chantier, les armatures ne sont jamais posées au millimètre.</li>
+  <li><strong>Garder le même enrobage partout</strong> : une fondation ou une façade demande plus qu'une poutre intérieure.</li>
+  <li><strong>Poser les armatures sans cales</strong> : ce sont les cales qui garantissent l'enrobage au moment du coulage.</li>
+</ul>
+<p class="note">Les calculs de cette page suivent l'Eurocode 2 (EN 1992-1-1) avec ses <strong>valeurs recommandées</strong> : γ<sub>c</sub> = 1,5, γ<sub>s</sub> = 1,15, α<sub>cc</sub> = 1. Chaque pays peut modifier certaines valeurs dans son annexe nationale : vérifie celle qui s'applique à ton projet.</p>
+
+    <section class="cta-box">
+      <p class="mono kicker">Aller plus loin</p>
+      <h2>Le béton armé, calculé étape par étape</h2>
+      <p>Ce calcul est détaillé, avec tous les autres éléments d&#x27;un bâtiment, dans mon livre « Calculer une structure en béton armé, enfin simple » (Tome 1, Eurocode 2) : 179 pages, plus de 190 exercices corrigés et un projet R+2 complet de A à Z. Livre en PDF, téléchargement immédiat.</p>
+      <p class="cta-btns"><a class="btn" href="livre-beton-arme-eurocode-2.html">Découvrir le livre béton armé <i aria-hidden="true">→</i></a> <a class="btn btn-ghost" href="./#livres">Tous les livres</a></p>
+    </section>
+
+    <section class="faq-mini">
+      <h2>Questions fréquentes</h2>
+      <details><summary>Quel enrobage pour une poutre intérieure ?</summary><p>En classe XC1 (intérieur d&#x27;un bâtiment), avec les valeurs recommandées de l&#x27;Eurocode 2 et des barres courantes, l&#x27;enrobage nominal est de 25 mm, mesuré jusqu&#x27;au cadre.</p></details><details><summary>Quel enrobage pour une fondation ?</summary><p>Une fondation est en général en classe XC2 : l&#x27;enrobage nominal est de 35 mm sur coffrage. Si le béton est coulé sur un béton de propreté, on prend au moins 40 mm ; directement contre le sol, au moins 75 mm.</p></details><details><summary>Quelle est la différence entre cmin et cnom ?</summary><p>cmin est l&#x27;enrobage minimal qui doit exister dans l&#x27;ouvrage fini. cnom est la valeur portée sur les plans : on ajoute une tolérance d&#x27;exécution (10 mm en valeur recommandée) pour être sûr d&#x27;obtenir cmin malgré les imprécisions du chantier.</p></details>
+    </section>
+
+    <nav class="prevnext" aria-label="Leçon précédente et suivante"><a class="pn prev" href="descente-de-charges.html"><span class="mono">← Précédent</span><b>Descente de charges</b></a><a class="pn next" href="dalle-pleine-beton-arme.html"><span class="mono">Suivant →</span><b>Dalle pleine</b></a></nav>
+
+    <section class="related">
+      <h2>Dans le cours de béton armé</h2>
+      <ul><li><a href="cours-beton-arme.html">Cours de béton armé</a></li><li><a href="descente-de-charges.html">Descente de charges</a></li><li><a href="dalle-pleine-beton-arme.html">Dalle pleine</a></li><li><a href="escalier-beton-arme-calcul.html">Escalier</a></li><li><a href="ferraillage-poutre-beton-arme.html">Ferraillage poutre</a></li><li><a href="effort-tranchant-cadres-poutre.html">Effort tranchant et cadres</a></li><li><a href="poteau-beton-arme-calcul.html">Poteau</a></li><li><a href="dimensionnement-semelle-isolee.html">Semelle isolée</a></li></ul>
+      <p class="related-more">Voir aussi : <a href="cours-rdm.html">cours de RDM</a> · <a href="outils.html">outils</a> · <a href="videos.html">vidéos gratuites</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h32M4 31h32M20 9v22" /></svg><span>Génie Civil <b>Pro</b></span></a>
+      <p>Cours de génie civil et de RDM conçus et rédigés par <b>Pierre Ngalaha</b>, professionnel du génie civil.</p>
+    </div>
+    <nav class="foot-links" aria-label="Liens de bas de page">
+      <a href="./#livres">Livres</a><a href="livre-beton-arme-eurocode-2.html">Livre béton armé</a><a href="cours-rdm.html">Cours de RDM</a><a href="cours-beton-arme.html">Cours de béton armé</a><a href="outils.html">Outils</a><a href="formulaire-rdm.html">Formulaire</a><a href="lexique-genie-civil.html">Lexique</a><a href="videos.html" data-needs="videos">Vidéos</a><a href="programme.html">Programme</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a><button type="button" class="linklike" data-consent-open>Mesure d'audience</button>
+    </nav>
+    <div class="foot-social">
+      <p class="mono">Suivre Pierre Ngalaha</p>
+      <div class="socials" aria-label="Réseaux sociaux"></div>
+    </div>
+    <p class="mono copy">© <span id="year">2026</span> Pierre Ngalaha · Génie Civil Pro · Paiement sécurisé via Chariow</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/15817811987?text=Bonjour%20Pierre%2C%20j'ai%20une%20question%20sur%20tes%20livres." target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <!-- Suivi d'audience Metricool : ne s'exécute qu'après acceptation (voir app.js) -->
+  <script type="text/plain" id="metricool-tracker">function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"1d21bad2dfe304331cb88680fee936b1"})});</script>
+
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Mesure d'audience" hidden>
+    <p><b>Mesure d'audience.</b> Ce site compte les visites (pages vues, provenance, pays) avec Metricool, <u>uniquement si tu acceptes</u>. Si tu refuses, rien n'est mesuré. <a href="confidentialite.html">En savoir plus</a></p>
+    <div class="consent-btns">
+      <button type="button" class="btn btn-sm" data-consent="yes">Accepter</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-consent="no">Refuser</button>
+    </div>
+  </div>
+
+    <script src="config.js?v=dev"></script>
+  <script src="app.js?v=dev"></script>
+  <script src="courses.js?v=dev"></script>
+</body>
+</html>
