@@ -71,6 +71,7 @@
 
   build();
   t0 = performance.now();
+  window.addEventListener("gcp:intro-end", () => { t0 = performance.now(); });   // la trame arrive quand l'ouverture se termine
   if (reduce) { frame(0); }
   else {
     kick();

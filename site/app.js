@@ -63,7 +63,12 @@
       io.unobserve(en.target);
     });
   }, { threshold: 0.15 });
-  $$(".reveal, .hero-facts b").forEach(el => io.observe(el));
+  // Les apparitions attendent la fin de l'ouverture immersive (intro.js), avec un garde-fou.
+  const watchReveals = () => $$(".reveal, .hero-facts b").forEach(el => io.observe(el));
+  if (document.documentElement.classList.contains("intro")) {
+    window.addEventListener("gcp:intro-end", watchReveals, { once: true });
+    setTimeout(watchReveals, 6000);
+  } else watchReveals();
 
   /* ---------------- Livre 3D : la forme suit la vraie couverture ---------------- */
   $$(".book").forEach(book => {
