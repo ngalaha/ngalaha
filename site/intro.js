@@ -307,7 +307,7 @@
       const pq = (t - T.pulse) / T.pulseLen;
       if (pq > 0 && pq < 1) {
         const top = Y0 - LV * hgt, y = top + (Y0 - top) * pq, y2 = Math.max(top, y - hgt * 0.55);
-        L.strokeStyle = `rgba(255,200,150,${(0.7 * fadeS).toFixed(3)})`; L.lineWidth = 2.4; L.beginPath();
+        L.strokeStyle = `rgba(255,190,140,${(0.5 * fadeS).toFixed(3)})`; L.lineWidth = 2.2; L.beginPath();
         XS.forEach(x => ZS.forEach(z => line3(x * a, y2, z * a, x * a, y, z * a)));
         L.stroke();
       }
@@ -365,20 +365,21 @@
       if (X < -40 || X > W + 40 || Y < -40 || Y > H + 40) continue;
       const band = M > 0.9 ? Math.max(0, 1 - Math.abs(X - CX - sweepX - (Y - CY) * 0.4) / (W * 0.07)) : 0;
       const tw = 0.84 + 0.16 * Math.sin(t * 5 + p.tw);
-      al *= Math.min(1, (0.55 + 0.45 * Math.min(1, k)) * tw * wgt * 0.62 + flash * 0.4 + band * 0.4) * (1 - m * (1 - word.dim));
+      al *= Math.min(1, (0.55 + 0.45 * Math.min(1, k)) * tw * wgt * 0.58 + flash * 0.28 + band * 0.25) * (1 - m * (1 - word.dim));
       if (out > 0 && k > 1.2) al /= 1 + (k - 1.2) * 0.9;                                    // un point très proche est grand : on l'adoucit
-      dot(X, Y, Math.min(11, base * k * (0.75 + 0.25 * wgt) * (1 + flash * 1.1 + band * 0.5)), col(hot, Math.max(flash * 0.85, band * 0.7), al));
+      dot(X, Y, Math.min(11, base * k * (0.75 + 0.25 * wgt) * (1 + flash * 0.8 + band * 0.35)), col(hot, Math.max(flash * 0.6, band * 0.45), al));
     }
 
     /* éclat et onde de choc quand le nom se forme */
     const fq = (t - FLARE) / 0.7;
     if (fq > 0 && fq < 1 && out <= 0) {
-      const fa = Math.pow(1 - fq, 2), fw = W * (0.25 + 0.75 * ease(fq * 2.2));
+      const fa = Math.min(1, fq / 0.3) * Math.pow(1 - fq, 2), fw   // montée douce puis extinction : pas de flash brusque
+      = W * (0.25 + 0.75 * ease(fq * 2.2));
       const lg = L.createLinearGradient(CX - fw / 2, 0, CX + fw / 2, 0);
-      lg.addColorStop(0, "rgba(255,150,70,0)"); lg.addColorStop(0.5, `rgba(255,226,196,${(0.85 * fa).toFixed(3)})`); lg.addColorStop(1, "rgba(255,150,70,0)");
+      lg.addColorStop(0, "rgba(255,150,70,0)"); lg.addColorStop(0.5, `rgba(255,214,180,${(0.55 * fa).toFixed(3)})`); lg.addColorStop(1, "rgba(255,150,70,0)");
       L.fillStyle = lg; L.fillRect(CX - fw / 2, CY - 1.2, fw, 2.4);
-      L.fillStyle = lg; L.globalAlpha = 0.22; L.fillRect(CX - fw / 2, CY - 9, fw, 18); L.globalAlpha = 1;
-      L.strokeStyle = `rgba(255,150,70,${(0.5 * fa).toFixed(3)})`; L.lineWidth = 1.6;
+      L.fillStyle = lg; L.globalAlpha = 0.14; L.fillRect(CX - fw / 2, CY - 7, fw, 14); L.globalAlpha = 1;
+      L.strokeStyle = `rgba(255,150,70,${(0.38 * fa).toFixed(3)})`; L.lineWidth = 1.4;
       L.beginPath(); L.ellipse(CX, CY, Math.max(W, H) * 0.62 * ease(fq), Math.max(W, H) * 0.62 * ease(fq) * 0.62, 0, 0, 6.2832); L.stroke();
     }
 
@@ -388,8 +389,8 @@
     ctx.clearRect(0, 0, W, H);
     const veil = out > 0 ? 1 - easeIO(Math.min(1, out * 1.15)) : 1;
     ctx.fillStyle = `rgba(13,15,18,${veil.toFixed(3)})`; ctx.fillRect(0, 0, W, H);
-    const boom = Math.max(0, 1 - Math.abs(t - FLARE) / 0.35) * 0.1 + (out > 0 ? Math.max(0, 1 - out * 2.5) * 0.1 : 0);
-    const glowA = (Math.min(1, t / 0.9) * 0.15 + boom) * veil;
+    const boom = Math.max(0, 1 - Math.abs(t - FLARE) / 0.5) * 0.035;      // très léger : la lumière ne « claque » jamais
+    const glowA = (Math.min(1, t / 0.9) * 0.13 + boom) * veil;
     const gr = ctx.createRadialGradient(CX, CY, 0, CX, CY, Math.max(W, H) * 0.58);
     gr.addColorStop(0, `rgba(255,106,26,${glowA.toFixed(3)})`); gr.addColorStop(1, "rgba(255,106,26,0)");
     ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
@@ -397,8 +398,8 @@
     s1.clearRect(0, 0, S1.width, S1.height); s1.drawImage(Lc, 0, 0, S1.width, S1.height);
     s2.clearRect(0, 0, S2.width, S2.height); s2.drawImage(S1, 0, 0, S2.width, S2.height);
     ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = 0.38; ctx.drawImage(S1, 0, 0, W, H);
-    ctx.globalAlpha = 0.5; ctx.drawImage(S2, 0, 0, W, H);
+    ctx.globalAlpha = 0.3; ctx.drawImage(S1, 0, 0, W, H);
+    ctx.globalAlpha = 0.4; ctx.drawImage(S2, 0, 0, W, H);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
 
     // petite ligne de texte sous le nom
