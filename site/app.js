@@ -435,6 +435,7 @@
   const promo = C.promo || {};
   $$("[data-promo]").forEach(box => {
     if (!promo.code) return;
+    if (promo.until && !isNaN(Date.parse(promo.until)) && now >= Date.parse(promo.until)) return;
     $("[data-promo-code]", box).textContent = promo.code;
     const note = $("[data-promo-note]", box);
     if (note) { note.textContent = promo.note || ""; note.hidden = !promo.note; }

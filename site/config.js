@@ -15,8 +15,10 @@ window.SITE = {
 
   /* Code promo du livre « Béton armé, Tome 1 » : s'affiche sur la page du livre et
      sur la carte de l'accueil, avec un bouton « Copier ». Laisser code: "" pour le cacher.
-     note : une phrase courte (ex. « À saisir au paiement sur Chariow »). */
-  promo: { code: "", note: "" },
+     note : une phrase courte (ex. « À saisir au paiement sur Chariow »).
+     until : date de fin du code sur Chariow (AAAA-MM-JJTHH:MM:SSZ). Passé cette date,
+     le code disparaît tout seul du site. Laisser "" s'il n'a pas de date de fin. */
+  promo: { code: "NP10", note: "10 % de réduction pour les abonnés de mes pages. À saisir au moment du paiement.", until: "2026-12-14T00:00:00Z" },
 
   /* Réseaux sociaux : coller l'adresse complète de chaque page. */
   socials: {
