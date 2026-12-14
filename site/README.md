@@ -6,6 +6,7 @@ Pur HTML/CSS/JS, sans outil de build : on peut l'héberger tel quel (GitHub Page
 - `index.html` : le contenu (textes, prix, liens d'achat)
 - `styles.css` : le graphisme
 - `app.js` : les animations et la poutre interactive (calcul réel des réactions, de la déformée et du moment)
+- `narration.js` : le bouton « Écouter » et le lecteur audio des pages (fichiers dans `audio/lecture/`, textes et outils dans `../narration/`)
 
 ## Vidéos, réseaux sociaux et contact
 Tout se règle dans **`config.js`** :
