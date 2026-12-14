@@ -7,6 +7,7 @@ Pur HTML/CSS/JS, sans outil de build : on peut l'héberger tel quel (GitHub Page
 - `styles.css` : le graphisme
 - `app.js` : les animations et la poutre interactive (calcul réel des réactions, de la déformée et du moment)
 - `narration.js` : le bouton « Écouter » et le lecteur audio des pages (fichiers dans `audio/lecture/`, textes et outils dans `../narration/`)
+- Fractions : toujours empilées (numérateur, barre horizontale, dénominateur), jamais avec une barre oblique. Après avoir ajouté une formule, lancer `python3 outils/fractions.py site/*.html` ; dans les scripts, utiliser la fonction `fr(num, dén)` de `courses.js`. Les unités (kN/m, cm²/m) et les classes de béton (C25/30) gardent leur barre oblique.
 
 ## Vidéos, réseaux sociaux et contact
 Tout se règle dans **`config.js`** :

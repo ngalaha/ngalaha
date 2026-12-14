@@ -91,7 +91,7 @@
       qELS, qELU, slabELS, slabELU, slabH, beamW, beamH, beamLELS, beamLELU, beamM, beamV,
       beamRebar: rebar(beamAs, 2, [2, 3, 4, 6]), colELS, colELU, colA, lambda, colOk,
       colRebar: rebar(colAs, 4, [4, 8]), soilKPa, footB, footH, stress, util: stress / soilKPa * 100,
-      footRebar: rebar(footAs, 4, [4, 5, 6, 7, 8, 10]) + " / sens",
+      footRebar: rebar(footAs, 4, [4, 5, 6, 7, 8, 10]) + " par sens",
     };
   }
 
@@ -108,7 +108,7 @@
     const c = compute(), st = state.stage;
     el("ddc-lbl-q").textContent = `q ELU = ${fmt(c.qELU, 1)} kN/m²`;
     el("ddc-lbl-stories").textContent = `Cumul : ${state.stories} ${state.stories > 1 ? "niveaux" : "niveau"}`;
-    el("ddc-lbl-soil").textContent = `Sol : ${fmt(c.stress, 0)} / ${fmt(c.soilKPa, 0)} kPa`;
+    el("ddc-lbl-soil").textContent = `Sol : ${fmt(c.stress, 0)} sur ${fmt(c.soilKPa, 0)} kPa`;
     el("ddc-tag-dalle").textContent = `h = ${c.slabH} cm`;
     el("ddc-tag-poutres").textContent = `${c.beamW}×${c.beamH} cm`;
     el("ddc-tag-poteaux").textContent = `${c.colA}×${c.colA} cm`;
@@ -121,11 +121,11 @@
     const info = {
       dalle: { k: [["Épaisseur de dalle", `${c.slabH} cm`], ["Charge ELU par niveau", `${fmt(c.slabELU, 1)} kN`], ["Charge surfacique ELU", `${fmt(c.qELU, 2)} kN/m²`]],
         d: "La dalle reçoit les charges permanentes G et d'exploitation Q, et les transmet aux poutres qui la portent." },
-      poutres: { k: [["Section b × h", `${c.beamW} × ${c.beamH} cm`], ["M ELU / V ELU", `${fmt(c.beamM, 1)} kN·m / ${fmt(c.beamV, 1)} kN`], ["Aciers tendus estimés", c.beamRebar]],
+      poutres: { k: [["Section b × h", `${c.beamW} × ${c.beamH} cm`], ["M ELU et V ELU", `${fmt(c.beamM, 1)} kN·m · ${fmt(c.beamV, 1)} kN`], ["Aciers tendus estimés", c.beamRebar]],
         d: `La poutre travaille en flexion et en effort tranchant sur sa portée de ${fmt(state.L, 1)} m, puis renvoie sa réaction aux poteaux.` },
-      poteaux: { k: [["Section a × a", `${c.colA} × ${c.colA} cm`], ["N ELU / élancement", `${fmt(c.colELU, 1)} kN / λ = ${fmt(c.lambda, 0)}`], ["Armatures longitudinales", c.colRebar]],
+      poteaux: { k: [["Section a × a", `${c.colA} × ${c.colA} cm`], ["N ELU et élancement", `${fmt(c.colELU, 1)} kN · λ = ${fmt(c.lambda, 0)}`], ["Armatures longitudinales", c.colRebar]],
         d: `Le poteau reprend en compression le cumul de ${state.stories} ${state.stories > 1 ? "niveaux" : "niveau"}, en limitant le risque de flambement.` },
-      semelles: { k: [["Semelle B × B × h", `${fmt(c.footB, 2)} × ${fmt(c.footB, 2)} m, h = ${c.footH} cm`], ["Contrainte sur le sol", `${fmt(c.stress, 0)} / ${fmt(c.soilKPa, 0)} kPa (${fmt(c.util, 0)} %)`], ["Armatures inférieures", c.footRebar]],
+      semelles: { k: [["Semelle B × B × h", `${fmt(c.footB, 2)} × ${fmt(c.footB, 2)} m, h = ${c.footH} cm`], ["Contrainte sur le sol", `${fmt(c.stress, 0)} sur ${fmt(c.soilKPa, 0)} kPa (${fmt(c.util, 0)} %)`], ["Armatures inférieures", c.footRebar]],
         d: "La semelle élargit la surface d'appui pour que la contrainte transmise reste inférieure à ce que le sol admet." },
     };
     el("ddc-inspect").innerHTML = st === "overview"
@@ -136,7 +136,7 @@
       ["dalle", "01. Dalle", `ELU ${fmt(c.slabELU, 1)} kN · ELS ${fmt(c.slabELS, 1)} kN`, `h = ${c.slabH} cm`, `q ELU = ${fmt(c.qELU, 2)} kN/m²`],
       ["poutres", "02. Poutre", `p = ${fmt(c.beamLELU, 1)} kN/m · M = ${fmt(c.beamM, 1)} kN·m`, `${c.beamW} × ${c.beamH} cm`, c.beamRebar],
       ["poteaux", `03. Poteau (${state.stories} niv.)`, `N ELU = ${fmt(c.colELU, 1)} kN · λ = ${fmt(c.lambda, 0)}`, `${c.colA} × ${c.colA} cm`, c.colRebar],
-      ["semelles", "04. Semelle", `σ = ${fmt(c.stress, 0)} / ${fmt(c.soilKPa, 0)} kPa`, `${fmt(c.footB, 2)} × ${fmt(c.footB, 2)} m · h ${c.footH} cm`, c.footRebar],
+      ["semelles", "04. Semelle", `σ = ${fmt(c.stress, 0)} sur ${fmt(c.soilKPa, 0)} kPa`, `${fmt(c.footB, 2)} × ${fmt(c.footB, 2)} m · h ${c.footH} cm`, c.footRebar],
     ];
     const tb = el("ddc-rows");
     tb.innerHTML = rows.map(r => `<tr data-stage="${r[0]}" class="${st === r[0] ? "on" : ""}" tabindex="0"><th scope="row">${r[1]}</th><td>${r[2]}</td><td class="r acc">${r[3]}</td><td class="r">${r[4]}</td></tr>`).join("");

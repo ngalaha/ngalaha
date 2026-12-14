@@ -65,9 +65,9 @@
     
 <h2 id="contrainte-deformation-module-d-young">Contrainte, déformation, module d'Young</h2>
 <p>Trois grandeurs suffisent :</p>
-<div class="eq">σ = N / A &nbsp;&nbsp;(contrainte, en MPa)<br>ε = ΔL / L &nbsp;&nbsp;(déformation, sans unité)<br>σ = E · ε &nbsp;&nbsp;(loi de Hooke)</div>
+<div class="eq">σ = <span class="frac"><span class="fn">N</span><span class="fs">/</span><span class="fd">A</span></span> &nbsp;&nbsp;(contrainte, en MPa)<br>ε = <span class="frac"><span class="fn">ΔL</span><span class="fs">/</span><span class="fd">L</span></span> &nbsp;&nbsp;(déformation, sans unité)<br>σ = E · ε &nbsp;&nbsp;(loi de Hooke)</div>
 <p><strong>N</strong> est l'effort normal (en N), <strong>A</strong> l'aire de la section (en mm²), <strong>L</strong> la longueur de la barre et <strong>E</strong> le module d'Young du matériau (acier : environ 200 000 à 210 000 MPa). En combinant les trois formules, on obtient directement l'allongement :</p>
-<div class="eq">ΔL = N · L / (E · A)</div>
+<div class="eq">ΔL = <span class="frac"><span class="fn">N · L</span><span class="fs">/</span><span class="fd"><span class="fp">(</span>E · A<span class="fp">)</span></span></span></div>
 
 <figure class="fig"><svg viewBox="0 0 720 240" role="img" aria-label="Figure 1 — Une barre tendue s'allonge de ΔL. Tant que σ reste sous la limite élastique, la courbe est une droite de pente E : c'est la loi de Hooke."><rect class="sec" x="60" y="101" width="270" height="18" rx="2"/><path class="sp" d="M54 74V146"/><path class="hat" d="M54 80l-9 6M54 88l-9 6M54 96l-9 6M54 104l-9 6M54 112l-9 6M54 120l-9 6M54 128l-9 6M54 136l-9 6M54 144l-9 6"/><path class="pl" d="M330 110H393"/><path class="plh" d="M392 106.4L400 110L392 113.6z"/><text class="t acc" x="370" y="88" text-anchor="middle">F = 50 kN</text><path class="dl" d="M354 88V132" stroke-dasharray="4 4"/><path class="dl" d="M330 88V132"/><text class="t dim" x="344" y="150" text-anchor="middle">ΔL</text><text class="t dim" x="195" y="150" text-anchor="middle">L = 3 m</text><text class="t dim" x="195" y="60" text-anchor="middle">barre d’acier Ø16 (A = 201 mm²)</text><path class="dl" d="M440 190V30M440 190H690"/><text class="t dim" x="434" y="38" text-anchor="end">σ (MPa)</text><text class="t dim" x="690" y="206" text-anchor="end">ε</text><path class="cv-m draw" d="M440 190L500 70H650"/><text class="t dim" x="504" y="64" text-anchor="start">fy = 500 MPa</text><circle class="m-dot" cx="469.8" cy="130.3" r="4.5"/><text class="t acc" x="479.8" y="148.3" text-anchor="start">σ = 248,7 MPa</text><text class="t stl" x="462" y="206" text-anchor="start">pente = E = 200 000 MPa</text></svg><figcaption>Figure 1 — Une barre tendue s'allonge de ΔL. Tant que σ reste sous la limite élastique, la courbe est une droite de pente E : c'est la loi de Hooke.</figcaption></figure>
 
@@ -75,9 +75,9 @@
 <p>Barre d'acier de diamètre <strong>16 mm</strong> (aire A = 201 mm²), longueur <strong>L = 3 m</strong>, tirée par une force <strong>F = 50 kN</strong>. E = 200 000 MPa, limite élastique f<sub>y</sub> = 500 MPa.</p>
 <ol class="steps">
   <li><strong>Contrainte</strong> :
-    <div class="eq">σ = N / A = 50 000 / 201 = <b>248,7 MPa</b></div></li>
+    <div class="eq">σ = <span class="frac"><span class="fn">N</span><span class="fs">/</span><span class="fd">A</span></span> = <span class="frac"><span class="fn">50 000</span><span class="fs">/</span><span class="fd">201</span></span> = <b>248,7 MPa</b></div></li>
   <li><strong>Déformation</strong> :
-    <div class="eq">ε = σ / E = 248,7 / 200 000 = <b>1,24 × 10⁻³</b> (1,24 ‰)</div></li>
+    <div class="eq">ε = <span class="frac"><span class="fn">σ</span><span class="fs">/</span><span class="fd">E</span></span> = <span class="frac"><span class="fn">248,7</span><span class="fs">/</span><span class="fd">200 000</span></span> = <b>1,24 × 10⁻³</b> (1,24 ‰)</div></li>
   <li><strong>Allongement</strong> :
     <div class="eq">ΔL = ε × L = 1,24 × 10⁻³ × 3 000 = <b>3,7 mm</b></div></li>
   <li><strong>Vérification</strong> :
@@ -91,7 +91,7 @@
 <h2 id="les-erreurs-les-plus-frequentes">Les erreurs les plus fréquentes</h2>
 <ul>
   <li>Mélanger les unités : N en newtons et A en mm² donnent des MPa ; en kN, il faut multiplier par 1 000.</li>
-  <li>Confondre diamètre et rayon dans A = π d² / 4.</li>
+  <li>Confondre diamètre et rayon dans A = <span class="frac"><span class="fn">π d²</span><span class="fs">/</span><span class="fd">4</span></span>.</li>
   <li>Appliquer la loi de Hooke au-delà de la limite élastique.</li>
   <li>Oublier que ε n'a pas d'unité (on l'exprime parfois en ‰).</li>
 </ul>
@@ -99,7 +99,7 @@
 <h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
 <ul>
   <li><a href="https://www.youtube.com/watch?v=Tq0kyL3FrR4" rel="noopener" target="_blank">Vidéo : traction, compression et loi de Hooke</a></li>
-  <li><a href="flexion-simple-contrainte.html">Flexion simple : calculer σ = M·v/I</a></li>
+  <li><a href="flexion-simple-contrainte.html">Flexion simple : calculer σ = <span class="frac"><span class="fn">M·v</span><span class="fs">/</span><span class="fd">I</span></span></a></li>
 </ul>
 
 
@@ -112,7 +112,7 @@
 
     <section class="faq-mini">
       <h2>Questions fréquentes</h2>
-      <details><summary>Quelle est la loi de Hooke en RDM ?</summary><p>σ = E · ε : dans le domaine élastique, la contrainte est proportionnelle à la déformation. E est le module d&#x27;Young du matériau (environ 200 000 MPa pour l&#x27;acier).</p></details><details><summary>Comment calculer l&#x27;allongement d&#x27;une barre ?</summary><p>Par ΔL = N · L / (E · A), où N est l&#x27;effort normal, L la longueur, E le module d&#x27;Young et A l&#x27;aire de la section. Avec N en newtons, L en mm, A en mm² et E en MPa, ΔL est en mm.</p></details><details><summary>Quelle est la différence entre limite élastique et résistance ?</summary><p>En dessous de la limite élastique, la pièce revient à sa forme initiale quand on retire la charge. Au-dessus, elle garde une déformation permanente. La résistance (contrainte maximale) est plus élevée et correspond à la rupture.</p></details>
+      <details><summary>Quelle est la loi de Hooke en RDM ?</summary><p>σ = E · ε : dans le domaine élastique, la contrainte est proportionnelle à la déformation. E est le module d&#x27;Young du matériau (environ 200 000 MPa pour l&#x27;acier).</p></details><details><summary>Comment calculer l&#x27;allongement d&#x27;une barre ?</summary><p>Par ΔL = <span class="frac"><span class="fn">N · L</span><span class="fs">/</span><span class="fd"><span class="fp">(</span>E · A<span class="fp">)</span></span></span>, où N est l&#x27;effort normal, L la longueur, E le module d&#x27;Young et A l&#x27;aire de la section. Avec N en newtons, L en mm, A en mm² et E en MPa, ΔL est en mm.</p></details><details><summary>Quelle est la différence entre limite élastique et résistance ?</summary><p>En dessous de la limite élastique, la pièce revient à sa forme initiale quand on retire la charge. Au-dessus, elle garde une déformation permanente. La résistance (contrainte maximale) est plus élevée et correspond à la rupture.</p></details>
     </section>
 
     <nav class="prevnext" aria-label="Leçon précédente et suivante"><a class="pn prev" href="moment-inertie-centre-gravite.html"><span class="mono">← Précédent</span><b>Moment d&#x27;inertie</b></a><a class="pn next" href="flexion-simple-contrainte.html"><span class="mono">Suivant →</span><b>Flexion simple</b></a></nav>

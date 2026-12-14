@@ -25,6 +25,9 @@
   const adown = (x, y0, y1, c = "pl", h = "plh") => `<path class="${c}" d="M${x} ${y0}V${y1 - 7}"/><path class="${h}" d="M${x - 3.6} ${y1 - 8}L${x} ${y1}L${x + 3.6} ${y1 - 8}z"/>`;
   const aup = (x, y0, y1) => `<path class="rc" d="M${x} ${y0}V${y1 + 7}"/><path class="rch" d="M${x - 3.6} ${y1 + 8}L${x} ${y1}L${x + 3.6} ${y1 + 8}z"/>`;
   const txt = (x, y, s, c = "t", a = "middle") => `<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+  // fraction empilée : numérateur, barre horizontale, dénominateur (styles : span.frac)
+  const fr = (n, d) => `<span class="frac"><span class="fn">${n}</span><span class="fs">/</span><span class="fd">${d}</span></span>`;
+  const sb = (a, b) => `${a}<sub>${b}</sub>`;
   const sub = (a, b) => `${a}<tspan class="sub" dy="3">${b}</tspan><tspan dy="-3">`;
 
   /* ---------- 2. Outil : réactions d'appui ---------- */
@@ -47,9 +50,9 @@
       if (RB > 0.01) s += aup(x1, 205, 205 - lenB);
       s += txt(x0, 224, `R<tspan class="sub" dy="3">A</tspan><tspan dy="-3"> = ${fmt(RA, 2)} kN`, "t grn") + txt(x1, 224, `R<tspan class="sub" dy="3">B</tspan><tspan dy="-3"> = ${fmt(RB, 2)} kN`, "t grn");
       svg.innerHTML = s;
-      out.textContent =
-        `ΣM/A = 0 :  RB × 6 = P × a   →   RB = ${P} × ${fmt(a, 2)} / 6 = ${fmt(RB, 2)} kN\n` +
-        `ΣFy = 0 :  RA = P − RB = ${P} − ${fmt(RB, 2)} = ${fmt(RA, 2)} kN`;
+      out.innerHTML =
+        `ΣM/A = 0 :  ${sb("R", "B")} × 6 = P × a   →   ${sb("R", "B")} = ${fr(`${P} × ${fmt(a, 2)}`, 6)} = ${fmt(RB, 2)} kN\n` +
+        `ΣFy = 0 :  ${sb("R", "A")} = P − ${sb("R", "B")} = ${P} − ${fmt(RB, 2)} = ${fmt(RA, 2)} kN`;
     };
     root.addEventListener("input", draw);
     draw();
@@ -70,9 +73,9 @@
       g += `<path class="dl" d="M${cx + w / 2 + 14} ${cy - ht / 2}V${cy + ht / 2}M${cx + w / 2 + 9} ${cy - ht / 2}H${cx + w / 2 + 19}M${cx + w / 2 + 9} ${cy + ht / 2}H${cx + w / 2 + 19}"/>` + txt(cx + w / 2 + 24, cy - ht / 2 + 12, `h = ${h}`, "t dim", "start");
       svg.innerHTML = g;
       const I = b * h ** 3 / 12, W = b * h ** 2 / 6;
-      out.textContent =
-        `I = b × h³ / 12 = ${b} × ${h}³ / 12 = ${fmt(I, 0)} cm⁴\n` +
-        `W = b × h² / 6 = ${fmt(W, 0)} cm³\n` +
+      out.innerHTML =
+        `I = ${fr("b × h³", 12)} = ${fr(`${b} × ${h}³`, 12)} = ${fmt(I, 0)} cm⁴\n` +
+        `W = ${fr("b × h²", 6)} = ${fmt(W, 0)} cm³\n` +
         (I >= REF ? `Par rapport à une section 25 × 50 cm : ${fmt(I / REF, 2)} fois l'inertie` : `Par rapport à une section 25 × 50 cm : ${fmt(I / REF * 100, 1)} % de l'inertie`);
     };
     root.addEventListener("input", draw);
@@ -117,13 +120,14 @@
       const p = 1.35 * g + 1.5 * q, M = p * L * L / 8, V = p * L / 2;
       const mu = M * 1e6 / (b * d * d * fcd);
       const eyd = fyd / 200000, aLim = 0.0035 / (0.0035 + eyd), muLim = 0.8 * aLim * (1 - 0.4 * aLim);
-      let lines = `pEd = 1,35 × ${fmt(g, 1)} + 1,5 × ${fmt(q, 1)} = ${fmt(p, 2)} kN/m\n` +
-        `MEd = pEd × L² / 8 = ${fmt(p, 2)} × ${fmt(L, 2)}² / 8 = ${fmt(M, 1)} kN·m\n` +
-        `fcd = ${fck} / 1,5 = ${fmt(fcd, 2)} MPa   ·   fyd = ${fyk} / 1,15 = ${fmt(fyd, 0)} MPa\n` +
-        `μ = MEd / (b × d² × fcd) = ${fmt(mu, 3)}   (limite ${fmt(muLim, 3)})\n`;
+      const MEd = sb("M", "Ed"), pEd = sb("p", "Ed"), fcdS = sb("f", "cd"), fydS = sb("f", "yd"), AsS = sb("A", "s");
+      let lines = `${pEd} = 1,35 × ${fmt(g, 1)} + 1,5 × ${fmt(q, 1)} = ${fmt(p, 2)} kN/m\n` +
+        `${MEd} = ${fr(`${pEd} × L²`, 8)} = ${fr(`${fmt(p, 2)} × ${fmt(L, 2)}²`, 8)} = ${fmt(M, 1)} kN·m\n` +
+        `${fcdS} = ${fr(fck, "1,5")} = ${fmt(fcd, 2)} MPa   ·   ${fydS} = ${fr(fyk, "1,15")} = ${fmt(fyd, 0)} MPa\n` +
+        `μ = ${fr(MEd, `b × d² × ${fcdS}`)} = ${fmt(mu, 3)}   (limite ${fmt(muLim, 3)})\n`;
       let res = null, As = 0;
       if (mu > muLim) {
-        out.textContent = lines + "μ dépasse la limite : le béton comprimé ne suffit pas.";
+        out.innerHTML = lines + "μ dépasse la limite : le béton comprimé ne suffit pas.";
         big.textContent = "";
         setStatus("warn", "Section insuffisante sans aciers comprimés : augmente la hauteur h (le plus efficace), la largeur b ou la classe du béton.");
       } else {
@@ -134,10 +138,10 @@
         As = Math.max(Ascalc, Asmin);
         res = pick(As, b);
         lines += `α = 1,25 × (1 − √(1 − 2μ)) = ${fmt(al, 3)}   ·   z = d × (1 − 0,4α) = ${fmt(z / 10, 1)} cm\n` +
-          `As = MEd / (z × fyd) = ${fmt(Ascalc / 100, 2)} cm²\n` +
-          `As,min = ${fmt(Asmin / 100, 2)} cm²   ·   As,max = ${fmt(Asmax / 100, 1)} cm²\n` +
-          `Effort tranchant à l'appui (pour les cadres) : VEd = ${fmt(V, 1)} kN`;
-        out.textContent = lines;
+          `${AsS} = ${fr(MEd, `z × ${fydS}`)} = ${fmt(Ascalc / 100, 2)} cm²\n` +
+          `${sb("A", "s,min")} = ${fmt(Asmin / 100, 2)} cm²   ·   ${sb("A", "s,max")} = ${fmt(Asmax / 100, 1)} cm²\n` +
+          `Effort tranchant à l'appui (pour les cadres) : ${sb("V", "Ed")} = ${fmt(V, 1)} kN`;
+        out.innerHTML = lines;
         big.innerHTML = `A<sub>s</sub> à placer : <b>${fmt(As / 100, 2)} cm²</b>`;
         if (As > Asmax) setStatus("warn", "La section d'acier dépasse le maximum (4 % de la section de béton) : agrandis la poutre.");
         else if (!res) setStatus("warn", "Aucune combinaison courante ne tient dans cette largeur sur deux lits : élargis la poutre ou augmente sa hauteur.");
