@@ -1006,3 +1006,16 @@ body.nar-open .footer { padding-bottom: 110px; }
   body.nar-open .wa-float { bottom: 88px; }
 }
 @media print { .nar-cta, .nar-bar { display: none !important; } .nar-on { outline: 0; } }
+
+/* ---------- Fractions : numérateur, barre horizontale, dénominateur (outils/fractions.py) ---------- */
+span.frac { position: relative; display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; text-align: center; white-space: nowrap; line-height: 1.2; margin: 0 .15em; font-size: .94em; color: inherit; font-family: inherit; }
+span.frac > .fn { display: block; padding: 0 .32em .12em; border-bottom: 1.5px solid currentColor; color: inherit; font-size: inherit; }
+span.frac > .fd { display: block; padding: .14em .32em 0; color: inherit; font-size: inherit; }
+span.frac > .fs, span.frac .fp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+sup span.frac { font-size: .92em; line-height: 1.05; margin: 0 .1em; }
+sup span.frac > .fn { padding: 0 .2em .05em; border-bottom-width: 1px; } sup span.frac > .fd { padding: .08em .2em 0; }
+.eq span.frac, .w-out span.frac { margin-top: .22em; margin-bottom: .22em; }
+table.data td span.frac { margin-top: .1em; margin-bottom: .1em; }
+.fig .fb { stroke: var(--text); stroke-width: 1.1; fill: none; }
+.fig .fb.dim { stroke: var(--dim); } .fig .fb.acc { stroke: var(--accent); } .fig .fb.stl { stroke: var(--steel); } .fig .fb.grn { stroke: #7ee0a4; } .fig .fb.big { stroke: #fff; stroke-width: 1.7; }
+@media print { .fig .fb { stroke: #111 !important; } }

@@ -77,12 +77,12 @@
   <li>Écrire T(x) et M(x) dans chaque tronçon en regardant ce qui se trouve à gauche de la coupe.</li>
   <li>Tracer les diagrammes et repérer les valeurs maximales.</li>
 </ol>
-<div class="eq">T(x) = somme des forces verticales à gauche de la coupe (positives vers le haut)<br>M(x) = somme des moments à gauche de la coupe (positif quand la fibre inférieure est tendue)<br><br>dT/dx = − q &nbsp;&nbsp; et &nbsp;&nbsp; dM/dx = T</div>
+<div class="eq">T(x) = somme des forces verticales à gauche de la coupe (positives vers le haut)<br>M(x) = somme des moments à gauche de la coupe (positif quand la fibre inférieure est tendue)<br><br><span class="frac"><span class="fn">dT</span><span class="fs">/</span><span class="fd">dx</span></span> = − q &nbsp;&nbsp; et &nbsp;&nbsp; <span class="frac"><span class="fn">dM</span><span class="fs">/</span><span class="fd">dx</span></span> = T</div>
 <p>La deuxième relation donne une règle précieuse : <strong>le moment est maximal là où l'effort tranchant s'annule ou change de signe</strong>.</p>
 
 <h2 id="exemple-corrige">Exemple corrigé</h2>
 <p>Poutre sur deux appuis de 6 m, chargée par q = 12 kN/m sur toute la longueur et par une charge ponctuelle P = 40 kN à x = 3 m (à mi-portée).</p>
-<p><strong>Réactions.</strong> R<sub>A</sub> = R<sub>B</sub> = (12 × 6 + 40) / 2 = <b>56 kN</b>.</p>
+<p><strong>Réactions.</strong> R<sub>A</sub> = R<sub>B</sub> = <span class="frac"><span class="fn"><span class="fp">(</span>12 × 6 + 40<span class="fp">)</span></span><span class="fs">/</span><span class="fd">2</span></span> = <b>56 kN</b>.</p>
 <p><strong>Tronçon 1 (0 ≤ x ≤ 3 m)</strong></p>
 <div class="eq">T(x) = 56 − 12x &nbsp;&nbsp;→ T(0) = 56 kN ; T(3⁻) = 20 kN<br>M(x) = 56x − 6x² &nbsp;&nbsp;→ M(3) = 168 − 54 = <b>114 kN·m</b></div>
 <p><strong>Tronçon 2 (3 m ≤ x ≤ 6 m)</strong></p>
@@ -92,7 +92,7 @@
 <table class="data">
   <thead><tr><th>x (m)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
   <tbody>
-    <tr><td>T (kN)</td><td>56</td><td>44</td><td>32</td><td>+20 / −20</td><td>−32</td><td>−44</td><td>−56</td></tr>
+    <tr><td>T (kN)</td><td>56</td><td>44</td><td>32</td><td>+20 → −20</td><td>−32</td><td>−44</td><td>−56</td></tr>
     <tr><td>M (kN·m)</td><td>0</td><td>50</td><td>88</td><td>114</td><td>88</td><td>50</td><td>0</td></tr>
   </tbody>
 </table>
@@ -126,7 +126,7 @@
 
     <section class="faq-mini">
       <h2>Questions fréquentes</h2>
-      <details><summary>Comment tracer le diagramme du moment fléchissant ?</summary><p>On calcule les réactions, on découpe la poutre en tronçons, on écrit M(x) dans chaque tronçon à partir des forces situées à gauche de la coupe, puis on trace la courbe. Le moment est maximal là où l&#x27;effort tranchant s&#x27;annule ou change de signe.</p></details><details><summary>Quelle est la relation entre l&#x27;effort tranchant et le moment fléchissant ?</summary><p>La dérivée du moment fléchissant est l&#x27;effort tranchant (dM/dx = T), et la dérivée de l&#x27;effort tranchant est l&#x27;opposé de la charge répartie (dT/dx = −q).</p></details><details><summary>Où se trouve le moment maximal d&#x27;une poutre ?</summary><p>À l&#x27;endroit où l&#x27;effort tranchant s&#x27;annule ou change de signe. Dans l&#x27;exemple de la page, c&#x27;est sous la charge ponctuelle, à x = 3 m, avec 114 kN·m.</p></details>
+      <details><summary>Comment tracer le diagramme du moment fléchissant ?</summary><p>On calcule les réactions, on découpe la poutre en tronçons, on écrit M(x) dans chaque tronçon à partir des forces situées à gauche de la coupe, puis on trace la courbe. Le moment est maximal là où l&#x27;effort tranchant s&#x27;annule ou change de signe.</p></details><details><summary>Quelle est la relation entre l&#x27;effort tranchant et le moment fléchissant ?</summary><p>La dérivée du moment fléchissant est l&#x27;effort tranchant (<span class="frac"><span class="fn">dM</span><span class="fs">/</span><span class="fd">dx</span></span> = T), et la dérivée de l&#x27;effort tranchant est l&#x27;opposé de la charge répartie (<span class="frac"><span class="fn">dT</span><span class="fs">/</span><span class="fd">dx</span></span> = −q).</p></details><details><summary>Où se trouve le moment maximal d&#x27;une poutre ?</summary><p>À l&#x27;endroit où l&#x27;effort tranchant s&#x27;annule ou change de signe. Dans l&#x27;exemple de la page, c&#x27;est sous la charge ponctuelle, à x = 3 m, avec 114 kN·m.</p></details>
     </section>
 
     <nav class="prevnext" aria-label="Leçon précédente et suivante"><a class="pn prev" href="reactions-appui-poutre.html"><span class="mono">← Précédent</span><b>Réactions d&#x27;appui</b></a><a class="pn next" href="moment-inertie-centre-gravite.html"><span class="mono">Suivant →</span><b>Moment d&#x27;inertie</b></a></nav>
