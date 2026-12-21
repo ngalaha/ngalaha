@@ -478,7 +478,7 @@
   "rate": 19.7
  },
  "livre-beton-arme-eurocode-2": {
-  "dur": 95.4,
+  "dur": 92.3,
   "cues": [
    0.0,
    20.87,
@@ -488,7 +488,9 @@
    88.48
   ],
   "ok": true,
-  "notes": [],
+  "notes": [
+   "21/12/2026 : dernière phrase (« Le paiement et la livraison du PDF se font sur Chariow. ») coupée de l'audio, fin à 92,3 s."
+  ],
   "sil": [
    2.02,
    1.8,

@@ -218,5 +218,5 @@ N["livre-beton-arme-eurocode-2"] = [
  ("#contenu", "Le livre est pensé pour s'entraîner. Il contient plus de 220 exercices corrigés, sans calcul sauté. 15 fiches mémo illustrées, une page pour retenir chaque chapitre. Un projet complet de bâtiment R plus 2, calculé de A à Z. Et un questionnaire de 27 questions, avec une liste de contrôle à suivre avant de rendre un calcul."),
  ("#pour-qui", "Il s'adresse à celles et ceux qui veulent calculer, pas seulement comprendre : étudiants en génie civil et en construction, techniciens, dessinateurs, conducteurs de travaux, autodidactes. C'est une méthode pour apprendre ; elle ne remplace pas la vérification d'un projet réel par un professionnel habilité."),
  ("#essai", "Tu peux tester la méthode gratuitement : les leçons du cours de béton armé, sur ce site, montrent comment tout est expliqué, avec un exemple chiffré, corrigé étape par étape."),
- ("#livre", "Si elle te convient, le bouton de téléchargement est en haut de cette page. Le paiement et la livraison du PDF se font sur Chariow."),
+ ("#livre", "Si elle te convient, le bouton de téléchargement est en haut de cette page."),
 ]
