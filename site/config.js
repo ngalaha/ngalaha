@@ -13,12 +13,12 @@ window.SITE = {
   /* Numéro WhatsApp (chiffres seulement, avec l'indicatif du pays). */
   whatsapp: "15817811987",
 
-  /* Code promo du livre « Béton armé, Tome 1 » : s'affiche sur la page du livre et
-     sur la carte de l'accueil, avec un bouton « Copier ». Laisser code: "" pour le cacher.
-     note : une phrase courte (ex. « À saisir au paiement sur Chariow »).
+  /* Code promo valable sur tous les livres (Payhip et Chariow) : s'affiche sous les livres
+     de l'accueil et sur la page du livre de béton armé, avec un bouton « Copier ».
+     Laisser code: "" pour le cacher. note : une phrase courte.
      until : date de fin du code sur Chariow (AAAA-MM-JJTHH:MM:SSZ). Passé cette date,
      le code disparaît tout seul du site. Laisser "" s'il n'a pas de date de fin. */
-  promo: { code: "NP10", note: "10 % de réduction pour les abonnés de mes pages. À saisir au moment du paiement.", until: "2026-12-14T00:00:00Z" },
+  promo: { code: "NP10", note: "2 $ de réduction sur ta commande (à saisir au paiement).", until: "" },
 
   /* Réseaux sociaux : coller l'adresse complète de chaque page. */
   socials: {

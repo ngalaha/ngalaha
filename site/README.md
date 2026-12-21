@@ -16,8 +16,11 @@ Tout se règle dans **`config.js`** :
 - `email` : l'adresse qui reçoit les messages du formulaire de contact (service gratuit FormSubmit ; cliquer une fois sur le lien de confirmation reçu au premier message). Sans email, le formulaire ouvre WhatsApp avec le message prêt.
 
 ## Modifier un prix ou un lien d'achat
-Dans `index.html`, cherchez `prd_xlqjp915` (Tome 1) ou `prd_mxqf02ox` (Tome 2).
-Le paiement (carte et Mobile Money) se fait sur la boutique Chariow.
+Chaque livre a deux boutons, toujours visibles (bloc `<div class="pay-btns">`) :
+- « Payer par carte ou PayPal » → Payhip : béton armé `payhip.com/b/ltgBW`, RDM expliquée simplement `payhip.com/b/goS1T`, RDM sans détour Tome 2 `payhip.com/b/H39oZ` ;
+- « Payer par Mobile Money » → Chariow : `prd_xdohxdfh` (béton armé), `prd_xlqjp915` (RDM expliquée simplement), `prd_mxqf02ox` (RDM sans détour Tome 2).
+
+Les prix sont dans `index.html` (section `#livres`) et dans `livre-beton-arme-eurocode-2.html`. Le code promo affiché vient de `config.js` (`promo`).
 
 ## Ajouter un livre
 Copiez un bloc `<article class="book-card reveal">` dans la section `#livres` et changez le texte, l'image et le lien.
