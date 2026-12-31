@@ -210,8 +210,8 @@ h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -.02
   background: radial-gradient(120% 120% at 0% 0%, rgba(255,106,26,.08), transparent 50%), var(--panel);
   position: relative; overflow: hidden;
 }
-.book-card:nth-child(2) { grid-template-columns: 1.2fr minmax(240px, .8fr); background: radial-gradient(120% 120% at 100% 0%, rgba(143,179,217,.1), transparent 50%), var(--panel); }
-.book-card:nth-child(2) .book-stage { order: 2; }
+.book-card:nth-child(even) { grid-template-columns: 1.2fr minmax(240px, .8fr); background: radial-gradient(120% 120% at 100% 0%, rgba(143,179,217,.1), transparent 50%), var(--panel); }
+.book-card:nth-child(even) .book-stage { order: 2; }
 
 .book-stage { perspective: 1400px; isolation: isolate; display: grid; place-items: center; position: relative; padding: 20px 0; }
 .book {
@@ -563,8 +563,8 @@ h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -.02
   .nav-links a::after { display: none; }
   .burger { display: block; }
   .nav .btn-sm { display: none; }
-  .book-card, .book-card:nth-child(2) { grid-template-columns: 1fr; }
-  .book-card:nth-child(2) .book-stage { order: 0; }
+  .book-card, .book-card:nth-child(even) { grid-template-columns: 1fr; }
+  .book-card:nth-child(even) .book-stage { order: 0; }
   .chapters { grid-template-columns: 1fr; }
   .footer { grid-template-columns: 1fr; }
 }
@@ -1046,3 +1046,11 @@ table.data td span.frac { margin-top: .1em; margin-bottom: .1em; }
   .pay-btns .btn { min-height: 58px; font-size: 17px; }
 }
 @media print { .pay-btns, .pay-help, .pay-extra { display: none !important; } }
+
+/* ---------- Aperçu des pages d'un livre ---------- */
+.page-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 26px); }
+.page-grid a { display: block; text-decoration: none; color: var(--muted); }
+.page-grid img { width: 100%; height: auto; display: block; background: #fff; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 24px 50px -30px rgba(0,0,0,.9); transition: transform .35s var(--ease), border-color .3s; }
+.page-grid a:hover img { transform: translateY(-4px); border-color: var(--accent); }
+.page-grid span { display: block; margin-top: 10px; font-size: 12px; text-align: center; }
+@media (max-width: 700px) { .page-grid { grid-template-columns: 1fr 1fr; } }
