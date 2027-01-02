@@ -202,7 +202,7 @@ N["outils"] = [
  ("#calculer", "Pour calculer, il y en a quatre. Le calculateur de ferraillage d'une poutre. Le simulateur de descente de charges, étage par étage. Et deux schémas interactifs : les réactions d'appui, et le moment d'inertie."),
  ("#reviser", "Pour réviser : un formulaire à imprimer, un lexique de 40 mots, une animation de la coupe d'une poutre, et les vidéos de cours et d'épreuves corrigées."),
  ("#une-limite-a-connaitre", "Une limite à connaître : ces outils sont pédagogiques. Ils simplifient volontairement les cas pour montrer la méthode. Ils ne remplacent ni une note de calcul, ni la vérification d'un ouvrage par un professionnel qualifié."),
- ("cta", "Et pour apprendre la méthode en entier, Pierre Ngalaha a écrit trois livres, de la résistance des matériaux au béton armé. Le lien pour les télécharger est juste ici, sur cette page."),
+ ("cta", "Et pour aller plus loin, Pierre Ngalaha a écrit quatre livres : trois pour apprendre la résistance des matériaux et le béton armé, et un manuel de chantier, de l'étude de sol à la peinture. Le lien pour les télécharger est juste ici, sur cette page."),
 ]
 
 N["index"] = [
