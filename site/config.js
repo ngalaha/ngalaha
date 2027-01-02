@@ -13,7 +13,7 @@ window.SITE = {
   /* Numéro WhatsApp (chiffres seulement, avec l'indicatif du pays). */
   whatsapp: "15817811987",
 
-  /* Code promo valable sur tous les livres (Payhip et Chariow) : s'affiche sous les livres
+  /* Code promo valable sur tous les livres (boutique Chariow) : s'affiche sous les livres
      de l'accueil et sur la page du livre de béton armé, avec un bouton « Copier ».
      Laisser code: "" pour le cacher. note : une phrase courte.
      until : date de fin du code sur Chariow (AAAA-MM-JJTHH:MM:SSZ). Passé cette date,

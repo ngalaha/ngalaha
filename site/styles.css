@@ -1062,3 +1062,6 @@ table.data td span.frac { margin-top: .1em; margin-bottom: .1em; }
 .hero-who a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--text); font-size: 14px; text-decoration: none; background: rgba(255,255,255,.02); transition: border-color .25s, background .25s, transform .25s; }
 .hero-who a:hover { border-color: var(--accent); background: rgba(255,106,26,.1); transform: translateY(-1px); }
 @media (max-width: 640px) { .hero-who a { font-size: 13px; min-height: 38px; padding: 7px 12px; } }
+/* un seul bouton d'achat */
+.pay-btns.one { grid-template-columns: 1fr; max-width: 420px; }
+.pay-btns.one.center { margin: 0 auto; }
