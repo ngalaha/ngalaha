@@ -202,13 +202,13 @@ N["outils"] = [
  ("#calculer", "Pour calculer, il y en a quatre. Le calculateur de ferraillage d'une poutre. Le simulateur de descente de charges, étage par étage. Et deux schémas interactifs : les réactions d'appui, et le moment d'inertie."),
  ("#reviser", "Pour réviser : un formulaire à imprimer, un lexique de 40 mots, une animation de la coupe d'une poutre, et les vidéos de cours et d'épreuves corrigées."),
  ("#une-limite-a-connaitre", "Une limite à connaître : ces outils sont pédagogiques. Ils simplifient volontairement les cas pour montrer la méthode. Ils ne remplacent ni une note de calcul, ni la vérification d'un ouvrage par un professionnel qualifié."),
- ("cta", "Et pour aller plus loin, Pierre Ngalaha a écrit quatre livres : trois pour apprendre la résistance des matériaux et le béton armé, et un manuel de chantier, de l'étude de sol à la peinture. Le lien pour les télécharger est juste ici, sur cette page."),
+ ("cta", "Et pour aller plus loin, Pierre Ngalaha a écrit cinq livres : trois pour apprendre la résistance des matériaux et le béton armé, un manuel de chantier, de l'étude de sol à la peinture, et un livre de vingt-quatre plans pour bien placer sa maison sur son terrain. Le lien pour les télécharger est juste ici, sur cette page."),
 ]
 
 N["index"] = [
  ("h1", "Bienvenue sur Génie Civil Pro, le site de Pierre Ngalaha, professionnel du génie civil. Que tu sois étudiant, maçon, ferrailleur, technicien, chef de chantier, ou que tu fasses construire ta maison, tu es au bon endroit. Ici, on explique comment un bâtiment tient debout, et comment bien le construire : avec des schémas, des exemples chiffrés et des vidéos, sans jargon."),
  ("#cours", "Commence par les cours gratuits, en ligne : six leçons de résistance des matériaux et huit leçons de béton armé, chacune avec ses schémas et son exemple chiffré. Des outils aussi : un calculateur de ferraillage, un simulateur de descente de charges, un lexique et un formulaire à imprimer."),
- ("#livres", "Pour aller plus loin, il y a quatre livres en PDF : deux tomes de résistance des matériaux, un livre de béton armé selon l'Eurocode 2, et un manuel de chantier, « Les bonnes pratiques de la construction », de l'étude de sol jusqu'à la dernière couche de peinture."),
+ ("#livres", "Pour aller plus loin, il y a cinq livres en PDF : deux tomes de résistance des matériaux, un livre de béton armé selon l'Eurocode 2, un manuel de chantier, « Les bonnes pratiques de la construction », et le dernier, « Bien exploiter son terrain » : vingt-quatre terrains, avec leurs plans et leurs maquettes 3D, pour trouver où poser sa maison."),
  ("#explorer", "Et le reste, une page par sujet : les vidéos, l'animation du béton armé, le programme, la page À propos, les questions fréquentes et le contact. Bonne visite."),
 ]
 

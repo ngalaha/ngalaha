@@ -34,7 +34,7 @@
   /* ---------- nom affiché selon la page ---------- */
   const LABELS = {
     "": "Génie Civil Pro", "index": "Génie Civil Pro", "404": "Génie Civil Pro",
-    "livre-beton-arme-eurocode-2": "Béton armé", "livre-bonnes-pratiques-construction": "Bonnes pratiques", "cours-beton-arme": "Béton armé", "cours-rdm": "Cours RDM",
+    "livre-beton-arme-eurocode-2": "Béton armé", "livre-bonnes-pratiques-construction": "Bonnes pratiques", "livre-exploiter-son-terrain": "Ton terrain", "cours-beton-arme": "Béton armé", "cours-rdm": "Cours RDM",
     "outils": "Outils", "videos": "Vidéos", "a-propos": "À propos", "contact": "Contact", "faq": "Questions",
     "programme": "Programme", "methode": "Méthode", "confidentialite": "Confidentialité",
     "calculateur-ferraillage-poutre": "Calculateur", "formulaire-rdm": "Formulaire", "lexique-genie-civil": "Lexique",

@@ -1065,3 +1065,9 @@ table.data td span.frac { margin-top: .1em; margin-bottom: .1em; }
 /* un seul bouton d'achat */
 .pay-btns.one { grid-template-columns: 1fr; max-width: 420px; }
 .pay-btns.one.center { margin: 0 auto; }
+
+/* ---------- Liste des terrains (livre « Bien exploiter son terrain ») ---------- */
+.terrains .chap-col li { font-size: 16px; line-height: 1.45; color: var(--muted); }
+.terrains .chap-col li span:last-child { width: auto; flex: 1; color: inherit; font-size: inherit; }
+.ba-page .chap-col ol + .kicker { margin-top: 28px; }
+.terrains .chap-col li b { color: var(--text); font-weight: 700; }
