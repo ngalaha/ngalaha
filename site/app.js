@@ -47,7 +47,7 @@
     const t0 = performance.now();
     const dur = 1600;
     const tick = t => {
-      const p = Math.min(1, (t - t0) / dur);
+      const p = Math.min(1, Math.max(0, (t - t0) / dur));
       const e = 1 - Math.pow(1 - p, 4);
       el.textContent = Math.round(target * e).toLocaleString("fr-FR") + suffix;
       if (p < 1) requestAnimationFrame(tick);
