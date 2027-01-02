@@ -34,7 +34,7 @@
   /* ---------- nom affiché selon la page ---------- */
   const LABELS = {
     "": "Génie Civil Pro", "index": "Génie Civil Pro", "404": "Génie Civil Pro",
-    "livre-beton-arme-eurocode-2": "Béton armé", "cours-beton-arme": "Béton armé", "cours-rdm": "Cours RDM",
+    "livre-beton-arme-eurocode-2": "Béton armé", "livre-bonnes-pratiques-construction": "Bonnes pratiques", "cours-beton-arme": "Béton armé", "cours-rdm": "Cours RDM",
     "outils": "Outils", "videos": "Vidéos", "a-propos": "À propos", "contact": "Contact", "faq": "Questions",
     "programme": "Programme", "methode": "Méthode", "confidentialite": "Confidentialité",
     "calculateur-ferraillage-poutre": "Calculateur", "formulaire-rdm": "Formulaire", "lexique-genie-civil": "Lexique",
@@ -406,7 +406,7 @@
     const capIn = (t - FLARE) / 0.35;
     const capA = clamp(capIn) * (out > 0 ? Math.max(0, 1 - out * 3) : 1);
     if (capA > 0) {
-      const cap = isBrand ? "RDM  ·  BÉTON ARMÉ  ·  EUROCODE 2" : "GÉNIE CIVIL PRO";
+      const cap = isBrand ? "COMPRENDRE  ·  BIEN CONSTRUIRE" : "GÉNIE CIVIL PRO";
       const cy = CY + word.bottom + (small ? 30 : 40);
       ctx.font = `500 ${small ? 11 : 13}px "JetBrains Mono", ui-monospace, monospace`;
       ctx.textAlign = "center"; ctx.textBaseline = "middle";

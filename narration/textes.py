@@ -206,10 +206,10 @@ N["outils"] = [
 ]
 
 N["index"] = [
- ("h1", "Bienvenue sur Génie Civil Pro, le site de Pierre Ngalaha, professionnel du génie civil. Ici, la résistance des matériaux et le béton armé s'apprennent en lisant : un schéma, une formule encadrée, un exemple chiffré. Aucun calcul n'est sauté."),
- ("#livres", "Tu trouveras d'abord trois livres en PDF. Deux tomes de résistance des matériaux, et un livre de béton armé selon l'Eurocode 2 : « Calculer une structure en béton armé, enfin simple », de la descente de charges jusqu'aux fondations. Ils se téléchargent immédiatement après l'achat."),
- ("#cours", "Ensuite, des cours gratuits, en ligne : six leçons de résistance des matériaux et huit leçons de béton armé, chacune avec ses schémas et son exemple chiffré. Des outils aussi : un calculateur de ferraillage, un simulateur de descente de charges, un formulaire à imprimer."),
- ("#explorer", "Et le reste, une page par sujet : les vidéos d'épreuves corrigées, l'animation du béton armé, le programme, la page À propos, les questions fréquentes et le contact. Bonne visite."),
+ ("h1", "Bienvenue sur Génie Civil Pro, le site de Pierre Ngalaha, professionnel du génie civil. Que tu sois étudiant, maçon, ferrailleur, technicien, chef de chantier, ou que tu fasses construire ta maison, tu es au bon endroit. Ici, on explique comment un bâtiment tient debout, et comment bien le construire : avec des schémas, des exemples chiffrés et des vidéos, sans jargon."),
+ ("#cours", "Commence par les cours gratuits, en ligne : six leçons de résistance des matériaux et huit leçons de béton armé, chacune avec ses schémas et son exemple chiffré. Des outils aussi : un calculateur de ferraillage, un simulateur de descente de charges, un lexique et un formulaire à imprimer."),
+ ("#livres", "Pour aller plus loin, il y a quatre livres en PDF : deux tomes de résistance des matériaux, un livre de béton armé selon l'Eurocode 2, et un manuel de chantier, « Les bonnes pratiques de la construction », de l'étude de sol jusqu'à la dernière couche de peinture."),
+ ("#explorer", "Et le reste, une page par sujet : les vidéos, l'animation du béton armé, le programme, la page À propos, les questions fréquentes et le contact. Bonne visite."),
 ]
 
 N["livre-beton-arme-eurocode-2"] = [
