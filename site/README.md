@@ -18,9 +18,9 @@ Tout se règle dans **`config.js`** :
 ## Modifier un prix ou un lien d'achat
 Chaque livre a deux boutons, toujours visibles (bloc `<div class="pay-btns">`) :
 - « Payer par carte ou PayPal » → Payhip : béton armé `payhip.com/b/ltgBW`, RDM expliquée simplement `payhip.com/b/goS1T`, RDM sans détour Tome 2 `payhip.com/b/H39oZ`, Les bonnes pratiques de la construction `payhip.com/b/fHCQO` ;
-- « Payer par Mobile Money » → Chariow : `prd_xdohxdfh` (béton armé), `prd_xlqjp915` (RDM expliquée simplement), `prd_mxqf02ox` (RDM sans détour Tome 2), `prd_g7p80rtr` (Les bonnes pratiques de la construction).
+- « Payer par Mobile Money » → Chariow : `prd_xdohxdfh` (béton armé), `prd_xlqjp915` (RDM expliquée simplement), `prd_mxqf02ox` (RDM sans détour Tome 2), `prd_g7p80rtr` (Les bonnes pratiques de la construction), `prd_g30jd5ya` (Bien exploiter son terrain, Chariow seulement).
 
-Les prix sont dans `index.html` (section `#livres`) et dans `livre-beton-arme-eurocode-2.html` et `livre-bonnes-pratiques-construction.html`. Le code promo affiché vient de `config.js` (`promo`).
+Les prix sont dans `index.html` (section `#livres`) et dans `livre-beton-arme-eurocode-2.html`, `livre-bonnes-pratiques-construction.html` et `livre-exploiter-son-terrain.html`. Le code promo affiché vient de `config.js` (`promo`).
 
 ## Ajouter un livre
 Copiez un bloc `<article class="book-card reveal">` dans la section `#livres` et changez le texte, l'image et le lien.
